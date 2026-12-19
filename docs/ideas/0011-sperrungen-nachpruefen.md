@@ -1,6 +1,6 @@
 # 0011: Sperrungen und Niveau in der Gebiets-Recherche nachziehen
 
-Status: Agent Ready · Value: 9 · Stand: 2026-12-19
+Status: Umgesetzt · Value: 9 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19 (wörtlich): „Bitte bei den recherchen beachten, dass manche felsen nicht beklettert werden dürfen (brutzeiten). Kletterniveau ist auch wie bei gesäuse.“
 Berührt: docs/recherche/klettergebiete.md, docs/ideas/README.md
 Konflikte: ADR 0007 (Sperrungen verbindlich, Niveau 5–6/7–8) — gelöst: wird hier eingearbeitet
@@ -39,4 +39,16 @@ Die Vorgabe kam, als Idee 0002 schon in Arbeit war. Darum prüft und ergänzt di
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-19 (Welle 1 mit 0003 und 0005, Sub-Agent).
+
+- Geändert: `docs/recherche/klettergebiete.md` — Spalte „Sperrung“ in der Vergleichstabelle (jede Zeile genau ein Wert, nie `frei`),
+  neue Sektor-Zeilen Habichtskopf (`gesperrt bis 31.7.`, kvfl 2007) und Teufelsgrat (`unklar`), Hülloch `ganzjährig gesperrt` ⚠️
+  (Verbot des Eigentümers, kvfl 2011); neuer Abschnitt 5 mit 5.1 „Nicht bekletterbar“ und 5.2 „Vor der Fahrt prüfen“
+  (Links, Sperren 2027 voraussichtlich ab Mitte/Ende April bekannt, [Vorschlag]); Abschnitt 6 auf UIAA 5–6 / 7–8 ausgerichtet,
+  kein Fels für einen gesperrten Zeitraum empfohlen. Überschrift von Abschnitt 6 bleibt (Anker aus `anfahrt.md`).
+- Selbsttest: Links in den geänderten Dateien geprüft (extern per Abruf durch den Sub-Agenten, relativ und Anker per Skript) — grün.
+  Bekannt nicht abrufbar und markiert: thecrag (403), old.lvth.de (500).
+- Kriterien: Spaltenzahl per Skript geprüft; Inhalte aus 0002 per `git diff` geprüft (nur umgebaut, nichts verloren); jede Sperrung mit Quelle und Bezugsjahr.
+- Nicht geprüft: aktuelle Sperrliste LV Thüringen, Zonen der Felsen, ob das Hülloch-Verbot (2011) noch gilt, Inhalte des Führers
+  (Seitenzahlen als „S. ?“ zum Ergänzen), Zugehörigkeit der Orte zu den Landkreisen (⚠️).
+- Folgepunkte: Anfrage beim Landesverband / bei der UNB (nach außen, nicht gemacht) → Rohidee 0012.
