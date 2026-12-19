@@ -34,7 +34,8 @@ Nachtrag, Diktat 2026-12-19 (wörtlich): „Es kann auch ein normales wochenende
   „Ende April 2027 nachsehen und Sperrzeiten im Kletterführer prüfen“ ist gut sichtbar.
 - Ein **normales Wochenende ist gleichwertig**. „Lang“ heißt nur, dass wir Fr–Mo bleiben, und nicht, dass ein
   Feiertag dabei sein muss. Ein Feiertag zählt höchstens als kleiner Bonus (ein Klettertag mehr). Den Ausschlag
-  geben Sperrungen, Wetter, Tageslicht und Ferien bzw. voller Fels.
+  geben Sperrungen, Wetter, Tageslicht und Ferien bzw. voller Fels. *(Nachtrag nach der Umsetzung, von der
+  Hauptsitzung geprüft: erfüllt. Platz 1 (3.–6.9.) und Platz 2 (25.–28.6.) sind normale Wochenenden.)*
 - Die Top 3 als **[Vorschlag]** werden neu bewertet, mit mindestens einem Termin im Mai/Juni und
   einem in der 2. Jahreshälfte. Entschieden wird nichts.
 - Auf der Seite (`index.html`, Abschnitt Termin-Optionen) steht das neue Modell: „Fr und Mo arbeiten
