@@ -8,8 +8,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Idee 0004: Pitch-Seite. Alle Inhalte stammen aus docs/recherche/ (Ideen 0002, 0003, 0005, 0006, 0011), Stand 19.12.2026.
      ADR 0006: eine statische index.html, CSS und JS inline, kein Build. Leaflet 1.9.4 liegt in vendor/leaflet-1.9.4/
-     und wird erst mit der Karte (Idee 0007) eingebunden.
+     und ist die einzige Bibliothek (Karte, Idee 0007), kein CDN.
      ADR 0004: öffentliches Repo, keine personenbezogenen Daten; die Unterkunft heißt nur „Base bei Eisenach“. -->
+<!-- ADR 0006: Leaflet lokal aus vendor/, nur die Kartenkacheln kommen live von tile.openstreetmap.org -->
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
 <style>
   :root {
     --wald: #24402f;        /* Thüringer Wald, dunkles Fichtengrün */
@@ -62,6 +64,55 @@
   .kachel b { display: block; font-family: var(--kopf); color: var(--wald); font-size: 1.05rem; margin-bottom: .25rem; }
   .kachel span { font-size: .93rem; }
   .kachel:hover { border-color: var(--wald-2); color: var(--tinte); }
+
+  /* Idee 0007: Karte im Überblick (Leaflet aus vendor/, ADR 0006; Verhalten wie Ges-use ADR 0005, Ideen 0017, 0021, 0031, 0040) */
+  .karte { margin-top: 2rem; }
+  .karte h3 { margin-top: 0; }
+  .karte-box { position: relative; width: 100%; height: 30rem; overflow: hidden; z-index: 0; background: var(--fels-hell);
+    border: 1px solid var(--linie); border-radius: 10px; }
+  @media (max-width: 40rem) { .karte-box { height: 24rem; } }
+  .leaflet-container { background: var(--fels-hell); font-family: var(--text); }
+  .leaflet-popup-content { font: .9rem/1.45 var(--text); margin: .7rem .9rem; }
+  .leaflet-popup-content p { margin: .25rem 0; }
+  .leaflet-popup-content b.titel { display: block; font: 700 1rem/1.25 var(--kopf); color: var(--wald); }
+  /* Pins: Tropfenform, Nummer, Farbe nach Gruppe; Zeichen für die Sperrung oben rechts (ADR 0007) */
+  .lpin { background: none; border: 0; }
+  .lpin-form { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50% 50% 50% 0; rotate: -45deg;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .lpin-form span { rotate: 45deg; color: #fff; font: 700 12px/1 var(--text); }
+  .lpin-sp, .sp-zeichen { display: inline-block; width: 15px; height: 15px; border-radius: 50%; text-align: center;
+    font: 800 10px/11px var(--text); box-sizing: border-box; }
+  .lpin-sp { position: absolute; top: -7px; right: -7px; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .sp-zeichen { vertical-align: -.15rem; margin-right: .35rem; }
+  .zeichen-zu { background: var(--tinte); color: #fff; border: 2px solid #fff; }
+  .zeichen-unklar { background: #f5e7c4; color: #5c4208; border: 1.5px solid #c9a24a; }
+  .haus-marker { background: none; border: 0; display: grid; place-items: center; font-size: 22px; line-height: 1;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+  /* Gruppen-Filter unter der Karte (Ges-use Idee 0031): Checkbox + Label, Trefferfläche ≥ 44 px */
+  .gruppen { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0 .4rem; }
+  .gruppen-titel { font-weight: 700; font-size: .9rem; margin-right: .2rem; }
+  .gruppe-cb, .gruppen .chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .8rem 0 .6rem;
+    cursor: pointer; font: 600 .9rem/1 var(--text); color: var(--tinte); background: #fff; border: 1px solid var(--linie); border-radius: 999px; }
+  .gruppen .chip { padding: 0 .9rem; border-style: dashed; border-color: var(--fels); }
+  .gruppe-cb input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--wald); cursor: pointer; }
+  .farbe { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; vertical-align: -.1rem; margin-right: .35rem;
+    border: 1px solid rgba(0,0,0,.2); }
+  .gruppe-cb .farbe { margin-right: 0; }
+  /* Legende: Einträge sind Knöpfe, die den Pin zoomen und öffnen (Ges-use Idee 0040) */
+  .legende-gruppen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin-top: 1rem; font-size: .9rem; line-height: 1.45; }
+  .legende-gruppen > div { min-width: 0; }
+  .legende-gruppen h4 { margin: 0 0 .3rem; font: 700 .95rem/1.2 var(--kopf); color: var(--wald); }
+  .legende-gruppen ul { list-style: none; padding: 0; margin: 0 0 .4rem; }
+  .legende-gruppen ol { list-style: none; margin: 0; padding: 0; }
+  .legende-gruppen li { margin: .15rem 0; }
+  /* Nummer steht im Knopf (nicht als Listenmarke), damit sie bei Umbruch an der ersten Zeile bleibt; Folgezeilen hängend */
+  .leg-knopf { all: unset; display: block; cursor: pointer; border-radius: 2px; overflow-wrap: anywhere; padding-left: 2rem; text-indent: -2rem; }
+  .leg-knopf .nr { display: inline-block; width: 1.6rem; margin-right: .4rem; text-align: right; }
+  .leg-knopf > span { text-indent: 0; }
+  .leg-knopf:hover { text-decoration: underline; }
+  .leg-knopf:focus-visible { outline: 2px solid var(--porphyr); outline-offset: 2px; }
+  .gruppe-aus { opacity: .55; }
+  .gruppe-aus .leg-knopf::after { content: " (ausgeblendet)"; font-size: .8em; }
 
   /* Anreise: Streckenband (Muster ChristmasMarket „Route“, eigener Look) */
   .band { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 1rem; }
@@ -196,6 +247,32 @@
       <a class="kachel" href="#termin"><b>Wetter</b>
         <span>Eisenach im Mittel: Mai 12,8 °C, September 13,5 °C, je ca. 9 Regentage im Monat.
           An den Felsen ist es höher und nasser.</span></a>
+    </div>
+
+    <!-- Idee 0007: Karte im Überblick, wie Ges-use (Idee 0046 dort). ADR 0004: die Base steht als 🏠 auf dem Markt in
+         Eisenach, nie auf der Unterkunft. ADR 0007: ganzjährig gesperrte Felsen bekommen keinen Pin; Felsen mit
+         „mobile Sicherung nötig“ fehlen wie in der Tabelle. Pins und Legende baut das Skript unten. -->
+    <div id="karte" class="karte">
+      <h3>Alles auf einer Karte</h3>
+      <div class="karte-box" id="karte-box" role="region" aria-label="Karte mit Base bei Eisenach, Felsen, Kletterhallen und Regentag-Zielen (verschiebbar, zoombar)"></div>
+      <div class="gruppen" role="group" aria-label="Orte nach Gruppe auf der Karte ein- und ausblenden">
+        <span class="gruppen-titel">Auf der Karte zeigen:</span>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="felsen" checked><span class="farbe" style="background:#a23a26" aria-hidden="true"></span>Felsen</label>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="hallen" checked><span class="farbe" style="background:#1f6f8b" aria-hidden="true"></span>Kletterhallen</label>
+        <label class="gruppe-cb"><input type="checkbox" data-gruppe="regentag" checked><span class="farbe" style="background:#6b4f96" aria-hidden="true"></span>Regentag</label>
+        <button type="button" class="chip" data-alle="an">Alle an</button>
+        <button type="button" class="chip" data-alle="aus">Alle aus</button>
+      </div>
+      <div class="legende-gruppen" id="legende"></div>
+      <p class="meta">Klick auf einen Ort in der Liste zoomt hin und öffnet den Pin. Mausrad-Zoom nach einem Klick in die Karte;
+        am Handy scrollt ein Finger die Seite, nach einem Tipp in die Karte verschiebt er die Karte, zwei Finger zoomen.
+        Fahrzeiten ab Eisenach Markt (OSRM, ohne Verkehr), Koordinaten von OpenStreetMap/Nominatim und Wikipedia.
+        ⚠️ am Pin-Text: keine Koordinate des Felsens, der Pin steht am Parkplatz oder einem Punkt in der Nähe.
+        Nicht auf der Karte: Felsen südlich der Wartburg (keine Koordinate), Treppenstein (öffentlich keine Angaben),
+        Felsen am Hülloch (ganzjährig gesperrt), Hallen über 1 h Fahrt.</p>
+      <p class="meta" id="karte-file" hidden>Die Karte lädt nur über <code>./start.sh</code> (lokaler Server) — beim direkten Öffnen
+        der Datei liefert OpenStreetMap keine Kacheln. <a href="https://www.openstreetmap.org/#map=10/50.90/10.45">Gegend auf OpenStreetMap öffnen</a>.</p>
+      <noscript><p class="meta">Die Karte braucht JavaScript. <a href="https://www.openstreetmap.org/#map=10/50.90/10.45">Gegend auf OpenStreetMap öffnen</a>.</p></noscript>
     </div>
   </div>
 </section>
@@ -811,6 +888,248 @@ function sortSchluessel(zelle, typ) {
       rows.forEach(function (r) { body.appendChild(r); });
     });
   });
+})();
+</script>
+<script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+<script>
+// Idee 0007: Karte mit Leaflet 1.9.4 aus vendor/ (ADR 0006), Verhalten wie Ges-use (ADR 0005 dort): Ziehen mit Trägheit,
+// Zoom-Knöpfe, Pinch-Zoom, Mausrad erst nach Klick, maxBounds, OSM-Attribution. Pins farbig nach Gruppe, Gruppen-Filter,
+// Legende als Knöpfe (Ges-use Ideen 0017, 0021, 0031, 0040, 0046).
+(function () {
+  if (typeof document === 'undefined') return;
+  // Ohne Referer (file://) liefert OSM keine Kacheln -> Hinweis zeigen (ADR 0006: start.sh).
+  if (location.protocol === 'file:') document.getElementById('karte-file').hidden = false;
+  var box = document.getElementById('karte-box');
+  if (!box || !window.L) return; // Leaflet nicht geladen: Legende bleibt leer, Hinweis siehe noscript
+
+  var GRUPPEN = {
+    base:     { name: 'Base', farbe: null },
+    felsen:   { name: 'Felsen', farbe: '#a23a26' },
+    hallen:   { name: 'Kletterhallen (Regentag)', farbe: '#1f6f8b' },
+    regentag: { name: 'Regentag sonst', farbe: '#6b4f96' }
+  };
+  // Sperrung je Fels (ADR 0007): 'zu' = gesperrt von–bis (Zeichen ✕ am Pin), 'unklar' = unklar, vorher prüfen (Zeichen ?).
+  // „frei“ kommt nicht vor: Für keinen Fels belegt eine Quelle eine Freigabe (klettergebiete.md, Stand 19.12.2026).
+  var SPERRUNG = {
+    zu:     { zeichen: '✕', klasse: 'zeichen-zu', chip: 'sp-zu', erklaerung: 'zeitweise gesperrt (Brutzeit), Zeitraum im Pin' },
+    unklar: { zeichen: '?', klasse: 'zeichen-unklar', chip: 'sp-unklar', erklaerung: 'Sperrung unklar, vor der Fahrt prüfen' }
+  };
+  // Koordinaten und Fahrzeiten: docs/recherche/klettergebiete.md, anfahrt.md, drumherum.md (Nominatim, Wikipedia, OSRM ab
+  // Eisenach Markt ohne Verkehr, Abruf 19.12.2026). ort = Hinweis, wenn der Pin nicht auf dem Ziel selbst steht (⚠️).
+  var PARK_MASSE = '⚠️ Keine Koordinate für den Fels: Pin am Parkplatz Massemühle, die Felsen liegen im Grund oberhalb.';
+  var ORTE = [
+    // ADR 0004: Base nur als „Base bei Eisenach“, Pin auf dem Markt (50.97470, 10.31976), nie auf der Unterkunft.
+    { gruppe: 'base', name: 'Base bei Eisenach', lat: 50.97470, lon: 10.31976, link: '#anreise', linkText: 'Anreise',
+      info: 'Pin auf dem Markt in Eisenach. Von hier sind alle Fahrzeiten gerechnet.' },
+    { gruppe: 'felsen', name: 'Lauchagrund (übrige Felsen)', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
+      sp: 'unklar', spText: 'unklar, vorher prüfen', ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
+    { gruppe: 'felsen', name: 'Lauchagrund – Habichtskopf', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
+      sp: 'zu', spText: 'gesperrt bis 31.7.', spZusatz: 'Brutzeit Falke, Beginn k. A., Stand 2007 ⚠️',
+      ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
+    { gruppe: 'felsen', name: 'Lauchagrund – Teufelsgrat', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
+      sp: 'unklar', spText: 'unklar, vorher prüfen', spZusatz: '2007 Ausstiege wegen Falkenbrut gesperrt ⚠️',
+      ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
+    { gruppe: 'felsen', name: 'Meisenstein (Winterstein)', lat: 50.88281, lon: 10.45378, fahrt: '29 min · 22 km ⚠️',
+      sp: 'unklar', spText: 'unklar, vorher prüfen',
+      ort: '⚠️ Keine Koordinate für den Fels: Pin am Gasthaus Meisenstein in der Nähe.', link: '#fels-meisenstein', linkText: 'Meisenstein' },
+    { gruppe: 'felsen', name: 'Falkenstein (Schmalwassergrund)', lat: 50.74611, lon: 10.64306,
+      fahrt: '40 min · 46 km bis Tambach-Dietharz, dann ca. 10 km zu Fuß oder Rad ⚠️',
+      sp: 'unklar', spText: 'unklar, vorher prüfen', spZusatz: 'befristete Brutsperre erwähnt ⚠️',
+      ort: 'Pin am Fels (Wikipedia). Die Straße durch den Schmalwassergrund ist für Autos gesperrt.', link: '#fels-falkenstein', linkText: 'Falkenstein' },
+    { gruppe: 'hallen', name: 'Nordwand Erfurt', lat: 51.0075417, lon: 11.0199145, fahrt: '55 min · 78 km',
+      info: 'Seilklettern und Bouldern, 140 Routen bis 13 m. Tageskarte 14 €, Seil leihen 4 €.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'hallen', name: 'BLOCKPARK Erfurt', lat: 50.9612113, lon: 11.0144774, fahrt: '51 min · 69 km',
+      info: 'Nur Bouldern, täglich 10–22 Uhr. Eintritt „ab 12 €“ ⚠️.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'Wartburg', lat: 50.9675445, lon: 10.3006106, fahrt: '10 min · 3,9 km',
+      info: '13 € innen. 2027 „umfangreiche Bauarbeiten“, offen „mit Einschränkungen“ ⚠️.', ort: 'Pin am Parkplatz.',
+      link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'Bachhaus', lat: 50.9714137, lon: 10.3223609, fahrt: '4 min · 1,2 km (zu Fuß kürzer)',
+      info: 'Jede Stunde ein kleines Konzert. 14,50 €, täglich 10–18 Uhr.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'Lutherhaus', lat: 50.9732655, lon: 10.3201572, fahrt: '6 min · 1,8 km (zu Fuß kürzer)',
+      info: '11 €, Di–So 10–17 Uhr, montags zu.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'Automobile Welt Eisenach', lat: 50.9812158, lon: 10.3253061, fahrt: '4 min · 1,7 km',
+      info: '12 €, April–Okt. Di–So 10–18 Uhr, montags zu.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'Marienglashöhle (Friedrichroda)', lat: 50.8625279, lon: 10.5415526, fahrt: '31 min · 32,5 km',
+      info: 'Kristallgrotte mit Führung, nahe dem Lauchagrund. 2026: 1.4.–31.10. täglich 10–17 Uhr.', link: '#drumherum', linkText: 'Regentag' },
+    { gruppe: 'regentag', name: 'SOLEWELT Bad Salzungen', lat: 50.8165190, lon: 10.2335824, fahrt: '30 min · 26,1 km',
+      info: 'Warmes Solebad. 3 h 16 €, montags „Kurstag“.', link: '#drumherum', linkText: 'Regentag' }
+  ];
+  var aktiv = { felsen: true, hallen: true, regentag: true };
+  var ZIEL_ZOOM = 15, SPREIZ_AB = 12; // ab Zoom 15 verdeckt sich bei 390 px nichts mehr (Browser-Test)
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var grenzen = L.latLngBounds(ORTE.map(function (o) { return [o.lat, o.lon]; }));
+  var map = L.map(box, {
+    minZoom: 8, maxZoom: 16, zoomSnap: 0.25,
+    inertia: true,                                             // Ges-use ADR 0005: Ziehen mit Trägheit
+    maxBounds: grenzen.pad(0.3), maxBoundsViscosity: 0.8,      // Ges-use ADR 0005: nicht weit wegziehbar
+    scrollWheelZoom: false                                     // Mausrad erst nach Klick in die Karte
+  });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 16, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+  }).addTo(map);
+  // Start: breit alle Orte; schmal (< 600 px) Base und Felsen, damit Erfurt die Felsen nicht klein drückt (wie Ges-use 0040).
+  function start() {
+    if (box.clientWidth < 600) {
+      var b = L.latLngBounds(ORTE.filter(function (o) { return o.gruppe === 'base' || o.gruppe === 'felsen'; }).map(function (o) { return [o.lat, o.lon]; }));
+      return [b, { paddingTopLeft: [50, 50], paddingBottomRight: [24, 24], animate: false }];
+    }
+    // Rand oben links: Platz für die Zoom-Knöpfe und die Pin-Höhe, damit kein Pin halb verdeckt startet
+    return [grenzen, { paddingTopLeft: [50, 50], paddingBottomRight: [24, 24], animate: false }];
+  }
+  map.fitBounds.apply(map, start());
+  // Startansicht nach dem Laden/Drehen neu einpassen, solange niemand die Karte bewegt hat; Filter ändern den Ausschnitt nie.
+  var bewegt = false;
+  ['pointerdown', 'wheel', 'keydown'].forEach(function (t) { box.addEventListener(t, function () { bewegt = true; }, { passive: true }); });
+  function neuEinpassen() { map.invalidateSize(); if (!bewegt) map.fitBounds.apply(map, start()); }
+  window.addEventListener('load', neuEinpassen);
+  window.addEventListener('resize', neuEinpassen);
+  box.addEventListener('click', function () { map.scrollWheelZoom.enable(); });
+  box.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+  // Wie Ges-use Idee 0046: am Touch-Gerät scrollt ein Finger die Seite; erst nach einem Tipp in die Karte verschiebt er
+  // die Karte, eine Berührung außerhalb schaltet das wieder ab. Pinch-Zoom geht immer.
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+    map.dragging.disable();
+    box.addEventListener('click', function () { map.dragging.enable(); });
+    document.addEventListener('touchstart', function (e) { if (!box.contains(e.target)) map.dragging.disable(); }, { passive: true });
+  }
+
+  function popup(o) {
+    var h = '<b class="titel">' + esc(o.name) + '</b>';
+    if (o.fahrt) h += '<p>Fahrt ab Base: ' + esc(o.fahrt) + '</p>';
+    if (o.sp) h += '<p>Sperrung: <span class="sp ' + SPERRUNG[o.sp].chip + '">' + esc(o.spText) + '</span>' +
+      (o.spZusatz ? ' <span class="meta">' + esc(o.spZusatz) + '</span>' : '') + '</p>';
+    if (o.info) h += '<p>' + esc(o.info) + '</p>';
+    if (o.ort) h += '<p class="meta">' + esc(o.ort) + '</p>';
+    h += '<p><a href="' + o.link + '">Zum Abschnitt „' + esc(o.linkText) + '“ ↓</a></p>';
+    return h;
+  }
+
+  var eintraege = [], nr = 0;
+  ORTE.forEach(function (o) {
+    var marker;
+    if (o.gruppe === 'base') {
+      // Base als 🏠, unter den anderen Pins, immer sichtbar (Ges-use Idee 0021)
+      marker = L.marker([o.lat, o.lon], { zIndexOffset: -1000, keyboard: true, title: o.name,
+        icon: L.divIcon({ className: 'haus-marker', html: '<span aria-hidden="true">🏠</span>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12] }) });
+    } else {
+      nr++;
+      var sp = o.sp ? SPERRUNG[o.sp] : null;
+      var html = '<span class="lpin-form" style="background:' + GRUPPEN[o.gruppe].farbe + '"><span>' + nr + '</span></span>' +
+        (sp ? '<span class="lpin-sp ' + sp.klasse + '" aria-hidden="true">' + sp.zeichen + '</span>' : '');
+      // Ges-use Idee 0040: dx/dy schieben Pins, die sich verdecken, auseinander
+      var pinIcon = (function (h) { return function (dx, dy) {
+        return L.divIcon({ className: 'lpin', iconSize: [26, 26], iconAnchor: [13 - dx, 31 - dy], popupAnchor: [dx, dy - 30], html: h });
+      }; })(html);
+      marker = L.marker([o.lat, o.lon], { keyboard: true, riseOnHover: true, icon: pinIcon(0, 0),
+        title: nr + ': ' + o.name + (o.sp ? ' (Sperrung: ' + o.spText + ')' : '') });
+      marker._pinIcon = pinIcon; marker._versatz = '0,0';
+    }
+    marker.bindPopup(popup(o), { maxWidth: 260, autoPanPadding: [16, 16] });
+    marker.addTo(map);
+    eintraege.push({ marker: marker, gruppe: o.gruppe, nr: o.gruppe === 'base' ? null : nr, ort: o });
+  });
+
+  // Ges-use Idee 0040: ab Zoom 12 Pins, die sich (fast) verdecken, im Kreis auseinanderziehen (eigener Code, kein Plugin,
+  // ADR 0006). Mehrere Felsen im Lauchagrund teilen sich den Parkplatz-Punkt und liegen so ab Zoom 12 nebeneinander.
+  function auseinander() {
+    var pins = eintraege.filter(function (e) { return e.nr && map.hasLayer(e.marker); });
+    var pt = pins.map(function (e) { return map.latLngToLayerPoint(e.marker.getLatLng()); });
+    var gruppe = pins.map(function () { return -1; }), gruppen = [];
+    if (map.getZoom() >= SPREIZ_AB) pins.forEach(function (e, i) {
+      if (gruppe[i] >= 0) return;
+      var g = [i]; gruppe[i] = gruppen.length;
+      for (var j = i + 1; j < pins.length; j++) if (gruppe[j] < 0 && g.some(function (x) { return pt[x].distanceTo(pt[j]) < 34; })) { g.push(j); gruppe[j] = gruppen.length; }
+      gruppen.push(g);
+    });
+    pins.forEach(function (e, i) {
+      var g = gruppe[i] >= 0 ? gruppen[gruppe[i]] : [i], dx = 0, dy = 0;
+      if (g.length > 1) {
+        var r = Math.max(26, 40 * g.length / (2 * Math.PI)), w = 2 * Math.PI * g.indexOf(i) / g.length - Math.PI / 2;
+        dx = Math.round(r * Math.cos(w)); dy = Math.round(r * Math.sin(w));
+      }
+      if (e.marker._versatz !== dx + ',' + dy) { e.marker._versatz = dx + ',' + dy; e.marker.setIcon(e.marker._pinIcon(dx, dy)); }
+    });
+  }
+  map.on('zoomend', auseinander);
+
+  // Legende: Einträge als Knöpfe — Karte ins Bild, hinzoomen, Popup öffnen; ausgeblendete Gruppe wird eingeblendet (Ges-use 0040)
+  var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function symbol(e) {
+    var f = document.createElement('span');
+    if (!e.nr) { f.textContent = '🏠 '; f.setAttribute('aria-hidden', 'true'); }
+    else { f.className = 'farbe'; f.style.background = GRUPPEN[e.gruppe].farbe; }
+    return f;
+  }
+  function knopf(e) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'leg-knopf';
+    b.setAttribute('aria-label', e.ort.name + ' auf der Karte zeigen');
+    var n = document.createElement('span'); n.className = 'nr'; n.textContent = e.nr ? e.nr + '.' : ''; b.appendChild(n);
+    b.appendChild(symbol(e));
+    if (e.ort.sp) { var z = document.createElement('span'); z.className = 'sp-zeichen ' + SPERRUNG[e.ort.sp].klasse; z.textContent = SPERRUNG[e.ort.sp].zeichen; z.setAttribute('aria-hidden', 'true'); b.appendChild(z); }
+    b.appendChild(document.createTextNode(e.ort.name + (e.ort.sp ? ' — ' + e.ort.spText : '')));
+    b.addEventListener('click', function () {
+      if (e.gruppe !== 'base' && !aktiv[e.gruppe]) { aktiv[e.gruppe] = true; anwenden(); }
+      var r = box.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) box.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+      var z = Math.max(map.getZoom(), ZIEL_ZOOM), ll = e.marker.getLatLng();
+      function auf() {
+        auseinander(); e.marker.openPopup();
+        var el = e.marker.getElement(); if (el) el.focus({ preventScroll: true });
+      }
+      if (still.matches) { map.setView(ll, z, { animate: false }); auf(); }
+      else { map.once('moveend', auf); map.flyTo(ll, z, { duration: 0.8 }); }
+    });
+    return b;
+  }
+  var leg = document.getElementById('legende'), legende = [];
+  Object.keys(GRUPPEN).forEach(function (g) {
+    var div = document.createElement('div');
+    var h = document.createElement('h4'); h.textContent = GRUPPEN[g].name; div.appendChild(h);
+    var ol = document.createElement('ol');
+    eintraege.forEach(function (e) {
+      if (e.gruppe !== g) return;
+      var li = document.createElement('li'); li.appendChild(knopf(e)); ol.appendChild(li);
+    });
+    div.appendChild(ol);
+    // ADR 0007: die Legende erklärt die Zeichen für Sperrungen am Pin
+    if (g === 'felsen') {
+      var ul = document.createElement('ul');
+      Object.keys(SPERRUNG).forEach(function (k) {
+        var li = document.createElement('li'), z = document.createElement('span');
+        z.className = 'sp-zeichen ' + SPERRUNG[k].klasse; z.textContent = SPERRUNG[k].zeichen; z.setAttribute('aria-hidden', 'true');
+        li.appendChild(z); li.appendChild(document.createTextNode('am Pin: ' + SPERRUNG[k].erklaerung)); ul.appendChild(li);
+      });
+      var li0 = document.createElement('li'); li0.className = 'meta';
+      li0.textContent = 'Kein Fels ist „frei“: Für 2027 gibt es noch keine Sperrliste.'; ul.appendChild(li0);
+      div.appendChild(ul);
+    }
+    leg.appendChild(div); legende.push({ el: div, gruppe: g });
+  });
+
+  // Gruppen ein-/ausblenden (Ges-use Ideen 0021, 0031): Base immer sichtbar, Ausschnitt bleibt stehen.
+  function anwenden() {
+    eintraege.forEach(function (e) {
+      var an = e.gruppe === 'base' || aktiv[e.gruppe];
+      if (an && !map.hasLayer(e.marker)) e.marker.addTo(map);
+      if (!an && map.hasLayer(e.marker)) e.marker.remove();
+    });
+    legende.forEach(function (l) { l.el.classList.toggle('gruppe-aus', !(l.gruppe === 'base' || aktiv[l.gruppe])); });
+    Array.prototype.forEach.call(document.querySelectorAll('.gruppen input[data-gruppe]'), function (c) { c.checked = !!aktiv[c.getAttribute('data-gruppe')]; });
+    auseinander();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.gruppen input[data-gruppe]'), function (c) {
+    c.addEventListener('change', function () { aktiv[c.getAttribute('data-gruppe')] = c.checked; anwenden(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.gruppen [data-alle]'), function (b) {
+    b.addEventListener('click', function () {
+      var an = b.getAttribute('data-alle') === 'an';
+      Object.keys(aktiv).forEach(function (x) { aktiv[x] = an; });
+      anwenden();
+    });
+  });
+  anwenden();
+  window.RENNSTEIG_KARTE = { map: map, eintraege: eintraege }; // für Tests im Browser
 })();
 </script>
 </body>
