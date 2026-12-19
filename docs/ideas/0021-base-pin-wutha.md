@@ -19,8 +19,8 @@ von Eisenach). Auf der Karte soll das 🏠 dort stehen statt auf dem Markt in Ei
 - `maxBounds` und der Startausschnitt der Karte enthalten Wutha und alle Felsen.
 - **Fahrzeiten:** Die Zeiten ab Base auf der Seite sind ab Eisenach (Zentrum) gerechnet. Bis
   [Idee 0022](0022-fahrzeiten-ab-wutha.md) entschieden ist, steht im Popup des 🏠 bzw. an den
-  Fahrzeiten ein kurzer Hinweis „Fahrzeiten ab Eisenach gerechnet, ab Wutha ca. 10 min weniger/mehr“.
-  Die Richtung wird pro Fels nicht geraten: Ein allgemeiner Hinweis „ab Eisenach gerechnet“ genügt.
+  Fahrzeiten ein kurzer Hinweis „Fahrzeiten ab Eisenach (Zentrum) gerechnet“. Es werden keine
+  Abweichungen geschätzt.
 - Der übrige Text der Seite bleibt „Base bei Eisenach“, nur die Karte wird präzisiert.
 - Es gibt keine Adresse, keinen Straßennamen und keine Namen.
 - Der Selbsttest ist grün.
