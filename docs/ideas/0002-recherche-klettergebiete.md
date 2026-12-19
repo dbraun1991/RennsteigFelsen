@@ -1,6 +1,6 @@
 # 0002: Recherche — Klettergebiete um Eisenach, Lauchagrund, Winterstein, Tambach-Dietharz
 
-Status: In Arbeit (Runner, 2026-12-19 16:31) · Value: 9 · Stand: 2026-12-19
+Status: Umgesetzt · Value: 9 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19, aus [Idee 0001](0001-kletterwochenende-grundidee.md)
 Berührt: docs/recherche/klettergebiete.md (neu), docs/ideas/README.md
 Konflikte: ADR 0004 (öffentlich, Urheberrecht des Kletterführers) — gelöst: nur öffentliche Quellen, Kletterführer nur als Verweis · ADR 0005 (nur gebohrt) — gelöst: Spalte „Art“, mobile Sicherung wird markiert, nicht empfohlen
@@ -62,4 +62,24 @@ thecrag.com, 27crags, Websites der Gemeinden, Naturschutz- und Forstbehörden.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-19.
+
+- Neu: `docs/recherche/klettergebiete.md` — Quellenlage, Namensprüfung, Vergleichstabelle (alle geforderten Spalten),
+  je Gebiet ein Absatz mit Koordinaten, Regeln und Sperrungen, allgemeine Regeln Thüringen, Hinweis zur Aktualität,
+  [Vorschlag]-Tagesempfehlung, Verweis auf den Führer.
+- Selbsttest (Forschungsidee): Links geprüft. Gelesen wurden DAV-Felsinfo, kvfl.com (48, 49, 50, 52, 767), thetopo.com,
+  Wikipedia, Nominatim und OSRM. Nicht abrufbar und so im Text markiert: thecrag (HTTP 403 für automatischen Abruf, Seiten
+  aus Suchergebnissen) und lvth.de (Serverfehler, nur als Text genannt, nicht verlinkt). kvfl 751 und der DAV-Artikel
+  „Klettern und Vogelschutz“ sind nur aus Index bzw. Suchergebnis bekannt (⚠️).
+- Kriterien:
+  - Vier Gebiete plus Einzelfelsen (Hangstein/Bärenfalle, Felsen südlich der Wartburg, Lauchagrund, Meisenstein, Treppenstein,
+    Falkenstein, Hülloch), Namen in Abschnitt 1 geprüft, korrigiert: Hangstein auf Ruhlaer Flur, „Tabarz“ → Bad Tabarz.
+  - Tabelle mit allen Spalten und Art-Werten; fehlende Daten als „k. A.“ bzw. ⚠️.
+  - Absatz je Gebiet; gebohrte Routen nur, wo öffentlich vorhanden (für den Falkenstein keine gefunden). Ringabstände und
+    Schlingenregeln: öffentlich nicht gefunden, als Lücke vermerkt.
+  - Koordinaten (Parkplatz, Fels) aus OpenStreetMap; wo nicht vorhanden, „k. A. ⚠️“ (Fels Lauchagrund, Meisenstein, Parkplatz Falkenstein/Hülloch).
+  - Regeln und Sperrungen je Gebiet; Monate meist unbekannt → „unklar, vorher prüfen“ (nach ADR 0007). Allgemeine Regeln mit Quelle.
+  - Abschnitt 5: Aktualität und wo prüfen. Abschnitt 6: [Vorschlag]-Empfehlung, nur für nicht gesperrte Termine.
+  - Kletterführer nur als Verweis, nichts übernommen. Keine privaten Angaben; Fahrten ab Eisenach (Markt).
+- Nicht geprüft: Stand vor Ort, Seitenzahlen im Führer (müssen aus dem gedruckten Buch ergänzt werden).
+- Hinweis: Die öffentlichen Quellen sind alt (kvfl 2005–2015). Idee 0011 zieht Sperrungen und Niveau nach ADR 0007 nach.

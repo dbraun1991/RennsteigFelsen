@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0002](0002-recherche-klettergebiete.md) | Recherche: Klettergebiete, Art (gebohrt?), Grad-Bänder, Regeln, Sperrungen | 9 | nur öffentliche Quellen, Kletterführer nur als Verweis |
 | [0003](0003-anfahrt-km-und-zeit-als-bild.md) | Anfahrt: km, Zeit, Spritkosten ab Duisburg, Streckenband wie ChristmasMarket | 8 | ab Eisenach (Zentrum) rechnen; Kosten pro Kopf bei 4 |
 | [0005](0005-recherche-termin-optionen.md) | Recherche: Termin-Optionen 2027 (Mai/Juni oder 2. Jahreshälfte) | 8 | Feiertage NRW + Thüringen, Klima, Sperrzeiten |
 | [0006](0006-recherche-drumherum-regentag-essen.md) | Recherche: Drumherum (Regentag, Essen, Abend) | 6 | wie Ges-use 0006/0010 |
@@ -97,6 +96,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0002](0002-recherche-klettergebiete.md) | Recherche: Klettergebiete, Regeln, Sperrungen | 9 | 2026-12-19 · `docs/recherche/klettergebiete.md`; öffentliche Quellen dünn und alt, Sperrungen meist „unklar“ |
 
 ## Verworfen
 
