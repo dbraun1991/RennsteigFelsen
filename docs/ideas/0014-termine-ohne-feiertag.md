@@ -1,4 +1,4 @@
-# 0014: Termin-Optionen ohne Feiertag (mit Urlaubstag)
+# 0014: Termin-Optionen: jedes Wochenende Fr–Mo, Feiertag nicht nötig
 
 Status: Umgesetzt · Value: 7 · Stand: 2026-12-19
 Quelle: Runner, 2026-12-19, bei Idee 0005
@@ -15,6 +15,8 @@ Hängt ab von: Idee 0004
 
 Diktat 2026-12-19 (wörtlich): „Geh bitte von Fr und Mo aus. Diese Tage sind dann per Definition Workation oder Ähnliches“ → [ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md).
 
+Nachtrag, Diktat 2026-12-19 (wörtlich): „Es kann auch ein normales wochenende sein - mit lang meine ich nur, dass wir es lang machen, nicht, dass es feirtag-lang seinmuss“
+
 ## Akzeptanzkriterien
 
 - `docs/recherche/termin.md` rechnet nach dem Modell aus ADR 0008: Jeder Kandidat geht von **Fr bis Mo**.
@@ -30,6 +32,9 @@ Diktat 2026-12-19 (wörtlich): „Geh bitte von Fr und Mo aus. Diese Tage sind d
 - Die **Sperr-Matrix** (Abschnitt 5) fasst die Wochenenden nach Monat oder Zeitraum zusammen, wenn die
   Sperrlage gleich ist. Sie gilt weiter verbindlich ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md)). Der Hinweis
   „Ende April 2027 nachsehen und Sperrzeiten im Kletterführer prüfen“ ist gut sichtbar.
+- Ein **normales Wochenende ist gleichwertig**. „Lang“ heißt nur, dass wir Fr–Mo bleiben, und nicht, dass ein
+  Feiertag dabei sein muss. Ein Feiertag zählt höchstens als kleiner Bonus (ein Klettertag mehr). Den Ausschlag
+  geben Sperrungen, Wetter, Tageslicht und Ferien bzw. voller Fels.
 - Die Top 3 als **[Vorschlag]** werden neu bewertet, mit mindestens einem Termin im Mai/Juni und
   einem in der 2. Jahreshälfte. Entschieden wird nichts.
 - Auf der Seite (`index.html`, Abschnitt Termin-Optionen) steht das neue Modell: „Fr und Mo arbeiten
