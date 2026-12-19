@@ -233,8 +233,8 @@
     <h2>Das Wichtigste in fünf Kacheln</h2>
     <div class="blick">
       <a class="kachel" href="#termin"><b>Termin</b>
-        <span>Offen. Fünf lange Wochenenden 2027 sind im Rennen (Himmelfahrt, Pfingsten, Fronleichnam, Weltkindertag,
-          Allerheiligen). Vorschlag der Recherche: Sa 18. – Mo 20. September, nach der Brutzeit.</span></a>
+        <span>Offen. Immer Fr bis Mo: Fr und Mo arbeiten wir von der Base aus, Sa und So klettern wir. Vorschlag der Recherche:
+          Fr 3. – Mo 6. September, nach der Brutzeit.</span></a>
       <a class="kachel" href="#anreise"><b>Anreise &amp; Kosten</b>
         <span>Duisburg → Eisenach ca. 3½ h · 325 km ohne Stau. Sprit hin, zurück und vor Ort: ca. 30 € pro Kopf mit einem Auto,
           ca. 60 € mit zwei Autos.</span></a>
@@ -539,111 +539,97 @@
   </div>
 </section>
 
-<!-- Termin-Optionen (Idee 0005, docs/recherche/termin.md). Es wird nichts entschieden. -->
+<!-- Termin-Optionen (Idee 0005, umgestellt in Idee 0014; docs/recherche/termin.md). Es wird nichts entschieden.
+     ADR 0008: jeder Termin geht von Fr bis Mo, Fr und Mo sind Workation an der Base, Sa und So volle Klettertage. -->
 <section id="termin" class="alt">
   <div class="wrap">
     <p class="eyebrow">Termin-Optionen</p>
-    <h2>Fünf lange Wochenenden 2027</h2>
-    <p>Lange Wochenenden mit Feiertag in NRW oder Thüringen, Mai bis Dezember 2027. <b>Entschieden ist nichts</b> — das machen wir
-      zusammen, nachdem die Sperrliste für 2027 da ist. Im Juni, Juli und August gibt es keinen Feiertag; dort geht ein langes
-      Wochenende nur mit Urlaubstag.</p>
+    <h2>Freitag bis Montag, Mai bis Oktober 2027</h2>
+    <p><b>Fr und Mo arbeiten wir von der Base aus, Sa und So klettern wir</b> — ist Fr oder Mo ein Feiertag, wird daraus ein dritter
+      Klettertag. Nach Feierabend geht es an den Fels, solange es hell ist. Verglichen sind alle 27 Wochenenden von Mai bis Oktober 2027.
+      <b>Entschieden ist nichts</b> — das machen wir zusammen, nachdem die Sperrzeiten für 2027 geprüft sind.</p>
+
+    <!-- ADR 0007 + 0008: Sperrungen sind verbindlich; Prüf-Hinweis gut sichtbar vor den Vorschlägen. Keine Anfragen an Verbände oder Behörden. -->
+    <div class="hinweis">
+      <h3>Ende April 2027 nachsehen</h3>
+      <p>Für 2027 gibt es noch keine Sperrliste. <b>Ende April 2027</b> nachsehen und die <b>Sperrzeiten im Kletterführer</b> prüfen;
+        bei einem Termin im Mai/Juni eine Woche vor der Fahrt noch einmal, ab August kurz vor der Fahrt. Wo: <a href="#wissen">Regeln und Sperrungen</a>.</p>
+    </div>
+
+    <h3>Top 3 — Vorschlag der Recherche, nicht entschieden</h3>
     <div class="termine">
       <article class="termin">
-        <h3>A · Do 6. – So 9. Mai</h3>
+        <h3>1 · Fr 3. – Mo 6. Sept.</h3>
         <dl>
-          <dt>Feiertag</dt><dd>Christi Himmelfahrt (beide Länder), 4 Tage mit Brückentag Fr</dd>
-          <dt>Wetter</dt><dd>12,8 °C, ca. 9 Regentage, 203 h Sonne im Mai; Sonnenuntergang ca. 20:45</dd>
-          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b>: mitten in der Brutzeit, Habichtskopf gesperrt, Teufelsgrat und Falkenstein fraglich</dd>
-          <dt>Andrang</dt><dd>Thüringen Fr schulfrei → voll</dd>
-          <dt>Eindruck ⚠️</dt><dd>mittel</dd>
-        </dl>
-      </article>
-      <article class="termin">
-        <h3>B · Sa 15. – Mo 17. Mai</h3>
-        <dl>
-          <dt>Feiertag</dt><dd>Pfingstmontag (beide Länder), 3 Tage</dd>
-          <dt>Wetter</dt><dd>wie A; Sonnenuntergang ca. 21:00</dd>
-          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b> (wie A)</dd>
-          <dt>Andrang</dt><dd>bundesweit frei, NRW Di schulfrei → voll, Stau auf der Anreise</dd>
-          <dt>Eindruck ⚠️</dt><dd>eher schwach</dd>
-        </dl>
-      </article>
-      <article class="termin">
-        <h3>C · Do 27. – So 30. Mai</h3>
-        <dl>
-          <dt>Feiertag</dt><dd>Fronleichnam, <b>nur NRW</b>; 4 Tage mit Brückentag Fr</dd>
-          <dt>Wetter</dt><dd>wie A; Sonnenuntergang ca. 21:20</dd>
-          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b> (wie A), etwas später in der Saison, frühere Freigabe möglich ⚠️</dd>
-          <dt>Andrang</dt><dd>in Thüringen Werktag → Do/Fr ruhiger; Hessen hat frei</dd>
-          <dt>Eindruck ⚠️</dt><dd>mittel bis gut</dd>
-        </dl>
-      </article>
-      <article class="termin">
-        <h3>D · Sa 18. – Mo 20. Sept.</h3>
-        <dl>
-          <dt>Feiertag</dt><dd>Weltkindertag, <b>nur Thüringen</b> — aus NRW braucht man den Mo als Urlaubstag</dd>
-          <dt>Wetter</dt><dd>13,5 °C, ca. 9 Regentage, 149 h Sonne im September; Sonnenuntergang 19:22</dd>
-          <dt>Sperrungen</dt><dd>Risiko <b>niedrig</b>: nach allen gefundenen Brutzeiten (auch Habichtskopf bis 31.7.)</dd>
-          <dt>Andrang</dt><dd>keine Ferien; Thüringer haben frei</dd>
+          <dt>Klettertage</dt><dd>2 (Sa, So); Ausweichtermin Fr 10. – Mo 13. Sept.</dd>
+          <dt>Feierabend</dt><dd>Sonnenuntergang Fr 20:02, Mo 19:56 → ca. 3 h Licht nach 17 Uhr</dd>
+          <dt>Wetter</dt><dd>13,5 °C, ca. 9 Regentage, 149 h Sonne im September</dd>
+          <dt>Sperrungen</dt><dd>nach allen gefundenen Brutzeiten (auch Habichtskopf bis 31.7.); nur Hülloch ganzjährig gesperrt</dd>
+          <dt>Ferien</dt><dd>keine, weder NRW noch Thüringen</dd>
           <dt>Eindruck ⚠️</dt><dd>gut</dd>
         </dl>
       </article>
       <article class="termin">
-        <h3>E · Sa 30. Okt. – Mo 1. Nov.</h3>
+        <h3>2 · Fr 25. – Mo 28. Juni</h3>
         <dl>
-          <dt>Feiertag</dt><dd>Allerheiligen, <b>nur NRW</b>; 3 Tage</dd>
-          <dt>Wetter</dt><dd>8,9 °C, ca. 10 Regentage, 98 h Sonne im Oktober; Sonnenuntergang 16:55 (Winterzeit)</dd>
-          <dt>Sperrungen</dt><dd>Risiko niedrig (wie D)</dd>
-          <dt>Andrang</dt><dd>NRW-Herbstferien → Stau; in Thüringen Mo Werktag</dd>
-          <dt>Eindruck ⚠️</dt><dd>schwach (kalt, kurz)</dd>
+          <dt>Klettertage</dt><dd>2 (Sa, So)</dd>
+          <dt>Feierabend</dt><dd>Sonnenuntergang 21:37 → ca. 4½ h Licht nach 17 Uhr, längstes Licht des Jahres</dd>
+          <dt>Wetter</dt><dd>16,0 °C, ca. 10 Regentage, 209 h Sonne im Juni</dd>
+          <dt>Sperrungen</dt><dd>Habichtskopf <b>gesperrt</b>; Teufelsgrat und Falkenstein fraglich. Ende der typischen Falken-Sperre (30.6.), bessere Chance auf Freigaben als im Mai ⚠️</dd>
+          <dt>Ferien</dt><dd>keine (Sommerferien erst ab 10.7.)</dd>
+          <dt>Eindruck ⚠️</dt><dd>gut</dd>
+        </dl>
+      </article>
+      <article class="termin">
+        <h3>3 · Fr 14. – Mo 17. Mai</h3>
+        <dl>
+          <dt>Klettertage</dt><dd><b>3</b> — Pfingstmontag ist Feiertag (beide Länder)</dd>
+          <dt>Feierabend</dt><dd>Fr: Sonnenuntergang 20:58 → ca. 4 h Licht nach 17 Uhr</dd>
+          <dt>Wetter</dt><dd>12,8 °C, ca. 9 Regentage, 203 h Sonne im Mai</dd>
+          <dt>Sperrungen</dt><dd>mitten in der Brutzeit: Habichtskopf <b>gesperrt</b>, Teufelsgrat und Falkenstein fraglich</dd>
+          <dt>Ferien</dt><dd>bundesweit frei, NRW Di 18.5. schulfrei → voll, Stau</dd>
+          <dt>Eindruck ⚠️</dt><dd>mittel bis gut</dd>
         </dl>
       </article>
     </div>
-    <p class="meta">Wetter: DWD-Mittel 1991–2020, Station Eisenach; Regentage (≥ 1 mm) eigene Auszählung der Recherche aus der Station
-      Waltershausen ⚠️. An den Felsen ist es nasser: Tabarz (415 m) hat im Mai und September je 79 mm Niederschlag, Eisenach 69 und 58 mm.</p>
+    <p class="meta">Bei Termin 2 und 3 stützt sich der Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein, sofern dort nichts
+      gesperrt ist. Weitere Kandidaten: Fr 17. – Mo 20. Sept. (Mo Feiertag nur in Thüringen), Fr 29. Okt. – Mo 1. Nov. (3 Klettertage,
+      aber kalt, dunkel, NRW-Herbstferien). Himmelfahrt und Fronleichnam fallen 2027 auf einen Donnerstag und bringen im Modell Fr–Mo
+      keinen dritten Klettertag. Alle 27 Wochenenden mit Licht, Ferien und Sperrlage: <a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md#7-alle-wochenenden-mai-bis-oktober-2027-frmo">termin.md, Abschnitt 7</a>.
+      Wetter: DWD-Mittel 1991–2020, Station Eisenach; Regentage (≥ 1 mm) eigene Auszählung der Recherche aus der Station Waltershausen ⚠️.
+      Sonnenuntergang: eigene Rechnung, an timeanddate geprüft ⚠️.</p>
 
-    <h3>Welcher Fels ist zu welchem Termin frei?</h3>
-    <!-- ADR 0007: Sperrungen sind verbindlich; „gesperrt“ wird nie empfohlen. Nirgends steht „frei“, weil keine Quelle es belegt. -->
+    <h3>Welcher Fels ist wann frei?</h3>
+    <!-- ADR 0007: Sperrungen sind verbindlich; „gesperrt“ wird nie empfohlen. Nirgends steht „frei“, weil keine Quelle es belegt.
+         Idee 0014: Wochenenden mit gleicher Sperrlage sind zu Zeiträumen zusammengefasst. -->
     <div class="tabelle-wrap">
       <table class="matrix">
         <thead>
-          <tr><th scope="col">Fels</th><th scope="col">A · 6.–9.5.</th><th scope="col">B · 15.–17.5.</th><th scope="col">C · 27.–30.5.</th><th scope="col">D · 18.–20.9.</th><th scope="col">E · 30.10.–1.11.</th></tr>
+          <tr><th scope="col">Fels</th><th scope="col">Mai/Juni<br><span class="meta">30.4. – 28.6.</span></th><th scope="col">Juli<br><span class="meta">2.7. – 2.8.</span></th><th scope="col">August bis Oktober<br><span class="meta">6.8. – 1.11.</span></th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Lauchagrund (übrige Felsen)</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
           <tr><th scope="row">Lauchagrund – Habichtskopf</th>
-            <td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Sperre bis 31.7. vorbei, Freigabe nicht belegt</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️ <span class="meta">bis 31.7.</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Sperre bis 31.7. vorbei, Freigabe nicht belegt</span></td></tr>
           <tr><th scope="row">Lauchagrund – Teufelsgrat</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
           <tr><th scope="row">Meisenstein</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
           <tr><th scope="row">Falkenstein</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
           <tr><th scope="row">Felsen südlich der Wartburg ⚠️</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="meta">Felsen am Hülloch: zu jedem Termin gesperrt (ganzjährig, siehe <a href="#klettern">Klettern</a>). Für 2027 gibt es
-      noch keine Sperrliste; nirgends steht „frei“, weil keine Quelle es belegt.</p>
+    <p class="meta">Mai/Juni und Juli haben dieselbe Sperrlage; Juli steht extra, weil dort die typische Brutzeit endet. Felsen am Hülloch:
+      immer gesperrt (ganzjährig, siehe <a href="#klettern">Klettern</a>). Nirgends steht „frei“, weil keine Quelle es belegt.</p>
 
-    <div class="hinweis ruhig">
-      <h3>Vorschlag der Recherche — nicht entschieden</h3>
-      <ol>
-        <li><b>D, 18.–20. September:</b> nach allen gefundenen Brutzeiten, noch 13,5 °C, Licht bis 19:20. Nachteil: aus NRW braucht man den
-          Montag als Urlaubstag. Alternativ Fr–So.</li>
-        <li><b>C, 27.–30. Mai:</b> 4 Tage, in Thüringen Werktag (ruhiger am Fels), lange Tage. Nachteil: noch Brutzeit — Habichtskopf
-          gesperrt, Teufelsgrat und Falkenstein fraglich; Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein stützen,
-          sofern dort nichts gesperrt ist.</li>
-        <li><b>A, 6.–9. Mai:</b> 4 Tage, aber früher in der Brutzeit und in Thüringen voller.</li>
-      </ol>
-      <p class="meta">Pfingsten (B) ist kurz und voll, Allerheiligen (E) kalt und dunkel. November und Dezember sind für ein geplantes
-        Wochenende draußen nicht geeignet (Mittel 4,5 °C bzw. 1,4 °C, Sonnenuntergang vor 17 Uhr).</p>
-    </div>
-    <details class="quellen"><summary>Quellen (6)</summary>
+    <details class="quellen"><summary>Quellen (7)</summary>
       <ul>
-        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md">Recherche: termin.md</a></li>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md">Recherche: termin.md</a> ·
+          <a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md">ADR 0008: Fr–Mo mit Workation</a></li>
         <li><a href="https://www.schulferien.org/deutschland/feiertage/2027/">schulferien.org: Feiertage 2027</a> ·
           <a href="https://recht.nrw.de/lrgv/gesetz/01012000-bekanntmachung-der-neufassung-des-gesetzes-ueber-die-sonn-und-feiertage/">Feiertagsgesetz NRW</a> ·
           <a href="https://www.kirchenrecht-ekm.de/pdf/9627.pdf">Thüringer Feier- und Gedenktagsgesetz</a></li>
@@ -671,8 +657,8 @@
       <p>Brutsperren (Wanderfalke, Uhu) werden <b>jedes Jahr neu</b> gesetzt und während der Saison angepasst. In Thüringen wurden
         Sperrungen und Freigaben in den gefundenen Jahren <b>im April</b> gemeldet ⚠️. Die Recherche schlägt vor:</p>
       <ul>
-        <li>Termin im Mai: <b>Ende April 2027</b> prüfen und <b>eine Woche vor der Fahrt</b> noch einmal.</li>
-        <li>Termin im September/Oktober: <b>kurz vor der Fahrt</b> prüfen (ganzjährige Sperrungen, späte Freigaben).</li>
+        <li>Termin im Mai/Juni: <b>Ende April 2027</b> prüfen und <b>eine Woche vor der Fahrt</b> noch einmal.</li>
+        <li>Termin ab August: <b>kurz vor der Fahrt</b> prüfen (ganzjährige Sperrungen, späte Freigaben).</li>
         <li>Am Fels: Schilder am Zustieg beachten. Im Zweifel nicht klettern.</li>
       </ul>
     </div>

@@ -88,15 +88,17 @@ flowchart TD
 | [0001](0001-kletterwochenende-grundidee.md) | Langes Kletterwochenende im Thüringer Wald (Sammelidee) | – | aufgeteilt in 0002–0010; offen: Termin, Niveau (später in der Gruppe) |
 | [0012](0012-sperrungen-2027-anfragen.md) | Sperrungen 2027 direkt anfragen, Ende April nachsehen | – | Runner bei 0011; nach außen, Nutzer entscheidet |
 | [0013](0013-reisetipps-abfahrt-tanken.md) | Reisetipps: Abfahrtszeit, Ausweichroute, Tanken | – | Runner bei 0003 |
-| [0014](0014-termine-ohne-feiertag.md) | Termin-Optionen ohne Feiertag (mit Urlaubstag) | – | Runner bei 0005 |
 | [0015](0015-drumherum-2027-nachpruefen.md) | Drumherum: Öffnungszeiten 2027, Hallen-Radius, Kletterladen | – | Runner bei 0006 |
 | [0016](0016-seite-felsauswahl-nachschaerfen.md) | Seite: Felsauswahl nachschärfen (Hangstein, Treppenstein, Wartburg-Felsen), README-Stand | – | Runner bei 0004 |
 | [0017](0017-karte-nachschaerfen.md) | Karte nachschärfen: Sperr-Zeichen, Lauchagrund-Pins, Koordinaten aus dem Führer | – | Runner bei 0007 |
+| [0018](0018-anreise-abreise-zeiten.md) | An- und Abreisezeit, Feiertags-Donnerstag, Weltkindertag | – | Runner bei 0014 |
+| [0019](0019-nachfragen-formulierung-adr-0008.md) | „Bei der Behörde nachfragen“ an ADR 0008 anpassen | – | Runner bei 0014; Widerspruch zu ADR 0008 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0014](0014-termine-ohne-feiertag.md) | Termin-Optionen Fr–Mo mit Workation (ADR 0008) | 7 | 2026-12-19 · 27 Wochenenden; Top 3 [Vorschlag]: 3.–6.9., 25.–28.6., 14.–17.5. |
 | [0007](0007-karte-leaflet-base-und-felsen.md) | Karte: Base 🏠 und Felsen, Leaflet, Gruppen-Filter | 7 | 2026-12-19 · 14 Pins, Gruppen-Filter, Legende; Felsen-Pins meist am Parkplatz ⚠️ |
 | [0004](0004-seite.md) | Seite wie Ges-use: Anfahrt als Band, Klettertabelle, Termin-Optionen | 9 | 2026-12-19 · `index.html`, `start.sh` (Port 8769), Workflow; Hangstein ausgeblendet (mobile Sicherung) |
 | [0006](0006-recherche-drumherum-regentag-essen.md) | Recherche: Drumherum (Regentag, Essen, Abend) | 6 | 2026-12-19 · `docs/recherche/drumherum.md`; Halle nur in Erfurt (55 min), kein Kletterladen gefunden ⚠️ |

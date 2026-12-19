@@ -1,11 +1,22 @@
-# Termin-Optionen 2027 — lange Wochenenden Mai/Juni und 2. Jahreshälfte
+# Termin-Optionen 2027 — Wochenenden Fr–Mo, Mai bis Oktober
 
-Recherche zu [Idee 0005](../ideas/0005-recherche-termin-optionen.md). Abrufdatum: **2026-12-19**.
+Recherche zu [Idee 0005](../ideas/0005-recherche-termin-optionen.md), umgestellt auf das Modell Fr–Mo in
+[Idee 0014](../ideas/0014-termine-ohne-feiertag.md) ([ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md)). Abrufdatum: **2026-12-19**.
 ⚠️ = unsicher, alt, eigene Rechnung oder nur aus einem Suchergebnis. **Entschieden wird hier nichts** — das macht die Gruppe.
 
 Rahmen: 4 Personen, Start Duisburg (NRW), Base bei Eisenach (Thüringen), gebohrte Routen, Fokus UIAA 5–6, an starken Tagen 7–8
 ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md), ersetzt ADR 0005). **Sperrungen sind verbindlich** (ADR 0007).
 Die Felsen und ihr Sperr-Stand kommen aus der Recherche zu Idee 0002: [klettergebiete.md](klettergebiete.md).
+
+**Modell Fr–Mo** ([ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md)): Jeder Termin geht von **Freitag bis Montag**
+an der Base bei Eisenach. **Fr und Mo sind Workation** (wir arbeiten von der Base aus), dafür braucht niemand Urlaub. **Sa und So sind
+volle Klettertage.** Ist Fr oder Mo ein Feiertag, wird daraus ein dritter voller Klettertag. Fr und Mo nach Feierabend klettern geht nur,
+solange es hell ist (Abschnitt 4 und 7). Es gibt **keine Anfragen** an Verbände, Felsbetreuer oder Behörden (ADR 0008); Sperrzeiten
+kommen aus öffentlichen Quellen und aus dem gedruckten Kletterführer.
+
+> **Ende April 2027 nachsehen und die Sperrzeiten im Kletterführer prüfen.** Für 2027 gibt es noch keine Sperrliste (Abschnitt 5).
+> Bei einem Termin im Mai/Juni Ende April 2027 prüfen und eine Woche vor der Fahrt noch einmal; bei einem Termin ab August kurz vor
+> der Fahrt. Sperrungen sind verbindlich ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md)).
 
 ## 1. Feiertage 2027 (NRW und Thüringen)
 
@@ -35,20 +46,22 @@ Fronleichnam in Thüringen: Das Gesetz erlaubt ihn per Verordnung nur für Gemei
 wahrscheinlich nicht ⚠️. Nachbarland **Hessen** hat Fronleichnam als Feiertag ([schulferien.org](https://www.schulferien.org/deutschland/feiertage/2027/)) —
 Eisenach liegt an der Grenze zu Hessen, also eher Andrang aus Hessen ⚠️ (Einschätzung).
 
-### 1.1 Lange Wochenenden (mindestens 3 Tage) Mai bis Dezember 2027
+### 1.1 Feiertage im Modell Fr–Mo (bisherige Kandidaten A–E)
 
-„Frei“ heißt: Wochenende + gesetzlicher Feiertag. Brückentage brauchen einen Urlaubstag.
+Bis 2026-12-19 (Idee 0005) zählten hier nur lange Wochenenden mit Feiertag, teils mit Brückentag als Urlaubstag. Nach
+[ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md) geht jeder Kandidat von **Fr bis Mo**; ein Feiertag zählt nur,
+wenn er auf Fr oder Mo fällt (dann 3 volle Klettertage). Die Kandidaten A–E heißen weiter so, umgestellt auf Fr–Mo:
 
-| # | Zeitraum | Tage | Grund | Gilt für | Brückentag |
+| # | bisher | jetzt (Fr–Mo) | volle Klettertage | Feiertag im Zeitraum | Anmerkung |
 |---|---|---|---|---|---|
-| A | Do 6.5. – So 9.5. | 4 (nur mit Brückentag am Stück) | Christi Himmelfahrt | NRW + Thüringen | **Fr 7.5.** (in Thüringen schulfrei, s. Ferien) |
-| B | Sa 15.5. – Mo 17.5. | 3 | Pfingsten | NRW + Thüringen | – (Di 18.5. in NRW schulfrei, kein Feiertag) |
-| C | Do 27.5. – So 30.5. | 4 | Fronleichnam | **nur NRW** (Thüringen: normaler Werktag ⚠️) | **Fr 28.5.** |
-| D | Sa 18.9. – Mo 20.9. | 3 | Weltkindertag | **nur Thüringen** — wer in NRW arbeitet, braucht Mo 20.9. Urlaub | (für NRW: Mo 20.9. als Urlaubstag) |
-| E | Sa 30.10. – Mo 1.11. | 3 | Allerheiligen (+ Reformationstag So 31.10. in Thüringen) | **nur NRW** (Thüringen: Mo normaler Werktag) | – |
+| A | Do 6.5. – So 9.5. | **Fr 7.5. – Mo 10.5.** | 2 | Christi Himmelfahrt Do 6.5. liegt **davor** | Fr 7.5. (Brückentag) ist Workation; in Thüringen schulfrei. Anreise schon am Feiertag Do möglich ⚠️ (eigene Überlegung, außerhalb des Modells) |
+| B | Sa 15.5. – Mo 17.5. | **Fr 14.5. – Mo 17.5.** | **3** | Pfingstmontag 17.5. (NRW + Thüringen) | einziger Termin Mai/Juni mit 3 Klettertagen |
+| C | Do 27.5. – So 30.5. | **Fr 28.5. – Mo 31.5.** | 2 | Fronleichnam Do 27.5. (**nur NRW**) liegt **davor** | Fr 28.5. ist Workation; in Thüringen Werktag. Anreise am Feiertag Do möglich ⚠️ (wie A) |
+| D | Sa 18.9. – Mo 20.9. | **Fr 17.9. – Mo 20.9.** | 2, **3 nur wenn der Mo für euch frei ist** ⚠️ | Weltkindertag Mo 20.9. (**nur Thüringen**) | Ob der Thüringer Feiertag bei Workation für jemanden mit Arbeitgeber in NRW frei ist, ist nicht recherchiert ⚠️ — das weiß jede:r selbst |
+| E | Sa 30.10. – Mo 1.11. | **Fr 29.10. – Mo 1.11.** | **3** | Allerheiligen Mo 1.11. (**nur NRW**); Reformationstag So 31.10. (nur Thüringen) | Sommerzeit endet So 31.10.; Mo Sonnenuntergang 16:55 |
 
-Keine langen Wochenenden durch Feiertage: **Juni, Juli, August** (kein Feiertag), **3. Oktober** (Sonntag), **Weihnachten** (Sa/So).
-Dort geht ein langes Wochenende nur mit Urlaubstag.
+Feiertage am Samstag oder Sonntag (1.5., 3.10., 31.10.) bringen keinen Zusatztag. Alle Wochenenden Mai bis Oktober 2027 stehen in
+**Abschnitt 7**; Wochentage mit Python `datetime` nachgerechnet.
 
 ## 2. Schulferien 2027 (Hinweis auf vollen Fels und Stau)
 
@@ -66,11 +79,14 @@ Quelle: KMK-Ferienkalender [Schuljahr 2026/27](https://www.kmk.org/fileadmin/Dat
 | Weihnachten | 24.12.2027 – 8.1.2028 | 23.12. – 31.12.2027 |
 
 Was das für die Kandidaten heißt (Einschätzung ⚠️, Andrang am Fels ist nirgends gezählt):
-- **A Himmelfahrt:** Thüringen schulfrei am Fr 7.5. → Familien und Einheimische unterwegs, voll.
-- **B Pfingsten:** bundesweit frei, in NRW Di 18.5. schulfrei → Stau auf der A4/A44 wahrscheinlich.
-- **C Fronleichnam:** in Thüringen normaler Schultag und Werktag → Thüringer Kletterer erst am Wochenende; Andrang aus Hessen möglich.
-- **D Weltkindertag:** keine Schulferien, aber Feiertag in Thüringen → Einheimische am Fels.
-- **E Allerheiligen:** mitten in den **NRW-Herbstferien** (23.10.–6.11.) → Stau auf der Anreise; Thüringer Herbstferien enden am 23.10.
+- **A Fr 7.–Mo 10.5. (nach Himmelfahrt):** Thüringen schulfrei am Fr 7.5. → Familien und Einheimische unterwegs, voll.
+- **B Fr 14.–Mo 17.5. (Pfingsten):** bundesweit frei, in NRW Di 18.5. schulfrei → Stau auf der A4/A44 wahrscheinlich.
+- **C Fr 28.–Mo 31.5. (nach Fronleichnam):** in Thüringen normaler Schultag und Werktag → am Fr ruhiger am Fels; Andrang aus Hessen am Do/Fr möglich.
+- **D Fr 17.–Mo 20.9. (Weltkindertag):** keine Schulferien, aber Feiertag in Thüringen → Einheimische am Fels.
+- **E Fr 29.10.–Mo 1.11. (Allerheiligen):** mitten in den **NRW-Herbstferien** (23.10.–6.11.) → Stau auf der Anreise; Thüringer Herbstferien enden am 23.10.
+- **Sommer:** Die Wochenenden Fr 9.7. bis Mo 30.8. liegen in den Sommerferien von Thüringen (10.7.–20.8.) oder NRW (19.7.–31.8.),
+  vom 16.7. bis 23.8. in beiden → Stau und volle Felsen wahrscheinlicher. **Herbst:** 8.10. bis 25.10. Thüringer Herbstferien,
+  ab 23.10. NRW. Je Wochenende: Abschnitt 7.
 
 ## 3. Klima Eisenach / Thüringer Wald
 
@@ -125,7 +141,14 @@ Parameter `month=` ändern). Ortszeit, bis 31.10. Sommerzeit. Stichproben mit ei
 | 15. November | 07:34 | 16:31 | ca. 17:08 ⚠️ (eigene Rechnung; Abruf lieferte 17:48, offensichtlich falsch) | 8 h 57 min |
 | 15. Dezember | 08:14 | 16:12 | 16:51 | 7 h 57 min |
 
-## 5. Sperrungen je Fels und Kandidat (verbindlich, ADR 0007)
+**Feierabend-Klettern Fr und Mo** (Modell Fr–Mo, ADR 0008): Gerechnet ist die Zeit von **17 Uhr bis Sonnenuntergang**. Den
+Sonnenuntergang für jeden Fr und Mo von Mai bis Oktober 2027 ist mit derselben NOAA-Näherung gerechnet (Eisenach Markt,
+50,9747 N / 10,3198 O) und an den Tagen der Tabelle oben gegen timeanddate geprüft: Abweichung ≤ 2 min ⚠️ (eigene Rechnung). Werte
+je Wochenende in Abschnitt 7. Davon geht die Fahrt ab: ab Eisenach ca. 30 min zum Meisenstein, ca. 35 min in den Lauchagrund
+([klettergebiete.md, Abschnitt 2](klettergebiete.md#2-vergleichstabelle)), plus Zustieg. Faustregel [Vorschlag]: ab etwa 3 h Licht nach
+17 Uhr (Mai bis Anfang September) lohnt sich ein Feierabend am Fels; unter 2 h (ab Oktober) kaum noch.
+
+## 5. Sperrungen je Fels und Zeitraum (verbindlich, ADR 0007)
 
 **Lage der Quellen:** Es gibt **keine öffentliche Sperrliste für 2027** (sie wird jedes Jahr neu festgelegt). Die Thüringer Sperrliste
 des Landesverbands war am 19.12.2026 nicht erreichbar, die DAV-Felsinfo nennt keine einzelnen Felsen. Die einzigen felsgenauen
@@ -136,19 +159,30 @@ Angaben sind alte Meldungen auf kvfl.com (2007–2013), gesammelt in [klettergeb
 (zuletzt geändert 9.3.2023): allgemein „von Januar/Februar bis Juni/Juli“; Beispiele: Frankenjura Wanderfalke 1.2.–30.6., Uhu 1.1.–31.7.;
 Elbsandstein Wanderfalke 15.2.–30.6., Uhu 15.1.–15.8. Ohne Brut oder nach dem Ausfliegen wird früher freigegeben.
 Im Lauchagrund ist der Habichtskopf laut kvfl „im Normalfall … jedes Jahr bis 31. Juli gesperrt“ ([kvfl.com, 11.4.2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/) ⚠️).
-→ Alle **Mai-Termine** liegen mitten in diesen Zeiten, **September und Oktober** danach ⚠️.
+→ Alle Termine **Mai und Juni** liegen mitten in diesen Zeiten, **Juli** am Ende (Habichtskopf noch gesperrt), **August bis Oktober**
+danach ⚠️.
 
-| Fels (aus Idee 0002) | A Himmelfahrt 6.–9.5. | B Pfingsten 15.–17.5. | C Fronleichnam 27.–30.5. | D Weltkindertag 18.–20.9. | E Allerheiligen 30.10.–1.11. | Quelle, Bezugsjahr |
-|---|---|---|---|---|---|---|
-| Hangstein + Bärenfalle | unklar, vorher prüfen — **Wanderfalken-Sperre wahrscheinlich** ⚠️ | unklar, vorher prüfen — Wanderfalke wahrscheinlich ⚠️ | unklar, vorher prüfen — Wanderfalke wahrscheinlich ⚠️ | unklar, vorher prüfen | unklar, vorher prüfen | [kvfl.com, 30.4.2013](https://kvfl.com/blog/freigabe-nordoestlicher-hangstein/751/): Wanderfalke brütet, Horst wechselt, NO-Hangstein 2013 freigegeben (Bezugsjahr **2013**) ⚠️ |
-| Felsen südlich der Wartburg ⚠️ | unklar, vorher prüfen (Naturschutzgebiet, ob Klettern erlaubt ist, unklar) | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | Suchergebnis zu `climb.spider-net.de`, ca. 10 Jahre alt, Bezugsjahr k. A. ⚠️ |
-| Lauchagrund (übrige Felsen) | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | Vogelbrut-Sperren je Fels und Jahr ([kvfl.com, 2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/)) ⚠️ |
-| ↳ Lauchagrund – Habichtskopf | **gesperrt** (Brutzeit Falke, bis 31.7.) ⚠️ | **gesperrt** (Brutzeit Falke, bis 31.7.) ⚠️ | **gesperrt** (Brutzeit Falke, bis 31.7.) ⚠️ | unklar, vorher prüfen (Sperre laut Quelle bis 31.7., also vorbei; Freigabe nicht belegt) | unklar, vorher prüfen (wie D) | [kvfl.com, 11.4.2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/): „im Normalfall … jedes Jahr bis 31. Juli gesperrt“, Beginn k. A.; 2007 ausnahmsweise frei (Bezugsjahr **2007**) ⚠️ |
-| ↳ Lauchagrund – Teufelsgrat | unklar, vorher prüfen — Falkenbrut möglich ⚠️ | unklar, vorher prüfen — Falkenbrut möglich ⚠️ | unklar, vorher prüfen — Falkenbrut möglich ⚠️ | unklar, vorher prüfen | unklar, vorher prüfen | [kvfl.com, 11.4.2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/): 2007 Ausstiege von drei Wegen gesperrt, Zeitraum k. A. (Bezugsjahr **2007**) ⚠️ |
-| Meisenstein | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | keine Sperrangabe gefunden ([klettergebiete.md 3.4](klettergebiete.md#34-meisenstein-und-treppenstein-winterstein)) |
-| Treppenstein | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | keine Angaben |
-| Falkenstein | unklar, vorher prüfen — **befristete Brutsperre erwähnt** ⚠️ | unklar, vorher prüfen — Brutsperre möglich ⚠️ | unklar, vorher prüfen — Brutsperre möglich ⚠️ | unklar, vorher prüfen | unklar, vorher prüfen | [thecrag](https://www.thecrag.com/de/klettern/germany/tambach-dietharz) nur Suchergebnis-Ausschnitt, Bezugsjahr k. A. ⚠️ |
-| Felsen am Hülloch | **gesperrt** (ganzjährig, Eigentümer) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | [kvfl.com, 21.2.2011](https://kvfl.com/blog/huelloch-gesperrt/348/): Grundstückseigentümer verbietet Betreten und Klettern (Bezugsjahr **2011**); Aufhebung nicht gefunden ⚠️ |
+> **Ende April 2027 nachsehen und die Sperrzeiten im Kletterführer prüfen.** Der gedruckte Kletterführer ist vor Kurzem erschienen,
+> seine Sperrzeiten gelten als aktuell ([ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md)).
+> Bitte hier die Seite eintragen: Sperrzeiten im Führer S. ?. Keine Anfragen an Verbände oder Behörden (ADR 0008).
+
+Die Matrix fasst die Wochenenden (Abschnitt 7) nach Zeiträumen mit **gleicher Sperrlage** zusammen. Mai/Juni und Juli haben dieselben
+Werte; Juli steht trotzdem extra, weil dort das Ende der typischen Brutzeit liegt.
+
+| Fels (aus Idee 0002) | **Mai/Juni** — Fr 30.4.–Mo 3.5. bis Fr 25.–Mo 28.6. (Wochenenden 1–9, darin A, B, C) | **Juli** — Fr 2.–Mo 5.7. bis Fr 30.7.–Mo 2.8. (Wochenenden 10–14) | **August bis Oktober** — Fr 6.–Mo 9.8. bis Fr 29.10.–Mo 1.11. (Wochenenden 15–27, darin D, E) | Quelle, Bezugsjahr |
+|---|---|---|---|---|
+| Hangstein + Bärenfalle | unklar, vorher prüfen — **Wanderfalken-Sperre wahrscheinlich** ⚠️ | unklar, vorher prüfen — Wanderfalke möglich (typisch bis 30.6.) ⚠️ | unklar, vorher prüfen | [kvfl.com, 30.4.2013](https://kvfl.com/blog/freigabe-nordoestlicher-hangstein/751/): Wanderfalke brütet, Horst wechselt, NO-Hangstein 2013 freigegeben (Bezugsjahr **2013**) ⚠️ |
+| Felsen südlich der Wartburg ⚠️ | unklar, vorher prüfen (Naturschutzgebiet, ob Klettern erlaubt ist, unklar) | unklar, vorher prüfen | unklar, vorher prüfen | Suchergebnis zu `climb.spider-net.de`, ca. 10 Jahre alt, Bezugsjahr k. A. ⚠️ |
+| Lauchagrund (übrige Felsen) | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | Vogelbrut-Sperren je Fels und Jahr ([kvfl.com, 2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/)) ⚠️ |
+| ↳ Lauchagrund – Habichtskopf | **gesperrt** (Brutzeit Falke, bis 31.7.) ⚠️ | **gesperrt** (bis 31.7.; am Wochenende 30.7.–2.8. Fr und Sa) ⚠️ | unklar, vorher prüfen (Sperre laut Quelle bis 31.7., also vorbei; Freigabe nicht belegt) | [kvfl.com, 11.4.2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/): „im Normalfall … jedes Jahr bis 31. Juli gesperrt“, Beginn k. A.; 2007 ausnahmsweise frei (Bezugsjahr **2007**) ⚠️ |
+| ↳ Lauchagrund – Teufelsgrat | unklar, vorher prüfen — Falkenbrut möglich ⚠️ | unklar, vorher prüfen — Falkenbrut möglich ⚠️ | unklar, vorher prüfen | [kvfl.com, 11.4.2007](https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/): 2007 Ausstiege von drei Wegen gesperrt, Zeitraum k. A. (Bezugsjahr **2007**) ⚠️ |
+| Meisenstein | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | keine Sperrangabe gefunden ([klettergebiete.md 3.4](klettergebiete.md#34-meisenstein-und-treppenstein-winterstein)) |
+| Treppenstein | unklar, vorher prüfen | unklar, vorher prüfen | unklar, vorher prüfen | keine Angaben |
+| Falkenstein | unklar, vorher prüfen — **befristete Brutsperre erwähnt** ⚠️ | unklar, vorher prüfen — Brutsperre möglich ⚠️ | unklar, vorher prüfen | [thecrag](https://www.thecrag.com/de/klettern/germany/tambach-dietharz) nur Suchergebnis-Ausschnitt, Bezugsjahr k. A. ⚠️ |
+| Felsen am Hülloch | **gesperrt** (ganzjährig, Eigentümer) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | **gesperrt** (ganzjährig) ⚠️ | [kvfl.com, 21.2.2011](https://kvfl.com/blog/huelloch-gesperrt/348/): Grundstückseigentümer verbietet Betreten und Klettern (Bezugsjahr **2011**); Aufhebung nicht gefunden ⚠️ |
+| **Summe (9 Felsen)** frei · gesperrt · unklar | 0 · 2 · 7 | 0 · 2 · 7 | 0 · 1 · 8 | |
+
+Anfang August: Uhu-Sperren laufen andernorts bis 15.8. (Elbsandstein, DAV); für unsere Felsen keine Uhu-Angabe gefunden ⚠️.
 
 **Ganzjährig gesperrt / nicht bekletterbar** — Liste und Quellen in [klettergebiete.md, Abschnitt 5.1](klettergebiete.md#51-nicht-bekletterbar):
 - **Felsen am Hülloch** (Tambach-Dietharz): ganzjährig gesperrt ⚠️ (Eigentümer, Stand 2011).
@@ -157,8 +191,8 @@ Im Lauchagrund ist der Habichtskopf laut kvfl „im Normalfall … jedes Jahr bi
 - Laut DAV gibt es in Thüringen weitere ganzjährig gesperrte Felsen; welche, ist öffentlich nicht gefunden ⚠️.
 
 **Kurz vor der Fahrt nachsehen:** Stellen und Links in [klettergebiete.md, Abschnitt 5.2](klettergebiete.md#52-vor-der-fahrt-prüfen).
-Dort steht auch: Sperrungen und Freigaben wurden in Thüringen in den gefundenen Jahren **im April** gemeldet ⚠️ — für einen Mai-Termin
-also Ende April 2027 prüfen und eine Woche vor der Fahrt noch einmal; für September/Oktober kurz vor der Fahrt.
+Dort steht auch: Sperrungen und Freigaben wurden in Thüringen in den gefundenen Jahren **im April** gemeldet ⚠️ — für einen Termin im Mai/Juni
+also Ende April 2027 prüfen und eine Woche vor der Fahrt noch einmal; für August bis Oktober kurz vor der Fahrt.
 
 ## 6. Gebohrte Routen UIAA 5–6 und 7–8 an freien Felsen
 
@@ -175,43 +209,79 @@ Da **kein Fels sicher `frei`** ist, bleiben je Kandidat **bestätigt 0 Felsen / 
 | Meisenstein | (3 Routen 5 bis 6-, Haken k. A.) | (2 Routen 7- und 8, Haken k. A.) | nicht gezählt |
 | Falkenstein, Treppenstein, Wartburg | k. A. | k. A. | |
 
-Je Kandidat, **wenn** die Felsen beim Prüfen offen sind (sonst entsprechend weniger):
-- **A, B, C (Mai):** ohne Hangstein (Wanderfalke wahrscheinlich): **2 Routen 5–6, 3 Routen 7–8** ⚠️; mit Hangstein 3 / 6.
+Je Zeitraum der Matrix, **wenn** die Felsen beim Prüfen offen sind (sonst entsprechend weniger):
+- **Mai/Juni und Juli (darin A, B, C):** ohne Hangstein (Wanderfalke wahrscheinlich): **2 Routen 5–6, 3 Routen 7–8** ⚠️; mit Hangstein 3 / 6.
   Der gesperrte Habichtskopf ändert die Zahl nicht (dort keine Route öffentlich bekannt).
-- **D, E (Sept./Okt.):** alle oben gezählten: **3 Routen 5–6, 6 Routen 7–8** ⚠️.
+- **August bis Oktober (darin D, E):** alle oben gezählten: **3 Routen 5–6, 6 Routen 7–8** ⚠️.
 
 Diese Zahlen sind nur das, was öffentlich auffindbar ist — für die echte Auswahl zählt der gedruckte Führer.
 
-## 7. Kandidaten im Vergleich
+## 7. Alle Wochenenden Mai bis Oktober 2027 (Fr–Mo)
 
-Klima = Monatsmittel Eisenach (Abschnitt 3), Licht = Sonnenuntergang (Abschnitt 4). „Felsen sicher frei“ ist überall 0, weil keine
-Sperrliste für 2027 existiert; gezählt sind die 9 Zeilen der Matrix in Abschnitt 5. Die Spalte „Sperr-Risiko“ bewertet, wie
-wahrscheinlich weitere Brutsperren sind ⚠️.
+Modell aus [ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md): Fr und Mo Workation an der Base, Sa und So volle
+Klettertage, Feiertag am Fr oder Mo = dritter voller Klettertag. Gezählt sind alle 27 Wochenenden, deren Samstag im Mai bis Oktober 2027
+liegt; Wochentage mit Python `datetime` nachgerechnet. A–E = die bisherigen Kandidaten (Abschnitt 1.1).
 
-| # | Datum | Tage | Feiertag | Klima | Licht | Sperr-Risiko | Ferien / Andrang | Felsen sicher frei | Gesamteindruck ⚠️ |
-|---|---|---|---|---|---|---|---|---|---|
-| A | Do 6.5. – So 9.5. | 4 mit Brückentag Fr | Himmelfahrt (beide Länder) | 12,8 °C, ~9 Regentage, 203 h Sonne | SU ~20:45 | **hoch** (mitten in der Brutzeit; Habichtskopf gesperrt, Hangstein, Teufelsgrat, Falkenstein fraglich) | Thüringen Fr schulfrei → voll | 0 (2 gesperrt, 7 unklar) | mittel |
-| B | Sa 15.5. – Mo 17.5. | 3 | Pfingsten (beide Länder) | wie A | SU ~21:00 | **hoch** (wie A) | bundesweit frei, NRW Di schulfrei → voll, Stau | 0 (2 gesperrt, 7 unklar) | eher schwach |
-| C | Do 27.5. – So 30.5. | 4 mit Brückentag Fr | Fronleichnam (**nur NRW**) | wie A | SU ~21:20 | **hoch** (wie A), etwas später in der Saison (frühere Freigabe möglich ⚠️) | Thüringen Werktag → Do/Fr ruhiger; Hessen frei | 0 (2 gesperrt, 7 unklar) | mittel bis gut |
-| D | Sa 18.9. – Mo 20.9. | 3 | Weltkindertag (**nur Thüringen**; NRW: Mo Urlaub) | 13,5 °C, ~9 Regentage, 149 h Sonne | SU 19:22 | **niedrig** (nach allen gefundenen Brutzeiten inkl. Habichtskopf bis 31.7.) | keine Ferien; Thüringer haben frei | 0 (1 gesperrt: Hülloch, 8 unklar) | **gut** |
-| E | Sa 30.10. – Mo 1.11. | 3 | Allerheiligen (**nur NRW**) | 8,9 °C, ~10 Regentage, 98 h Sonne | SU 16:55 (Winterzeit) | niedrig (wie D) | NRW-Herbstferien → Stau; Thüringen Mo Werktag | 0 (1 gesperrt: Hülloch, 8 unklar) | schwach (kalt, kurz) |
+- **Feierabend-Klettern:** Sonnenuntergang Fr / Mo (eigene Rechnung, an Abschnitt 4 geprüft ⚠️) und Licht von 17 Uhr bis
+  Sonnenuntergang, auf ¼ h gerundet. Davon gehen ca. 30–35 min Fahrt plus Zustieg ab.
+- **Ferien:** Abschnitt 2 (KMK). TH = Thüringen.
+- **Felsen:** die 9 Zeilen der Matrix in Abschnitt 5, als frei · gesperrt · unklar. **Frei ist nirgends**, weil keine Quelle es
+  belegt (ADR 0007). Gesperrt: bis 31.7. Habichtskopf und Hülloch, danach nur Hülloch (ganzjährig).
+- **Klima** je Monat: Abschnitt 3 (Mai 12,8 °C · Juni 16,0 · Juli 18,1 · Aug. 17,7 · Sept. 13,5 · Okt. 8,9 °C, Eisenach).
+- **Gesamteindruck:** eigene Einschätzung aus Sperrlage, Licht, Klima und Ferien ⚠️ — nichts davon ist entschieden.
 
-Nach ADR 0007 fallen Wochenenden mit gesperrten oder wahrscheinlich gesperrten wichtigen Felsen nach hinten: Das betrifft A–C
-(Habichtskopf gesperrt, Hangstein, Teufelsgrat und Falkenstein fraglich). Für die übrigen Felsen im Lauchagrund ist keine Sperre
-bekannt, aber auch keine Freigabe.
+| # | Datum (Fr–Mo) | volle Klettertage | Feierabend-Klettern Fr / Mo: Sonnenuntergang → Licht ab 17 Uhr ⚠️ | Ferien NRW / Thüringen | Felsen (von 9) frei · gesperrt · unklar | Gesamteindruck [Vorschlag] ⚠️ |
+|---|---|---|---|---|---|---|
+| 1 | Fr 30.4. – Mo 3.5. | 2 · Sa 1.5. Feiertag (kein Zusatztag) | SU 20:37 / 20:41 → ca. 3½ h / 3¾ h | – | 0 · **2** · 7 | mittel — früh in der Brutzeit |
+| 2 | A Fr 7.5. – Mo 10.5. | 2 · Do 6.5. Himmelfahrt davor | SU 20:48 / 20:52 → ca. 3¾ h / 3¾ h | TH: Fr 7.5. schulfrei (Brückentag) | 0 · **2** · 7 | mittel — Brutzeit; Anreise schon am Feiertag Do möglich ⚠️; TH Fr schulfrei → voll |
+| 3 | B Fr 14.5. – Mo 17.5. | **3** (Pfingstmontag, beide Länder) | SU 20:58 → ca. 4 h / Mo ist Feiertag | NRW: Di 18.5. schulfrei (danach) | 0 · **2** · 7 | mittel bis gut — 3 Klettertage, aber Brutzeit, bundesweit frei → voll, Stau |
+| 4 | Fr 21.5. – Mo 24.5. | 2 | SU 21:09 / 21:13 → ca. 4¼ h / 4¼ h | – | 0 · **2** · 7 | mittel — Brutzeit |
+| 5 | C Fr 28.5. – Mo 31.5. | 2 · Do 27.5. Fronleichnam (nur NRW) davor | SU 21:18 / 21:21 → ca. 4¼ h / 4¼ h | – | 0 · **2** · 7 | mittel — Brutzeit; Anreise schon am Feiertag Do möglich (NRW) ⚠️; TH Werktag → Fr ruhiger |
+| 6 | Fr 4.6. – Mo 7.6. | 2 | SU 21:25 / 21:28 → ca. 4½ h / 4½ h | – | 0 · **2** · 7 | mittel bis gut — Juni 16,0 °C, viel Licht; noch Brutzeit |
+| 7 | Fr 11.6. – Mo 14.6. | 2 | SU 21:32 / 21:33 → ca. 4½ h / 4½ h | – | 0 · **2** · 7 | mittel bis gut (wie 4.–7.6.) |
+| 8 | Fr 18.6. – Mo 21.6. | 2 | SU 21:35 / 21:36 → ca. 4½ h / 4½ h | – | 0 · **2** · 7 | mittel bis gut (wie 4.–7.6.) |
+| 9 | Fr 25.6. – Mo 28.6. | 2 | SU 21:37 / 21:37 → ca. 4½ h / 4½ h | – | 0 · **2** · 7 | **gut** — längstes Licht, Ende der typischen Wanderfalken-Sperre (30.6.) ⚠️, keine Ferien |
+| 10 | Fr 2.7. – Mo 5.7. | 2 | SU 21:36 / 21:35 → ca. 4½ h / 4½ h | – | 0 · **2** · 7 | mittel bis gut — Juli 18,1 °C, nassester Monat (82 mm); Habichtskopf gesperrt |
+| 11 | Fr 9.7. – Mo 12.7. | 2 | SU 21:33 / 21:31 → ca. 4½ h / 4½ h | TH: Sommerferien (ab Sa 10.7.) | 0 · **2** · 7 | mittel — TH-Ferien beginnen |
+| 12 | Fr 16.7. – Mo 19.7. | 2 | SU 21:27 / 21:24 → ca. 4½ h / 4½ h | NRW + TH: Sommerferien | 0 · **2** · 7 | mittel — Ferien beider Länder → voll, Stau |
+| 13 | Fr 23.7. – Mo 26.7. | 2 | SU 21:20 / 21:16 → ca. 4¼ h / 4¼ h | NRW + TH: Sommerferien | 0 · **2** · 7 | mittel (wie 16.–19.7.) |
+| 14 | Fr 30.7. – Mo 2.8. | 2 | SU 21:10 / 21:05 → ca. 4¼ h / 4 h | NRW + TH: Sommerferien | 0 · **2** · 7 (Habichtskopf gesperrt bis Sa 31.7.) | mittel (wie 16.–19.7.) |
+| 15 | Fr 6.8. – Mo 9.8. | 2 | SU 20:59 / 20:53 → ca. 4 h / 4 h | NRW + TH: Sommerferien | 0 · **1** · 8 | mittel — Ferien beider Länder; Uhu andernorts bis 15.8. ⚠️ |
+| 16 | Fr 13.8. – Mo 16.8. | 2 | SU 20:46 / 20:40 → ca. 3¾ h / 3¾ h | NRW + TH: Sommerferien | 0 · **1** · 8 | mittel (wie 6.–9.8.) |
+| 17 | Fr 20.8. – Mo 23.8. | 2 | SU 20:32 / 20:26 → ca. 3½ h / 3½ h | NRW + TH: Sommerferien (TH bis Fr 20.8.) | 0 · **1** · 8 | mittel — Ferien, NRW-Rückreise |
+| 18 | Fr 27.8. – Mo 30.8. | 2 | SU 20:18 / 20:11 → ca. 3¼ h / 3¼ h | NRW: Sommerferien (bis 31.8.) | 0 · **1** · 8 | mittel bis gut — nach den Brutzeiten; NRW-Ferienende → Rückreiseverkehr |
+| 19 | Fr 3.9. – Mo 6.9. | 2 | SU 20:02 / 19:56 → ca. 3 h / 3 h | – | 0 · **1** · 8 | **gut** — nach den Brutzeiten, keine Ferien, noch ca. 3 h Licht nach 17 Uhr |
+| 20 | Fr 10.9. – Mo 13.9. | 2 | SU 19:47 / 19:40 → ca. 2¾ h / 2¾ h | – | 0 · **1** · 8 | **gut** (wie 3.–6.9.) |
+| 21 | D Fr 17.9. – Mo 20.9. | 2 (+1 nur wenn der Mo für euch frei ist: Feiertag nur in Thüringen ⚠️) | SU 19:31 / 19:24 → ca. 2½ h / 2½ h | – | 0 · **1** · 8 | gut — Mo Feiertag in TH → Einheimische am Fels |
+| 22 | Fr 24.9. – Mo 27.9. | 2 | SU 19:15 / 19:08 → ca. 2¼ h / 2¼ h | – | 0 · **1** · 8 | gut bis mittel — nur noch ca. 2 h Licht nach 17 Uhr |
+| 23 | Fr 1.10. – Mo 4.10. | 2 · So 3.10. Feiertag (kein Zusatztag) | SU 18:59 / 18:52 → ca. 2 h / 1¾ h | – | 0 · **1** · 8 | mittel — Oktober 8,9 °C, 98 h Sonne |
+| 24 | Fr 8.10. – Mo 11.10. | 2 | SU 18:43 / 18:37 → ca. 1¾ h / 1½ h | TH: Herbstferien | 0 · **1** · 8 | mittel bis schwach — TH-Herbstferien, kühl |
+| 25 | Fr 15.10. – Mo 18.10. | 2 | SU 18:28 / 18:22 → ca. 1½ h / 1¼ h | TH: Herbstferien | 0 · **1** · 8 | mittel bis schwach (wie 8.–11.10.) |
+| 26 | Fr 22.10. – Mo 25.10. | 2 | SU 18:14 / 18:08 → ca. 1¼ h / 1¼ h | NRW: Herbstferien (ab Sa 23.10.) + TH: Herbstferien (bis Sa 23.10.) | 0 · **1** · 8 | schwach — Herbstferien beider Länder, kühl, kurz |
+| 27 | E Fr 29.10. – Mo 1.11. | **3** (Allerheiligen, Mo, nur NRW) | SU 18:00 → ca. 1 h / Mo ist Feiertag | NRW: Herbstferien | 0 · **1** · 8 | schwach bis mittel — 3 Klettertage, aber kalt, dunkel, NRW-Ferien → Stau |
+
+Nach ADR 0007 fallen Wochenenden mit gesperrten oder wahrscheinlich gesperrten wichtigen Felsen nach hinten: Das betrifft alle
+Wochenenden bis Anfang August (Habichtskopf gesperrt; Hangstein, Teufelsgrat und Falkenstein fraglich). Für die übrigen Felsen im
+Lauchagrund ist keine Sperre bekannt, aber auch keine Freigabe. Ein Wochenende wird nie wegen eines Felsens empfohlen, der dann
+gesperrt ist.
 
 ## 8. [Vorschlag] Top 3
 
-Nichts davon ist entschieden; vor jeder Entscheidung die Sperrliste prüfen (Abschnitt 5). Die neuen Sperr-Angaben aus Idee 0011
-ändern die Reihenfolge nicht, sie stärken Platz 1.
+Neu bewertet nach dem Modell Fr–Mo (Idee 0014). **Nichts davon ist entschieden**; vor jeder Entscheidung die Sperrzeiten im
+Kletterführer und Ende April 2027 die Sperrliste prüfen (Abschnitt 5).
 
-1. **[Vorschlag] D — Sa 18. bis Mo 20. September 2027 (2. Jahreshälfte).** Nach allen gefundenen Brutzeiten (auch Habichtskopf
-   bis 31.7.), noch 13,5 °C im Mittel, Licht bis 19:20. Nachteil: Wer in NRW arbeitet, braucht den Montag als Urlaubstag; Thüringer
-   haben frei. Alternativ Fr–So.
-2. **[Vorschlag] C — Do 27. bis So 30. Mai 2027 (Mai/Juni).** 4 Tage mit einem Brückentag, in Thüringen Werktag (ruhiger am Fels),
-   lange Tage. Nachteil: noch Brutzeit — Habichtskopf gesperrt, Hangstein (Wanderfalke), Teufelsgrat und Falkenstein fraglich;
-   Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein stützen, sofern dort nichts gesperrt ist. Hülloch fällt ganz weg.
-3. **[Vorschlag] A — Do 6. bis So 9. Mai 2027 (Mai/Juni).** 4 Tage mit Brückentag, aber früher in der Brutzeit und in Thüringen voller
-   (schulfreier Brückentag).
+1. **[Vorschlag] Fr 3. bis Mo 6. September 2027 (2. Jahreshälfte, Wochenende 19)** — Ausweichtermin Fr 10. bis Mo 13. September.
+   Nach allen gefundenen Brutzeiten (auch Habichtskopf bis 31.7.), keine Ferien in NRW und Thüringen, September im Mittel 13,5 °C,
+   Fr und Mo noch ca. 3 h Licht nach 17 Uhr. Nur der ganzjährig gesperrte Hülloch fällt weg. Nachteil: nur 2 volle Klettertage.
+2. **[Vorschlag] Fr 25. bis Mo 28. Juni 2027 (Mai/Juni, Wochenende 9).** Längstes Licht des Jahres (Sonnenuntergang 21:37, ca. 4½ h
+   nach 17 Uhr), Juni im Mittel 16,0 °C, noch keine Sommerferien. Am Ende der typischen Wanderfalken-Sperre (DAV-Beispiele bis 30.6.),
+   also bessere Chance auf Freigaben als im Mai ⚠️. Nachteil: Habichtskopf gesperrt, Hangstein, Teufelsgrat und Falkenstein fraglich —
+   Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein stützen, sofern dort nichts gesperrt ist.
+3. **[Vorschlag] B — Fr 14. bis Mo 17. Mai 2027 (Pfingsten, Mai/Juni, Wochenende 3).** Der einzige Termin im Mai/Juni mit **3 vollen
+   Klettertagen**, Fr ca. 4 h Licht nach 17 Uhr. Nachteil: mitten in der Brutzeit (Sperrlage wie Platz 2, Risiko höher), bundesweit
+   frei → volle Felsen und Stau.
 
-Pfingsten (B) und Allerheiligen (E) fallen nach hinten: B kurz und voll, E kalt und dunkel.
+Weitere Kandidaten: **D (Fr 17.–Mo 20.9.)** ist gut wie Platz 1, der Mo bringt aber nur dann einen dritten Klettertag, wenn er für euch
+frei ist (Feiertag nur in Thüringen). **E (Fr 29.10.–Mo 1.11.)** hat 3 Klettertage, ist aber kalt, kurz und mitten in den NRW-Herbstferien.
+**A und C** sind im Modell Fr–Mo normale Wochenenden mit 2 Klettertagen (der Feiertag liegt am Do davor) und mitten in der Brutzeit.
+November und Dezember sind für ein geplantes Wochenende draußen nicht geeignet (Abschnitt 3).
