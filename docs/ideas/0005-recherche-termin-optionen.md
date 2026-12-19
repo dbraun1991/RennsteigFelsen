@@ -1,6 +1,6 @@
 # 0005: Recherche — Termin-Optionen 2027 (Mai/Juni oder 2. Jahreshälfte)
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-19
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19, [ADR 0005](../adrs/0005-group-of-four-sport-climbing-date-open.md)
 Berührt: docs/recherche/termin.md (neu), docs/ideas/README.md
 Konflikte: ADR 0007 (Sperrungen verbindlich) — gelöst: Sperrung pro Fels und Termin ausweisen
@@ -43,4 +43,16 @@ und der Andrang am Fels. Entschieden wird später in der Gruppe.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-19 (Welle 1 mit 0011 und 0003, Sub-Agent; nach Abschluss von 0011 an dessen Sperr-Ergebnisse angepasst).
+
+- Neu: `docs/recherche/termin.md` — lange Wochenenden 2027: A Himmelfahrt 6.–9.5. (Brückentag), B Pfingsten 15.–17.5.,
+  C Fronleichnam 27.–30.5. (nur NRW, Brückentag), D Weltkindertag 18.–20.9. (nur Thüringen), E Allerheiligen 30.10.–1.11. (nur NRW);
+  Feiertage mit Quellen (FeiertG NRW, ThürFGtG), Wochentage per Skript geprüft. Schulferien NRW/Thüringen (KMK). Klima DWD
+  1991–2020 Station Eisenach, Regentage selbst gezählt aus DWD-Tagesdaten Waltershausen ⚠️. Sonnenuntergang je Monat.
+  Sperr-Matrix (9 Zeilen × 5 Termine, nie `frei`), Routen in UIAA 5–6 / 7–8 (bestätigt frei: 0), Kandidaten-Tabelle,
+  Top 3 [Vorschlag]: 1. D 18.–20.9., 2. C 27.–30.5., 3. A 6.–9.5.
+- Selbsttest: Links geprüft (extern per Abruf durch den Sub-Agenten; thecrag 403 bekannt; relativ und Anker per Skript) — grün.
+- Kriterien: alle erfüllt; ein falscher Wert (Sonnenuntergang 15.11.) selbst nachgerechnet und markiert.
+- Nicht geprüft: Sperrliste Thüringen 2027 (nicht erreichbar), ob Fronleichnam in Gemeinden um Eisenach gilt (⚠️), Andrang am Fels.
+- Folgepunkte (nicht entschieden): Kann man für D den Montag freinehmen? Wochenenden ohne Feiertag (Juni, Anfang Juli,
+  Anfang September) als weitere Kandidaten → Rohidee 0014.
