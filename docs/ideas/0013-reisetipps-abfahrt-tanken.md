@@ -1,8 +1,8 @@
 # 0013: Reisetipps für die Seite — Abfahrtszeit, Ausweichroute, Tanken
 
-Status: Rohidee · Value: – · Stand: 2026-12-19
+Status: Agent Ready · Value: 4 · Stand: 2026-12-19
 Quelle: Runner, 2026-12-19, bei Idee 0003
-Berührt: –
+Berührt: index.html, docs/recherche/anfahrt.md (nur falls Ausweichroute fehlt), docs/ideas/README.md
 Konflikte: –
 Hängt ab von: Idee 0004
 
@@ -15,9 +15,18 @@ Hängt ab von: Idee 0004
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- Im Abschnitt „Anreise“ von `index.html` steht ein kleiner Kasten „Tipps für die Fahrt“ mit höchstens 4 Punkten:
+  - Abfahrtszeit: Freitagnachmittag Ruhrgebiet meiden, mit Quelle aus `docs/recherche/anfahrt.md`.
+  - Ausweichroute: A 4/A 45 als Alternative, mit km und Zeit aus anfahrt.md. Fehlen die Zahlen dort,
+    rechnet der Runner sie mit OSRM nach und ergänzt sie in anfahrt.md.
+  - Tanken abseits der Autobahn, mit dem Hinweis „Stand Juli 2026“ und Quelle.
+  - A 44 Kassel–Herleshausen: kurz vor der Fahrt prüfen, mit Link.
+- Es werden keine Zahlen erfunden, alles kommt aus `docs/recherche/anfahrt.md`.
+- Der Selbsttest ist grün.
 
 ## Offene Fragen
+
+–
 
 ## Umsetzung
 

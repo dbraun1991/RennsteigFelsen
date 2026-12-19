@@ -26,6 +26,21 @@ docs/recherche/                 — Recherche-Ergebnisse
 docs/adrs/                      — Entscheidungen (englisch)
 ```
 
+## Veröffentlichen (GitHub Pages)
+
+**Live:** https://dbraun1991.github.io/RennsteigFelsen/ (erst erreichbar, wenn die Seite aus
+[Idee 0004](docs/ideas/0004-seite.md) samt Workflow gepusht ist).
+
+Einmalig im Repo auf GitHub:
+
+1. **Settings → Pages → Source: GitHub Actions** (erledigt).
+2. **Link auf der Repo-Startseite hinterlegen:** auf der Startseite rechts bei **About** das Zahnrad
+   anklicken, **„Use your GitHub Pages website“** anhaken (trägt die URL oben als Website ein),
+   **Save changes**.
+
+Danach veröffentlicht jeder Push auf `main` die Seite (`.github/workflows/deploy-pages.yml`, [ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)).
+Pushen machst du, Runner und Hauptsitzung committen nur.
+
 ## Lizenz
 
 Code: MIT, siehe [LICENSE](LICENSE).
