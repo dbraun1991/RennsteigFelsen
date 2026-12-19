@@ -26,6 +26,18 @@ docs/recherche/                 — Recherche-Ergebnisse
 docs/adrs/                      — Entscheidungen (englisch)
 ```
 
+## Ansehen
+
+```sh
+cd ~/code/devland/RennsteigFelsen
+./start.sh        # startet http://localhost:8769 und öffnet die Seite
+```
+
+Live: https://dbraun1991.github.io/RennsteigFelsen/
+
+`start.sh` startet einen lokalen Webserver (Port 8769), weil die Kartenkacheln (Karte ab [Idee 0007](docs/ideas/0007-karte-leaflet-base-und-felsen.md)) beim direkten
+Öffnen der Datei nicht laden ([ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)). Beenden mit Strg+C.
+
 ## Veröffentlichen (GitHub Pages)
 
 **Live:** https://dbraun1991.github.io/RennsteigFelsen/ (erst erreichbar, wenn die Seite aus

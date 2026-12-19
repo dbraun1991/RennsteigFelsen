@@ -1,6 +1,6 @@
 # 0004: Seite — Pitch-Seite „Langes Wochenende am Rennsteig“ wie Ges-use
 
-Status: Agent Ready · Value: 9 · Stand: 2026-12-19
+Status: Umgesetzt · Value: 9 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19, aus [Idee 0001](0001-kletterwochenende-grundidee.md)
 Berührt: index.html (neu), vendor/leaflet-1.9.4/ (neu, Kopie aus Ges-use), start.sh (neu), favicon.svg (neu), .github/workflows/deploy-pages.yml (neu), README.md, AGENTS.md, docs/ideas/README.md
 Konflikte: ADR 0007 (kein Trad, aber nicht ausdrücklich; Niveau 5–6/7–8; Sperrungen verbindlich) — gelöst: nur gebohrte Routen zeigen, kein Satz „kein Trad“, Sperrungen sichtbar · ADR 0006 (Technik) — gelöst: wie Ges-use
@@ -48,4 +48,24 @@ Die Karte ist eine eigene Idee: [0007](0007-karte-leaflet-base-und-felsen.md).
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-19 (mit Helfer-Agent).
+
+- Neu: `index.html` (statisch, CSS/JS inline, Kommentare zu ADR 0004/0006/0007), `vendor/leaflet-1.9.4/` (Kopie aus Ges-use mit
+  LICENSE, `diff -r` ohne Unterschied; noch nicht eingebunden, Karte ist Idee 0007), `start.sh` (Port 8769, ausführbar),
+  `favicon.svg` (Porphyrfels und Tanne auf Waldgrün), `.github/workflows/deploy-pages.yml` (wie Ges-use; `img` nur falls vorhanden).
+  Geändert: `README.md` (Abschnitt „Ansehen“), `AGENTS.md` (Struktur).
+- Inhalt in der Reihenfolge der Kriterien: Aufhänger, 5 Kacheln, Streckenband als Inline-SVG (eigene Hochkant-Variante fürs Handy)
+  mit Beschriftungen aus 0003 („ca. 3½ h · 325 km“ statt des Beispiels aus dem Kriterium) und Kosten pro Kopf (1 Auto ca. 30 €,
+  2 Autos ca. 60 €), sortierbare Felsen-Tabelle mit Spalte „Sperrung“ (nie `frei`), Karten je Gebiet mit Routen 5–6 / 7–8,
+  Termin-Optionen mit Matrix und Top 3 als „Vorschlag der Recherche — nicht entschieden“, „Gut zu wissen“, Drumherum,
+  Kletterführer nur als Verweis, „Bist du dabei?“ ohne Formular und Kontakt.
+- Gebohrt/gesperrt (ADR 0007): Hangstein + Bärenfalle (Art `mobile Sicherung nötig`) fehlen ohne Kommentar; Treppenstein (Art k. A.)
+  und Hülloch (`ganzjährig gesperrt`) nur im Hinweis „Nicht in der Tabelle“. Kein Satz „kein Trad“ (grep: 0 Treffer zu Trad/Keile/Friends).
+- Selbsttest: `test -s index.html && python3 … HTMLParser` grün (vom Runner wiederholt). Dazu `node --check` auf das Inline-Skript,
+  Unit-Test der Grad-Sortierung (5 < 5+ < 6- < 6 … < 10+, „k. A.“ immer unten), Klick-Sortierung in Headless-Chrome ohne JS-Fehler.
+- Handy: Headless-Chrome bei 360 und 390 px ohne horizontales Scrollen, Tabellen scrollen in sich; Optik per Headless-Firefox-Screenshots.
+- Quellen: je Abschnitt `<details>` plus Quellenblock; alle externen Links stammen aus `docs/recherche/`. Keine Fotos.
+- Datenschutz: nur „Base bei Eisenach“, Fahrten ab Eisenach (Markt), Hinweis in einer Fußnote.
+- Nicht geprüft: echtes Handy und Druck; der Workflow läuft erst nach einem Push (Push ist Sache des Nutzers).
+- Folgepunkte (nicht entschieden, → Rohidee 0016): Hangstein trotz gebohrter Einzelrouten ausblenden? Treppenstein und Felsen
+  südlich der Wartburg in Tabelle oder Hinweis? Spritkosten enthalten Fahrten zu Hangstein und Hülloch. README-Zeile „Stand: Recherche …“ ist veraltet.

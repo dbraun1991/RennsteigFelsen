@@ -14,6 +14,11 @@ README.md            — German overview: what it is, how to start, how to use
 LICENSE              — MIT (code)
 AGENTS.md            — this file
 CLAUDE.md            — imports this file, so every Claude Code session here reads it
+index.html           — the page: static, HTML/CSS/JS inline, no build (ADR 0006)
+favicon.svg          — page icon
+vendor/leaflet-1.9.4/ — Leaflet 1.9.4 with its LICENSE, copied from Ges-use, no CDN (ADR 0006)
+start.sh             — local server on port 8769 (map tiles need a Referer)
+.github/workflows/deploy-pages.yml — publishes index.html, favicon.svg, vendor/ (and img/) to GitHub Pages on push to main
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
 docs/recherche/      — German research results

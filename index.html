@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langes Wochenende am Rennsteig · Sportklettern 2027</title>
+<meta name="description" content="Ein langes Wochenende Sportklettern im Thüringer Wald, zu viert, Base bei Eisenach. Termin offen: Mai/Juni oder zweite Jahreshälfte 2027.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Idee 0004: Pitch-Seite. Alle Inhalte stammen aus docs/recherche/ (Ideen 0002, 0003, 0005, 0006, 0011), Stand 19.12.2026.
+     ADR 0006: eine statische index.html, CSS und JS inline, kein Build. Leaflet 1.9.4 liegt in vendor/leaflet-1.9.4/
+     und wird erst mit der Karte (Idee 0007) eingebunden.
+     ADR 0004: öffentliches Repo, keine personenbezogenen Daten; die Unterkunft heißt nur „Base bei Eisenach“. -->
+<style>
+  :root {
+    --wald: #24402f;        /* Thüringer Wald, dunkles Fichtengrün */
+    --wald-2: #3d6548;
+    --wald-hell: #e3ece4;
+    --porphyr: #a23a26;     /* roter Porphyr (Lauchagrund, Falkenstein) */
+    --porphyr-text: #8c2f1d;
+    --porphyr-hell: #f6e4de;
+    --fels: #57534f;        /* Fels-Grau */
+    --fels-hell: #e8e4df;
+    --papier: #f7f5f1;
+    --tinte: #1d221f;
+    --linie: #d3cdc5;
+    --maxw: 68rem;
+    --kopf: "Rockwell", "Roboto Slab", "Zilla Slab", "Cambria", Georgia, serif;
+    --text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--papier); color: var(--tinte); font: 1rem/1.6 var(--text); }
+  a { color: var(--porphyr-text); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  a:hover { color: var(--wald); }
+  :focus-visible { outline: 3px solid var(--porphyr); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--kopf); line-height: 1.2; margin: 0 0 .6rem; }
+  h2 { font-size: clamp(1.45rem, 4.5vw, 2rem); color: var(--wald); }
+  h3 { font-size: 1.15rem; color: var(--wald); margin-top: 1.4rem; }
+  p { margin: 0 0 .9rem; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+  section { padding: 2.6rem 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--porphyr-text); margin-bottom: .3rem; }
+  .meta { font-size: .88rem; color: var(--fels); }
+  .warn { font-size: .85em; }
+  .vorschlag { font-size: .8rem; font-weight: 700; color: var(--wald-2); background: var(--wald-hell); border-radius: 4px; padding: 0 .35em; white-space: nowrap; }
+
+  /* Kopf: Waldgrün mit Porphyr-Grat */
+  header.kopf { background: linear-gradient(180deg, #1a3023 0%, var(--wald) 70%); color: #fff; padding: 3rem 0 0; overflow: hidden; }
+  header.kopf h1 { font-size: clamp(2rem, 8vw, 3.4rem); margin-bottom: .8rem; }
+  header.kopf .unter { font-size: clamp(1.05rem, 3.6vw, 1.25rem); max-width: 42rem; color: #eef3ee; }
+  header.kopf .eyebrow { color: #f2b9a8; }
+  header.kopf .fakten { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  header.kopf .fakten li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; }
+  header.kopf svg { display: block; width: 100%; height: auto; margin-top: 2rem; }
+
+  /* Auf einen Blick */
+  .blick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
+  .kachel { display: block; background: #fff; border: 1px solid var(--linie); border-top: 5px solid var(--wald-2); border-radius: 10px; padding: .9rem 1rem; color: var(--tinte); text-decoration: none; }
+  .kachel:nth-child(2n) { border-top-color: var(--porphyr); }
+  .kachel b { display: block; font-family: var(--kopf); color: var(--wald); font-size: 1.05rem; margin-bottom: .25rem; }
+  .kachel span { font-size: .93rem; }
+  .kachel:hover { border-color: var(--wald-2); color: var(--tinte); }
+
+  /* Anreise: Streckenband (Muster ChristmasMarket „Route“, eigener Look) */
+  .band { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 1rem; }
+  .band svg { display: block; width: 100%; height: auto; }
+  .band .schmal { display: none; max-width: 24rem; margin: 0 auto; }
+  @media (max-width: 40rem) { .band .breit { display: none; } .band .schmal { display: block; } }
+  .band .linie { fill: none; stroke: var(--fels); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .band .speiche { fill: none; stroke: var(--wald-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .band .halt { fill: var(--porphyr); stroke: #fff; stroke-width: 4; }
+  .band .base { fill: var(--wald); stroke: #fff; stroke-width: 4; }
+  .band .start { fill: var(--fels); stroke: #fff; stroke-width: 4; }
+  .band .name { fill: var(--tinte); font: 700 17px var(--kopf); }
+  .band .sub { fill: var(--fels); font: 600 13px var(--text); }
+  .band .leg { fill: var(--porphyr-text); font: 700 14px var(--text); }
+  .band .schmal .name { font-size: 17px; }
+  .band .schmal .sub { font-size: 14px; }
+  .band .schmal .leg { font-size: 15px; }
+
+  /* Tabellen: scrollen in sich, nie die Seite (Kriterium 4) */
+  .tabelle-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--linie); border-radius: 10px; background: #fff; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--fels-hell); }
+  thead th { background: var(--wald); color: #fff; font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody th { font-weight: 700; }
+  table.felsen { min-width: 52rem; font-size: .88rem; }
+  table.felsen td:nth-child(2) { min-width: 9.5rem; }
+  table.felsen th button { all: unset; cursor: pointer; display: inline-flex; gap: .3em; align-items: center; }
+  table.felsen th button::after { content: "↕"; opacity: .6; font-size: .9em; }
+  table.felsen th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
+  table.felsen th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
+  table.felsen th button:focus-visible { outline: 3px solid #f2b9a8; outline-offset: 2px; }
+  .kosten { min-width: 30rem; }
+  .matrix { min-width: 46rem; }
+  .matrix td { font-size: .88rem; }
+
+  /* Sperrung: verbindlich, gut sichtbar (ADR 0007) */
+  .sp { display: inline-block; border-radius: 4px; padding: .05rem .45rem; font-size: .85rem; font-weight: 700; }
+  .sp-zu { background: var(--porphyr); color: #fff; }
+  .sp-unklar { background: #f5e7c4; color: #5c4208; border: 1px solid #c9a24a; }
+  .sp-frei { background: var(--wald-hell); color: var(--wald); }
+
+  /* Felsen im Einzelnen */
+  .karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .fels { background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--porphyr); border-radius: 10px; padding: 1rem 1.1rem; min-width: 0; }
+  .fels h3 { margin-top: 0; }
+  .fels .routen { display: grid; gap: .5rem; margin-top: .6rem; }
+  .fels .routen div { background: var(--papier); border-radius: 8px; padding: .5rem .7rem; }
+  .fels .routen b { display: block; font-size: .85rem; color: var(--wald); }
+  .fels ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+
+  /* Termin-Kandidaten */
+  .termine { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .9rem; }
+  .termin { background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: .9rem 1rem; min-width: 0; }
+  .termin h3 { margin: 0 0 .4rem; }
+  .termin dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; font-size: .92rem; }
+  .termin dt { font-weight: 700; color: var(--fels); }
+  .termin dd { margin: 0; min-width: 0; }
+
+  /* Hinweise */
+  .hinweis { background: var(--porphyr-hell); border-left: 6px solid var(--porphyr); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+  .hinweis h3 { margin-top: 0; color: var(--porphyr-text); }
+  .hinweis.ruhig { background: var(--wald-hell); border-left-color: var(--wald-2); }
+  .hinweis.ruhig h3 { color: var(--wald); }
+  .hinweis ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+  .spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.2rem; }
+  .spalten > * { min-width: 0; }
+  ul.liste { padding-left: 1.2rem; margin: .3rem 0 1rem; }
+  ul.liste li { margin-bottom: .35rem; }
+
+  details.quellen { margin-top: 1.2rem; font-size: .88rem; }
+  details.quellen summary { cursor: pointer; font-weight: 700; color: var(--fels); }
+  details.quellen ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+
+  /* Schluss: „Bist du dabei?“ wie Ges-use 0033 — kein Formular, kein Kontakt, keine Frist */
+  section.frage { background: var(--wald); color: #fff; text-align: center; }
+  section.frage h2 { color: #fff; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+  section.frage p { max-width: 38rem; margin-left: auto; margin-right: auto; }
+  .antwort { display: inline-block; background: #fff; color: var(--wald); font-weight: 700; font-size: 1.1rem; border-radius: 10px; padding: .8rem 1.3rem; box-shadow: 0 4px 0 var(--porphyr); margin-top: .6rem; }
+  section.frage a { color: #fff; }
+
+  footer { background: #17231b; color: #dfe6df; font-size: .9rem; padding: 2rem 0; }
+  footer h2 { color: #fff; font-size: 1.3rem; }
+  footer a { color: #f2b9a8; }
+  footer a:hover { color: #fff; }
+  footer ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="wrap">
+    <p class="eyebrow">Thüringer Wald · 2027</p>
+    <h1>Langes Wochenende am Rennsteig</h1>
+    <p class="unter">Ein langes Wochenende Sportklettern im Vorstieg an gebohrten Routen — zu viert, zwei Seilschaften.
+      Wir wohnen in der Base bei Eisenach und fahren jeden Tag zu einem anderen Fels: roter Porphyr im Lauchagrund,
+      kurze Routen am Meisenstein, der hohe Falkenstein. Der Termin ist noch offen: Mai/Juni oder zweite Jahreshälfte 2027.</p>
+    <ul class="fakten">
+      <li>4 Personen, 2 Seilschaften</li>
+      <li>UIAA 5–6, an starken Tagen 7–8</li>
+      <li>Base bei Eisenach</li>
+      <li>Start in Duisburg</li>
+    </ul>
+  </div>
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 140 V96 L80 70 L130 84 L210 40 L250 58 L320 30 L390 76 L470 62 L540 92 L620 50 L660 64 L720 22 L790 70 L870 56 L950 88 L1030 46 L1090 68 L1200 52 V140 Z" fill="#a23a26" opacity=".9"/>
+    <path d="M0 140 V112 L60 104 L120 116 L200 98 L280 118 L360 102 L440 120 L520 104 L600 118 L680 100 L760 116 L840 104 L920 120 L1000 102 L1080 116 L1200 104 V140 Z" fill="#3d6548"/>
+  </svg>
+</header>
+
+<main>
+
+<!-- Auf einen Blick: fasst nur zusammen, was weiter unten mit Quelle steht -->
+<section id="ueberblick">
+  <div class="wrap">
+    <p class="eyebrow">Auf einen Blick</p>
+    <h2>Das Wichtigste in fünf Kacheln</h2>
+    <div class="blick">
+      <a class="kachel" href="#termin"><b>Termin</b>
+        <span>Offen. Fünf lange Wochenenden 2027 sind im Rennen (Himmelfahrt, Pfingsten, Fronleichnam, Weltkindertag,
+          Allerheiligen). Vorschlag der Recherche: Sa 18. – Mo 20. September, nach der Brutzeit.</span></a>
+      <a class="kachel" href="#anreise"><b>Anreise &amp; Kosten</b>
+        <span>Duisburg → Eisenach ca. 3½ h · 325 km ohne Stau. Sprit hin, zurück und vor Ort: ca. 30 € pro Kopf mit einem Auto,
+          ca. 60 € mit zwei Autos.</span></a>
+      <a class="kachel" href="#anreise"><b>Base</b>
+        <span>Private Unterkunft bei Eisenach. Von dort ca. 30 min zum Meisenstein, 35 min in den Lauchagrund,
+          40 min nach Tambach-Dietharz.</span></a>
+      <a class="kachel" href="#klettern"><b>Gebiete</b>
+        <span>Hauptgebiet Lauchagrund (Porphyr, alle Grade), dazu Meisenstein bei Winterstein und der Falkenstein.
+          Sperrungen sind verbindlich und werden vor der Fahrt geprüft.</span></a>
+      <a class="kachel" href="#termin"><b>Wetter</b>
+        <span>Eisenach im Mittel: Mai 12,8 °C, September 13,5 °C, je ca. 9 Regentage im Monat.
+          An den Felsen ist es höher und nasser.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Anreise (Idee 0003, docs/recherche/anfahrt.md) -->
+<section id="anreise" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Anreise</p>
+    <h2>Duisburg → Eisenach → Fels</h2>
+    <p>Einmal hin und zurück über die A 2 und die A 44, vor Ort jeden Tag von der Base aus zu einem Fels und abends zurück.</p>
+    <!-- Streckenband als Inline-SVG nach dem Muster von ChristmasMarket („Route“), eigener Look (ADR 0006).
+         ADR 0004: im Band steht nur „Base bei Eisenach“; gerechnet ist ab Eisenach Markt, nicht ab der Unterkunft. -->
+    <div class="band">
+      <svg class="breit" viewBox="0 0 970 280" role="img" aria-label="Streckenband: Duisburg nach Eisenach (Base bei Eisenach) ca. 3½ Stunden und 325 km; von Eisenach nach Winterstein ca. 30 Minuten und 20 km, in den Lauchagrund ca. 35 Minuten und 30 km, nach Tambach-Dietharz ca. 40 Minuten und 45 km">
+        <path class="linie" d="M70 140 H430"/>
+        <path class="speiche" d="M430 140 H520 M520 140 V60 H760 M520 140 H760 M520 140 V220 H760"/>
+        <circle class="start" cx="70" cy="140" r="14"/>
+        <circle class="base" cx="430" cy="140" r="16"/>
+        <circle class="halt" cx="760" cy="60" r="13"/>
+        <circle class="halt" cx="760" cy="140" r="13"/>
+        <circle class="halt" cx="760" cy="220" r="13"/>
+        <text class="name" x="70" y="182" text-anchor="middle">Duisburg</text>
+        <text class="sub" x="70" y="200" text-anchor="middle">Start</text>
+        <text class="leg" x="250" y="128" text-anchor="middle">ca. 3½ h · 325 km</text>
+        <text class="sub" x="250" y="164" text-anchor="middle">A 2 / A 44, ohne Stau</text>
+        <text class="name" x="430" y="186" text-anchor="middle">Eisenach</text>
+        <text class="sub" x="430" y="204" text-anchor="middle">🏠 Base bei Eisenach</text>
+        <text class="leg" x="640" y="50" text-anchor="middle">ca. 30 min · 20 km</text>
+        <text class="leg" x="640" y="130" text-anchor="middle">ca. 35 min · 30 km</text>
+        <text class="leg" x="640" y="210" text-anchor="middle">ca. 40 min · 45 km</text>
+        <text class="name" x="784" y="58">Winterstein</text>
+        <text class="sub" x="784" y="76">Meisenstein</text>
+        <text class="name" x="784" y="138">Lauchagrund</text>
+        <text class="sub" x="784" y="156">Bad Tabarz, Hauptgebiet</text>
+        <text class="name" x="784" y="218">Tambach-Dietharz</text>
+        <text class="sub" x="784" y="236">Falkenstein: ab hier zu Fuß</text>
+        <text class="sub" x="250" y="40" text-anchor="middle">↩ zurück nach Duisburg</text>
+        <text class="leg" x="250" y="58" text-anchor="middle">ca. 3½ h · 325 km</text>
+      </svg>
+      <svg class="schmal" viewBox="0 0 330 600" role="img" aria-label="Streckenband: Duisburg nach Eisenach (Base bei Eisenach) ca. 3½ Stunden und 325 km; von Eisenach nach Winterstein ca. 30 Minuten und 20 km, in den Lauchagrund ca. 35 Minuten und 30 km, nach Tambach-Dietharz ca. 40 Minuten und 45 km">
+        <path class="linie" d="M30 30 V220"/>
+        <path class="speiche" d="M30 220 V520 M30 340 H70 M30 430 H70 M30 520 H70"/>
+        <circle class="start" cx="30" cy="30" r="13"/>
+        <circle class="base" cx="30" cy="220" r="15"/>
+        <circle class="halt" cx="70" cy="340" r="12"/>
+        <circle class="halt" cx="70" cy="430" r="12"/>
+        <circle class="halt" cx="70" cy="520" r="12"/>
+        <text class="name" x="56" y="36">Duisburg</text>
+        <text class="sub" x="56" y="56">Start</text>
+        <text class="leg" x="56" y="122">ca. 3½ h · 325 km</text>
+        <text class="sub" x="56" y="142">A 2 / A 44, ohne Stau</text>
+        <text class="name" x="56" y="226">Eisenach</text>
+        <text class="sub" x="56" y="246">🏠 Base bei Eisenach</text>
+        <text class="name" x="92" y="336">Winterstein</text>
+        <text class="leg" x="92" y="356">ca. 30 min · 20 km</text>
+        <text class="sub" x="92" y="376">Meisenstein</text>
+        <text class="name" x="92" y="426">Lauchagrund</text>
+        <text class="leg" x="92" y="446">ca. 35 min · 30 km</text>
+        <text class="sub" x="92" y="466">Bad Tabarz, Hauptgebiet</text>
+        <text class="name" x="92" y="516">Tambach-Dietharz</text>
+        <text class="leg" x="92" y="536">ca. 40 min · 45 km</text>
+        <text class="sub" x="92" y="556">Falkenstein: ab hier zu Fuß</text>
+        <text class="sub" x="12" y="592">↩ zurück nach Duisburg: ca. 3½ h · 325 km</text>
+      </svg>
+    </div>
+    <p class="meta">Fahrzeiten ohne Stau, gerechnet ab Eisenach Markt mit OSRM; der Weg Base ↔ Markt ist nicht drin.
+      Mit Stau im Ruhrgebiet eher 4–4½ h (eigene Schätzung der Recherche ⚠️). Zum Falkenstein geht es ab Tambach-Dietharz nur
+      zu Fuß oder mit dem Rad, ca. 10 km. Zwischen Kassel und Eisenach hat die A 44 noch Lücken; kurz vor der Fahrt im Navi prüfen.</p>
+
+    <h3>Sprit pro Kopf, zu viert</h3>
+    <p>Benzin, 7,5 l/100 km, 1,85 €/l (E10 bundesweit am 16.12.2026: 1,842 €/l). Strecke gesamt ca. 863 km: 648 km hin und zurück
+      plus ca. 215 km vor Ort (Schätzung ⚠️).</p>
+    <div class="tabelle-wrap">
+      <table class="kosten">
+        <thead><tr><th scope="col">Variante</th><th scope="col">Sprit gesamt</th><th scope="col">pro Kopf</th><th scope="col">pro Kopf bei 2,00 €/l</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 Auto, 4 Personen</th><td>ca. 120 €</td><td><b>ca. 30 €</b></td><td>ca. 32 €</td></tr>
+          <tr><th scope="row">2 Autos, je 2 Personen</th><td>ca. 240 €</td><td><b>ca. 60 €</b></td><td>ca. 65 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Wie viele Autos fahren, ist offen. Bei zwei Autos ist angenommen, dass beide alle Strecken fahren; vor Ort zu viert
+      in einem Auto spart ca. 30 €. Der Preis für 2027 ist unsicher (Tankrabatt endet, Preisdeckel geplant) ⚠️ — darum die Spalte mit 2,00 €/l.
+      Nicht drin: Parken, Verschleiß, Unterkunft.</p>
+    <details class="quellen"><summary>Quellen (5)</summary>
+      <ul>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/anfahrt.md">Recherche: anfahrt.md</a></li>
+        <li><a href="https://router.project-osrm.org/route/v1/driving/6.77618,51.42967;10.31976,50.97470?overview=false&amp;alternatives=true">OSRM: Duisburg Hbf → Eisenach Markt</a></li>
+        <li>OSRM ab Eisenach: <a href="https://router.project-osrm.org/route/v1/driving/10.31976,50.97470;10.45378,50.88281?overview=false">Winterstein</a> ·
+          <a href="https://router.project-osrm.org/route/v1/driving/10.31976,50.97470;10.50588,50.85965?overview=false">Lauchagrund (Massemühle)</a> ·
+          <a href="https://router.project-osrm.org/route/v1/driving/10.31976,50.97470;10.6168081,50.7944768?overview=false">Tambach-Dietharz</a></li>
+        <li><a href="https://www.adac.de/news/aktueller-spritpreis/">ADAC: aktueller Spritpreis</a> (16.12.2026) · <a href="https://www.adac.de/news/staubilanz-2025/">ADAC Staubilanz 2025</a></li>
+        <li><a href="https://www.verkehrsrundschau.de/nachrichten/transport-logistik/infrastruktur-naechstes-teilstueck-der-a44-freigegeben-3601567">VerkehrsRundschau: A 44, 9.12.2024</a> · <a href="https://en.wikipedia.org/wiki/Falkenstein_(Thuringia)">Wikipedia: Falkenstein</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Klettern (Idee 0002 + 0011, docs/recherche/klettergebiete.md) -->
+<section id="klettern">
+  <div class="wrap">
+    <p class="eyebrow">Klettern</p>
+    <h2>Die Felsen im Vergleich</h2>
+    <p>Gebohrte Routen, Fokus UIAA 5–6, an starken Tagen 7–8. Öffentliche Daten zu den Thüringer Felsen sind dünn und oft alt ⚠️;
+      für die Auswahl am Fels zählt der gedruckte Kletterführer. Gesperrte Felsen klettern wir nicht.</p>
+    <p class="meta">Klick auf einen Spaltenkopf sortiert, nochmal klicken dreht um. „k. A.“ (keine Angabe) steht immer unten.
+      ⚠️ = unsicher, alt oder nur aus einer Kurzangabe.</p>
+    <!-- ADR 0007: nur Felsen mit gebohrten Routen. Felsen, für die die Recherche „mobile Sicherung nötig“ angibt, fehlen hier
+         bewusst (ohne es auszusprechen); ganzjährig gesperrte Felsen stehen nur im Hinweis darunter, nicht in der Tabelle.
+         data-s = Sortierschlüssel; leer = k. A. Grade als UIAA-Text, sortiert über gradWert() im Skript unten. -->
+    <div class="tabelle-wrap">
+      <table class="felsen" id="felsen">
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="text">Fels</button></th>
+            <th scope="col">Sperrung</th>
+            <th scope="col"><button type="button" data-sort="grad">Grade (UIAA)</button></th>
+            <th scope="col"><button type="button" data-sort="num">Routen</button></th>
+            <th scope="col"><button type="button" data-sort="num">Zustieg</button></th>
+            <th scope="col"><button type="button" data-sort="num">Fahrt ab Base</button></th>
+            <th scope="col">Absicherung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-s="Lauchagrund"><a href="#fels-lauchagrund">Lauchagrund</a><br><span class="meta">Bad Tabarz, übrige Felsen</span></th>
+            <td><span class="sp sp-unklar">unklar, vorher prüfen</span></td>
+            <td data-s="5/6- 8-">5/6- bis 8- <span class="meta">(„alle Schwierigkeitsklassen“)</span></td>
+            <td data-s="144">mind. 144 ⚠️ <span class="meta">(Dreiherrenwand 103, Angstwand 41, dazu weitere Sektoren)</span></td>
+            <td data-s="">k. A.</td>
+            <td data-s="33">33 min · 32 km <span class="meta">(Massemühle)</span></td>
+            <td>teils gebohrt ⚠️, saniert, „größtenteils gut“</td>
+          </tr>
+          <tr>
+            <th scope="row" data-s="Lauchagrund – Habichtskopf"><a href="#fels-lauchagrund">Lauchagrund – Habichtskopf</a></th>
+            <td><span class="sp sp-zu">gesperrt bis 31.7.</span> <span class="meta">Brutzeit Falke, Beginn k. A., Stand 2007 ⚠️</span></td>
+            <td data-s="">k. A.</td>
+            <td data-s="">k. A.</td>
+            <td data-s="">k. A.</td>
+            <td data-s="33">33 min · 32 km</td>
+            <td>k. A.</td>
+          </tr>
+          <tr>
+            <th scope="row" data-s="Lauchagrund – Teufelsgrat"><a href="#fels-lauchagrund">Lauchagrund – Teufelsgrat</a></th>
+            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">2007 Ausstiege wegen Falkenbrut gesperrt ⚠️</span></td>
+            <td data-s="7-">7- <span class="meta">(Beispielroute)</span></td>
+            <td data-s="">k. A.</td>
+            <td data-s="">k. A.</td>
+            <td data-s="33">33 min · 32 km</td>
+            <td>Beispielroute mit 4 Bohrlaschen</td>
+          </tr>
+          <tr>
+            <!-- Zustieg „kurz“: Sortierrang 1 (die Quelle nennt keine Minuten) -->
+            <th scope="row" data-s="Meisenstein"><a href="#fels-meisenstein">Meisenstein</a><br><span class="meta">Winterstein</span></th>
+            <td><span class="sp sp-unklar">unklar, vorher prüfen</span></td>
+            <td data-s="5 8">5 bis 8 <span class="meta">(vor allem mittlere Grade)</span></td>
+            <td data-s="20">20</td>
+            <td data-s="1">kurz, ausgeschildert ⚠️</td>
+            <td data-s="29">29 min · 22 km ⚠️ <span class="meta">(Gasthaus Meisenstein)</span></td>
+            <td>teils gebohrt ⚠️, „von Route zu Route sehr unterschiedlich“</td>
+          </tr>
+          <tr>
+            <!-- Zustieg ca. 10 km ohne Auto: Sortierrang 10 (weit hinter „kurz“) -->
+            <th scope="row" data-s="Falkenstein"><a href="#fels-falkenstein">Falkenstein</a><br><span class="meta">Schmalwassergrund, Tambach-Dietharz</span></th>
+            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td>
+            <td data-s="10+" data-lo-unbekannt="1">k. A. bis 10+ <span class="meta">(Direttissima 8b+)</span></td>
+            <td data-s="90">ca. 90</td>
+            <td data-s="10">ca. 10 km zu Fuß oder Rad ⚠️ <span class="meta">(Straße für Autos gesperrt)</span></td>
+            <td data-s="40">40 min · 46 km <span class="meta">(bis Tambach-Dietharz)</span></td>
+            <td>teils gebohrt ⚠️, Mehrseillängen</td>
+          </tr>
+          <tr>
+            <th scope="row" data-s="Felsen südlich der Wartburg"><a href="#fels-wartburg">Felsen südlich der Wartburg</a> ⚠️<br><span class="meta">Obere Wehrmauer, Eisenacher Burg, Knappenkopf</span></th>
+            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">Naturschutzgebiet, ob Klettern erlaubt ist, unklar</span></td>
+            <td data-s="">k. A.</td>
+            <td data-s="">k. A.</td>
+            <td data-s="">k. A.</td>
+            <td data-s="">nicht gemessen</td>
+            <td>teils gebohrt ⚠️ (Bühlerhaken)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">„Fahrt ab Base“ ist ab Eisenach Markt gerechnet (OSRM, ohne Verkehr). Keine Zeile ist „frei“: Für 2027 gibt es noch
+      keine Sperrliste, und für keinen Fels hat die Recherche eine Freigabe gefunden.</p>
+
+    <!-- ADR 0007: ganzjährig gesperrte Felsen nur als Hinweis, nie in der Tabelle oder als Empfehlung -->
+    <div class="hinweis">
+      <h3>Nicht in der Tabelle</h3>
+      <ul>
+        <li><b>Felsen am Hülloch</b> (Tambach-Dietharz): <b>ganzjährig gesperrt</b> ⚠️ — der Grundstückseigentümer verbietet per Schild
+          Betreten und Klettern (<a href="https://kvfl.com/blog/huelloch-gesperrt/348/">kvfl.com, 2011</a>). Eine Aufhebung wurde nicht
+          gefunden; nur wieder aufnehmen, wenn eine neuere Quelle Klettern dort erlaubt.</li>
+        <li><b>Treppenstein</b> (Winterstein): öffentlich gibt es außer dem Namen keine Angaben — im Kletterführer nachschlagen.</li>
+      </ul>
+    </div>
+
+    <div class="karten">
+      <article class="fels" id="fels-lauchagrund">
+        <h3>Lauchagrund (Bad Tabarz)</h3>
+        <p>Rote Porphyrfelsen, laut DAV eines der „bedeutendsten Sportklettergebiete“ im Thüringer Wald. Viele Sektoren, alle Grade,
+          nach Sanierung durch Tabarzer Kletterer „größtenteils gut“ gesichert; alte Einzelhaken können locker sein ⚠️. Beim Fels
+          widersprechen sich die Quellen: „brüchig und steil“ (DAV) gegen „fast überall fest“ (kvfl.com). Das größte Angebot für
+          zwei Seilschaften — <span class="vorschlag">Vorschlag</span> der Recherche für die Haupttage.</p>
+        <div class="routen">
+          <div><b>UIAA 5–6</b>
+            <ul><li>Links der Roten 5/6- (Aschenbergstein, 56 m)</li><li>Hexenjagd 6 (Aschenbergstein, 60 m)</li></ul></div>
+          <div><b>Für starke Tage, 7–8</b>
+            <ul><li>Sympathy for the Devil 7- (Teufelsgrat, 4 Bohrlaschen)</li><li>Sensia 100 7- (Aschenbergstein)</li><li>Kopfschuss 8- (Aschenbergstein)</li></ul></div>
+        </div>
+        <p class="meta">Routen aus kvfl.com (2005) ⚠️, Haken teils k. A. Habichtskopf nicht vor dem 1.8. (Sperre bis 31.7.);
+          im Mai/Juni den Teufelsgrat erst nach Prüfung der aktuellen Sperren.</p>
+      </article>
+      <article class="fels" id="fels-meisenstein">
+        <h3>Meisenstein (Winterstein)</h3>
+        <p>Kurze Klettereien an „brüchigem bis festem“ Fels, vor allem mittlere Grade, 20 Routen. Die Absicherung ist „von Route zu Route
+          sehr unterschiedlich“ — nur Routen nehmen, die im Führer gebohrt sind. Kurzer Zustieg; <span class="vorschlag">Vorschlag</span>
+          der Recherche für einen halben Tag oder den Abreisetag.</p>
+        <div class="routen">
+          <div><b>UIAA 5–6</b>
+            <ul><li>Buchenkante 5</li><li>Vatergefühle 5+</li><li>Meisenweg 6-</li></ul></div>
+          <div><b>Für starke Tage, 7–8</b>
+            <ul><li>Rühler Verschneidung 7-</li><li>Meisenmann 8</li></ul></div>
+        </div>
+        <p class="meta">Routen aus kvfl.com (2005/2012) ⚠️, Haken jeweils k. A.</p>
+      </article>
+      <article class="fels" id="fels-falkenstein">
+        <h3>Falkenstein (Tambach-Dietharz)</h3>
+        <p>Der bekannteste Fels des Thüringer Waldes: 96 m hoch auf der Talseite, Porphyr, erste Besteigung 1852, rund 90 Routen,
+          darunter schwere Mehrseillängen. Die Straße durch den Schmalwassergrund ist für Autos gesperrt, ab Tambach-Dietharz ca. 10 km
+          zu Fuß oder mit dem Rad. Wie durchgehend gebohrt die Routen sind, ist öffentlich nicht belegt ⚠️.</p>
+        <div class="routen">
+          <div><b>UIAA 5–6 und 7–8</b>
+            <ul><li>Keine gebohrte Route mit Grad in öffentlichen Quellen gefunden — im Führer nachschlagen.</li></ul></div>
+        </div>
+        <p class="meta">Nur, wenn der Führer gebohrte Routen in unserem Bereich zeigt und keine Brutsperre gilt.</p>
+      </article>
+      <article class="fels" id="fels-wartburg">
+        <h3>Felsen südlich der Wartburg ⚠️</h3>
+        <p>Ein breites Konglomerat-Massiv südlich der Wartburg, „ausreichend mit Bühlerhaken bestückt“, laut einem alten Suchergebnis
+          im Naturschutzgebiet. Die Quellseite ist nicht mehr erreichbar. Ob Klettern dort erlaubt ist, ist unklar —
+          <b>nicht empfohlen</b>, bevor Führer und Sperrliste es bestätigen.</p>
+        <div class="routen">
+          <div><b>UIAA 5–6 und 7–8</b>
+            <ul><li>Keine Routen in öffentlichen Quellen.</li></ul></div>
+        </div>
+      </article>
+    </div>
+    <details class="quellen"><summary>Quellen (7)</summary>
+      <ul>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/klettergebiete.md">Recherche: klettergebiete.md</a></li>
+        <li><a href="https://www.alpenverein.de/artikel/thueringer-wald_91349089-a3db-484a-82e6-e5733cd3b932">DAV-Felsinfo: Thüringer Wald</a> (geändert 7.12.2026)</li>
+        <li><a href="https://kvfl.com/blog/das-herzstueck-des-inselberggebiet-der-lauchagrund/49/">kvfl.com: Lauchagrund</a> (2005) ⚠️ ·
+          <a href="https://www.thecrag.com/de/klettern/germany/lauchagrund">thecrag: Lauchagrund</a> ⚠️</li>
+        <li><a href="https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/">kvfl.com: Habichtskopf und Teufelsgrat, Vogelbrut</a> (2007) ⚠️</li>
+        <li><a href="https://kvfl.com/blog/felsen-bei-winterstein-meisenstein-treppenstein/50/">kvfl.com: Meisenstein und Treppenstein</a> (2005/2012) ⚠️</li>
+        <li><a href="https://en.wikipedia.org/wiki/Falkenstein_(Thuringia)">Wikipedia: Falkenstein</a> ·
+          <a href="https://kvfl.com/blog/schmalwassergrund-kanzlersgrund-georgenthal-moosbachtal-asbachtal-felsen-bei-gehlberg-felsen-am-hermannsberg/52/">kvfl.com: Schmalwassergrund</a> (2005) ⚠️ ·
+          <a href="https://www.thecrag.com/de/klettern/germany/tambach-dietharz">thecrag: Tambach-Dietharz</a> ⚠️</li>
+        <li><a href="https://kvfl.com/blog/huelloch-gesperrt/348/">kvfl.com: Hülloch gesperrt</a> (2011) ⚠️ ·
+          <a href="https://thetopo.com/crags/hulloch-germany/access">thetopo: Hülloch, Zugang</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Termin-Optionen (Idee 0005, docs/recherche/termin.md). Es wird nichts entschieden. -->
+<section id="termin" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Termin-Optionen</p>
+    <h2>Fünf lange Wochenenden 2027</h2>
+    <p>Lange Wochenenden mit Feiertag in NRW oder Thüringen, Mai bis Dezember 2027. <b>Entschieden ist nichts</b> — das machen wir
+      zusammen, nachdem die Sperrliste für 2027 da ist. Im Juni, Juli und August gibt es keinen Feiertag; dort geht ein langes
+      Wochenende nur mit Urlaubstag.</p>
+    <div class="termine">
+      <article class="termin">
+        <h3>A · Do 6. – So 9. Mai</h3>
+        <dl>
+          <dt>Feiertag</dt><dd>Christi Himmelfahrt (beide Länder), 4 Tage mit Brückentag Fr</dd>
+          <dt>Wetter</dt><dd>12,8 °C, ca. 9 Regentage, 203 h Sonne im Mai; Sonnenuntergang ca. 20:45</dd>
+          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b>: mitten in der Brutzeit, Habichtskopf gesperrt, Teufelsgrat und Falkenstein fraglich</dd>
+          <dt>Andrang</dt><dd>Thüringen Fr schulfrei → voll</dd>
+          <dt>Eindruck ⚠️</dt><dd>mittel</dd>
+        </dl>
+      </article>
+      <article class="termin">
+        <h3>B · Sa 15. – Mo 17. Mai</h3>
+        <dl>
+          <dt>Feiertag</dt><dd>Pfingstmontag (beide Länder), 3 Tage</dd>
+          <dt>Wetter</dt><dd>wie A; Sonnenuntergang ca. 21:00</dd>
+          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b> (wie A)</dd>
+          <dt>Andrang</dt><dd>bundesweit frei, NRW Di schulfrei → voll, Stau auf der Anreise</dd>
+          <dt>Eindruck ⚠️</dt><dd>eher schwach</dd>
+        </dl>
+      </article>
+      <article class="termin">
+        <h3>C · Do 27. – So 30. Mai</h3>
+        <dl>
+          <dt>Feiertag</dt><dd>Fronleichnam, <b>nur NRW</b>; 4 Tage mit Brückentag Fr</dd>
+          <dt>Wetter</dt><dd>wie A; Sonnenuntergang ca. 21:20</dd>
+          <dt>Sperrungen</dt><dd>Risiko <b>hoch</b> (wie A), etwas später in der Saison, frühere Freigabe möglich ⚠️</dd>
+          <dt>Andrang</dt><dd>in Thüringen Werktag → Do/Fr ruhiger; Hessen hat frei</dd>
+          <dt>Eindruck ⚠️</dt><dd>mittel bis gut</dd>
+        </dl>
+      </article>
+      <article class="termin">
+        <h3>D · Sa 18. – Mo 20. Sept.</h3>
+        <dl>
+          <dt>Feiertag</dt><dd>Weltkindertag, <b>nur Thüringen</b> — aus NRW braucht man den Mo als Urlaubstag</dd>
+          <dt>Wetter</dt><dd>13,5 °C, ca. 9 Regentage, 149 h Sonne im September; Sonnenuntergang 19:22</dd>
+          <dt>Sperrungen</dt><dd>Risiko <b>niedrig</b>: nach allen gefundenen Brutzeiten (auch Habichtskopf bis 31.7.)</dd>
+          <dt>Andrang</dt><dd>keine Ferien; Thüringer haben frei</dd>
+          <dt>Eindruck ⚠️</dt><dd>gut</dd>
+        </dl>
+      </article>
+      <article class="termin">
+        <h3>E · Sa 30. Okt. – Mo 1. Nov.</h3>
+        <dl>
+          <dt>Feiertag</dt><dd>Allerheiligen, <b>nur NRW</b>; 3 Tage</dd>
+          <dt>Wetter</dt><dd>8,9 °C, ca. 10 Regentage, 98 h Sonne im Oktober; Sonnenuntergang 16:55 (Winterzeit)</dd>
+          <dt>Sperrungen</dt><dd>Risiko niedrig (wie D)</dd>
+          <dt>Andrang</dt><dd>NRW-Herbstferien → Stau; in Thüringen Mo Werktag</dd>
+          <dt>Eindruck ⚠️</dt><dd>schwach (kalt, kurz)</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="meta">Wetter: DWD-Mittel 1991–2020, Station Eisenach; Regentage (≥ 1 mm) eigene Auszählung der Recherche aus der Station
+      Waltershausen ⚠️. An den Felsen ist es nasser: Tabarz (415 m) hat im Mai und September je 79 mm Niederschlag, Eisenach 69 und 58 mm.</p>
+
+    <h3>Welcher Fels ist zu welchem Termin frei?</h3>
+    <!-- ADR 0007: Sperrungen sind verbindlich; „gesperrt“ wird nie empfohlen. Nirgends steht „frei“, weil keine Quelle es belegt. -->
+    <div class="tabelle-wrap">
+      <table class="matrix">
+        <thead>
+          <tr><th scope="col">Fels</th><th scope="col">A · 6.–9.5.</th><th scope="col">B · 15.–17.5.</th><th scope="col">C · 27.–30.5.</th><th scope="col">D · 18.–20.9.</th><th scope="col">E · 30.10.–1.11.</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Lauchagrund (übrige Felsen)</th>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+          <tr><th scope="row">Lauchagrund – Habichtskopf</th>
+            <td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Sperre bis 31.7. vorbei, Freigabe nicht belegt</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+          <tr><th scope="row">Lauchagrund – Teufelsgrat</th>
+            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+          <tr><th scope="row">Meisenstein</th>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+          <tr><th scope="row">Falkenstein</th>
+            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+          <tr><th scope="row">Felsen südlich der Wartburg ⚠️</th>
+            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Felsen am Hülloch: zu jedem Termin gesperrt (ganzjährig, siehe <a href="#klettern">Klettern</a>). Für 2027 gibt es
+      noch keine Sperrliste; nirgends steht „frei“, weil keine Quelle es belegt.</p>
+
+    <div class="hinweis ruhig">
+      <h3>Vorschlag der Recherche — nicht entschieden</h3>
+      <ol>
+        <li><b>D, 18.–20. September:</b> nach allen gefundenen Brutzeiten, noch 13,5 °C, Licht bis 19:20. Nachteil: aus NRW braucht man den
+          Montag als Urlaubstag. Alternativ Fr–So.</li>
+        <li><b>C, 27.–30. Mai:</b> 4 Tage, in Thüringen Werktag (ruhiger am Fels), lange Tage. Nachteil: noch Brutzeit — Habichtskopf
+          gesperrt, Teufelsgrat und Falkenstein fraglich; Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein stützen,
+          sofern dort nichts gesperrt ist.</li>
+        <li><b>A, 6.–9. Mai:</b> 4 Tage, aber früher in der Brutzeit und in Thüringen voller.</li>
+      </ol>
+      <p class="meta">Pfingsten (B) ist kurz und voll, Allerheiligen (E) kalt und dunkel. November und Dezember sind für ein geplantes
+        Wochenende draußen nicht geeignet (Mittel 4,5 °C bzw. 1,4 °C, Sonnenuntergang vor 17 Uhr).</p>
+    </div>
+    <details class="quellen"><summary>Quellen (6)</summary>
+      <ul>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md">Recherche: termin.md</a></li>
+        <li><a href="https://www.schulferien.org/deutschland/feiertage/2027/">schulferien.org: Feiertage 2027</a> ·
+          <a href="https://recht.nrw.de/lrgv/gesetz/01012000-bekanntmachung-der-neufassung-des-gesetzes-ueber-die-sonn-und-feiertage/">Feiertagsgesetz NRW</a> ·
+          <a href="https://www.kirchenrecht-ekm.de/pdf/9627.pdf">Thüringer Feier- und Gedenktagsgesetz</a></li>
+        <li>KMK-Ferienkalender <a href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf">2026/27</a> und
+          <a href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2027_28.pdf">2027/28</a></li>
+        <li>DWD-Mittelwerte 1991–2020: <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/multi_annual/mean_91-20/Temperatur_1991-2020.txt">Temperatur</a> ·
+          <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/multi_annual/mean_91-20/Niederschlag_1991-2020.txt">Niederschlag</a> ·
+          <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/multi_annual/mean_91-20/Sonnenscheindauer_1991-2020.txt">Sonnenschein</a></li>
+        <li><a href="https://www.timeanddate.de/sonne/deutschland/eisenach?month=5&amp;year=2027">timeanddate.de: Sonne Eisenach</a></li>
+        <li><a href="https://www.alpenverein.de/artikel/klettern-und-vogelschutz_39bd665c-a579-4a14-bfc4-220d3ac9ca16">DAV: Klettern und Vogelschutz</a> ·
+          <a href="https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/">kvfl.com: Habichtskopf</a> (2007) ⚠️</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Gut zu wissen (Idee 0002 + 0011, klettergebiete.md Abschnitte 4 und 5) -->
+<section id="wissen">
+  <div class="wrap">
+    <p class="eyebrow">Gut zu wissen</p>
+    <h2>Regeln und Sperrungen</h2>
+    <!-- ADR 0007: Sperrungen sind verbindlich; sie werden jedes Jahr neu gesetzt, darum der Prüf-Hinweis gut sichtbar oben -->
+    <div class="hinweis">
+      <h3>Sperrungen vor der Fahrt prüfen</h3>
+      <p>Brutsperren (Wanderfalke, Uhu) werden <b>jedes Jahr neu</b> gesetzt und während der Saison angepasst. In Thüringen wurden
+        Sperrungen und Freigaben in den gefundenen Jahren <b>im April</b> gemeldet ⚠️. Die Recherche schlägt vor:</p>
+      <ul>
+        <li>Termin im Mai: <b>Ende April 2027</b> prüfen und <b>eine Woche vor der Fahrt</b> noch einmal.</li>
+        <li>Termin im September/Oktober: <b>kurz vor der Fahrt</b> prüfen (ganzjährige Sperrungen, späte Freigaben).</li>
+        <li>Am Fels: Schilder am Zustieg beachten. Im Zweifel nicht klettern.</li>
+      </ul>
+    </div>
+    <div class="spalten">
+      <div>
+        <h3>Wo nachsehen</h3>
+        <ul class="liste">
+          <li><a href="https://old.lvth.de/felssperrungen.html">DAV-Landesverband Thüringen: Felssperrungen</a> — darauf verweist der DAV;
+            am 19.12.2026 nicht erreichbar ⚠️, ggf. neue Adresse unter <a href="https://www.lvth.de">lvth.de</a>.</li>
+          <li><a href="https://www.alpenverein.de/artikel/thueringer-wald_91349089-a3db-484a-82e6-e5733cd3b932">DAV-Felsinfo Thüringer Wald</a> —
+            Regeln und Links, keine Einträge pro Fels.</li>
+          <li>Untere Naturschutzbehörden: <a href="https://www.landkreis-gotha.de">Landkreis Gotha</a> (Lauchagrund, Winterstein,
+            Tambach-Dietharz) und <a href="https://www.wartburgkreis.de">Wartburgkreis</a> (Eisenach) — keine Liste online, zum Nachfragen ⚠️.</li>
+          <li><a href="https://kvfl.com/blog/?s=gesperrt">kvfl.com, Meldungen</a> — hat 2007–2013 Sperrungen gemeldet; ob noch gepflegt, unklar ⚠️.</li>
+          <li>thecrag: <a href="https://www.thecrag.com/de/klettern/germany/lauchagrund">Lauchagrund</a>,
+            <a href="https://www.thecrag.com/de/klettern/germany/tambach-dietharz">Tambach-Dietharz</a> ⚠️</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kletterregeln in Thüringen</h3>
+        <ul class="liste">
+          <li>In den meisten Gebieten gilt das <b>Dreizonenkonzept</b>: Zone 1 (Ruhezone) kein Seilklettern · Zone 2 nur bestehende
+            Routen und <b>nur bis zum Umlenker</b> · Zone 3 Klettern erlaubt.</li>
+          <li>Neutouren nur nach Absprache mit der IG Klettern bzw. den Felspaten.</li>
+          <li>Einige Felsen sind zeitweise, andere ganzjährig gesperrt.</li>
+          <li>Brutsperren laufen allgemein „von Januar/Februar bis Juni/Juli“; im Lauchagrund ist der Habichtskopf „im Normalfall … jedes
+            Jahr bis 31. Juli gesperrt“ ⚠️.</li>
+          <li>Ringabstände, Schlingen, Magnesia, Toprope: in öffentlichen Quellen nicht gefunden — im Kletterführer nachlesen.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="quellen"><summary>Quellen (3)</summary>
+      <ul>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/klettergebiete.md#4-allgemeine-kletterregeln-in-thüringen">Recherche: klettergebiete.md, Abschnitte 4 und 5</a></li>
+        <li><a href="https://www.alpenverein.de/artikel/thueringer-wald_91349089-a3db-484a-82e6-e5733cd3b932">DAV-Felsinfo: Thüringer Wald</a> ·
+          <a href="https://www.alpenverein.de/artikel/klettern-und-vogelschutz_39bd665c-a579-4a14-bfc4-220d3ac9ca16">DAV: Klettern und Vogelschutz</a></li>
+        <li>kvfl.com: <a href="https://kvfl.com/blog/vogelbrut-am-teufelsgrat-habichtskopf-frei-gegeben/154/">11.4.2007</a> ·
+          <a href="https://kvfl.com/blog/befristete-felssperrung-an-den-aposteln/218/">17.4.2009</a> ·
+          <a href="https://kvfl.com/blog/freigabe-nordoestlicher-hangstein/751/">30.4.2013</a> ⚠️</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Drumherum (Idee 0006, docs/recherche/drumherum.md) -->
+<section id="drumherum" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Drumherum</p>
+    <h2>Regentag, Essen und Abend</h2>
+    <div class="spalten">
+      <div>
+        <h3>Regentag</h3>
+        <ul class="liste">
+          <li><b>Nordwand Erfurt</b> — Seilklettern und Bouldern, 140 Routen bis 13 m; ca. 55 min ab Eisenach. Tageskarte 14 €, Seil leihen 4 €.
+            <span class="vorschlag">Vorschlag</span> für einen ganzen Regentag; für einen halben ist die Fahrt eher lang.</li>
+          <li><b>Wartburg</b> — UNESCO-Welterbe über der Stadt, 13 € innen. 2027 „umfangreiche Bauarbeiten“, offen „mit Einschränkungen“ ⚠️.</li>
+          <li><b>Bachhaus</b> — jede Stunde ein kleines Konzert auf Barockinstrumenten, 14,50 €, täglich 10–18 Uhr.</li>
+          <li><b>Lutherhaus</b> 11 € und <b>Automobile Welt Eisenach</b> 12 € — beide montags zu.</li>
+          <li><b>Marienglashöhle</b> bei Friedrichroda — Kristallgrotte nahe dem Lauchagrund, ca. 30 min.</li>
+          <li><b>SOLEWELT</b> Bad Salzungen — warmes Solebad für müde Unterarme, 3 h 16 €, montags zu.</li>
+        </ul>
+        <h3>Kurz wandern</h3>
+        <ul class="liste">
+          <li><b>Drachenschlucht</b> ab Mariental, 2,5 km, 1:30 h, engste Stelle ca. 68 cm — bei leichtem Regen machbar, bei Starkregen nicht.</li>
+          <li><b>Stadtrunde Wartburg – Bachhaus – Stadtschloss</b>, 5,9 km, gut am Anreiseabend ohne Auto.</li>
+          <li><b>Winterstein → Großer Inselsberg</b> (916 m), 10,8 km, ca. 500 hm.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Thüringer Küche</h3>
+        <ul class="liste">
+          <li><b>Rostbratwurst</b> („Roster“) vom Holzkohlerost, mit Senf.</li>
+          <li><b>Thüringer Klöße</b> mit Roulade, <b>Rostbrätel</b>, <b>Mutzbraten</b>.</li>
+          <li>Blechkuchen zum Kaffee, Köstritzer Schwarzbier.</li>
+        </ul>
+        <h3>Einkehren</h3>
+        <ul class="liste">
+          <li><b>Hohe Sonne Waldhotel &amp; Restaurant</b> am Rennsteig, Ende der Drachenschlucht (eröffnet 2026; Zeiten k. A.).</li>
+          <li><b>Gaststätte Felsenthal</b> in Bad Tabarz, nahe dem Lauchagrund: Thüringer Spezialitäten; Mi 17–21, Do–Sa 11:30–21,
+            So 11:30–15 Uhr, Mo + Di zu.</li>
+          <li><b>Berggasthof Stöhr</b> auf dem Großen Inselsberg (Zeiten für 2027 neu prüfen ⚠️).</li>
+          <li>In Eisenach: <b>Bach Restaurant</b> gegenüber dem Bachhaus, <b>Kartoffelhaus</b> ⚠️.</li>
+        </ul>
+        <h3>Einkaufen</h3>
+        <p>Supermärkte gibt es in Eisenach reichlich. Einen Kletterladen hat die Recherche in der Gegend nicht gefunden ⚠️ —
+          Ersatzmaterial (Expressen, Seil, Chalk) <span class="vorschlag">Vorschlag</span> vorher in Duisburg besorgen.</p>
+      </div>
+    </div>
+    <p class="meta">Preise und Zeiten Stand 2026, soweit nicht anders angegeben; Fahrzeiten ab Eisenach Markt (OSRM).</p>
+    <details class="quellen"><summary>Quellen (10)</summary>
+      <ul>
+        <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/drumherum.md">Recherche: drumherum.md</a></li>
+        <li><a href="https://www.nordwand-erfurt.de/preise">Nordwand Erfurt: Preise</a></li>
+        <li><a href="https://www.wartburg.de/eintritt">Wartburg: Eintritt</a> · <a href="https://www.wartburg.de/">wartburg.de</a></li>
+        <li><a href="https://bachhaus.de/en/besuch">Bachhaus</a> · <a href="https://www.lutherhaus-eisenach.com/hours-and-prices">Lutherhaus</a> ·
+          <a href="https://www.awe-museum.de/">Automobile Welt Eisenach</a></li>
+        <li><a href="https://www.bad-tabarz.de/en/gesundheitaktiverleben/freizeit-um-bad-tabarz/marienglashoehle">Marienglashöhle</a> ·
+          <a href="https://www.solewelt.de/zeiten-preise/">SOLEWELT: Zeiten und Preise</a></li>
+        <li><a href="https://www.bergwelten.com/t/w/15315">Bergwelten: Drachenschlucht</a> ·
+          <a href="https://www.ich-geh-wandern.de/gps-daten/wartburg-bachhaus-und-stadtschloss-rundtour-durch-eisenach">Stadtrunde</a> ·
+          <a href="https://www.ich-geh-wandern.de/winterstein-gro%C3%9Fer-inselsberg-th%C3%BCringer-wald">Winterstein – Inselsberg</a></li>
+        <li><a href="https://de.wikivoyage.org/wiki/Essen_und_Trinken_in_Th%C3%BCringen">Wikivoyage: Essen und Trinken in Thüringen</a> ·
+          <a href="https://www.thueringen-entdecken.de/en/w/bratwurststory">thueringen-entdecken.de: Bratwurst</a></li>
+        <li><a href="https://www.leg-thueringen.de/en/news/new-hotel-opens-directly-on-the-rennsteig-trail-thuringia-is-a-strong-partner-for-investors/">LEG Thüringen: Hohe Sonne</a> ·
+          <a href="https://bad-tabarz.de/en/gesundheitaktiverleben/gastronomie/felsenthal">Felsenthal</a> ·
+          <a href="https://www.bad-tabarz.de/en/gesundheitaktiverleben/gastronomie/berggasthof-stoehr">Berggasthof Stöhr</a></li>
+        <li><a href="https://www.eisenach.info/essen-und-trinken/restaurants">eisenach.info: Restaurants</a></li>
+        <li><a href="https://www.decathlon.de/vc/s-outdoor-shop-erfurt">Decathlon Erfurt</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- Kletterführer: nur Verweis, keine Topos oder Routenlisten daraus (ADR 0004: urheberrechtlich geschützt) -->
+<section id="fuehrer">
+  <div class="wrap">
+    <p class="eyebrow">Kletterführer</p>
+    <h2>Was am Fels zählt</h2>
+    <p>„<b>SteinReich Kletterführer Thüringen</b>“ (Hocke/Krug, Geoquest-Verlag 2017/18), <b>Nordteil 1</b>: Eisenach, Lauchagrund,
+      Winterstein, Tambach-Dietharz. Wir haben ihn gedruckt dabei. Welche Routen durchgehend gebohrt sind, wie die Zustiege laufen und
+      welche Felsen als gesperrt oder Zone 1 markiert sind, steht dort — diese Seite übernimmt daraus nichts.</p>
+  </div>
+</section>
+
+<!-- Abschluss wie Ges-use 0033: kein Formular, kein Kontakt, keine Frist, kein Link nach außen (ADR 0004: Seite ist öffentlich) -->
+<section id="dabei" class="frage">
+  <div class="wrap">
+    <h2>Bist du dabei?</h2>
+    <p>Ein langes Wochenende Porphyr, Wald und Rostbratwurst am Rennsteig, 2027. Termin, Autos und welcher Fels an welchem Tag —
+      das klären wir zusammen.</p>
+    <p class="antwort"><span aria-hidden="true">→</span> Sag in unserer Gruppe Bescheid, ob du dabei bist.</p>
+    <p><a href="#ueberblick">Nochmal alles auf einen Blick ↑</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer id="quellen">
+  <div class="wrap">
+    <h2>Quellen</h2>
+    <p>Alles auf dieser Seite stammt aus der Recherche im Repo, Abrufdatum 19.12.2026. Die einzelnen Quellen stehen dort und unter
+      jedem Abschnitt. ⚠️ heißt: unsicher, alt oder nur aus einer Kurzangabe.</p>
+    <ul>
+      <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/klettergebiete.md">klettergebiete.md</a> — Felsen, Grade, Sperrungen, Regeln</li>
+      <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/anfahrt.md">anfahrt.md</a> — Strecken, Fahrzeiten, Spritkosten</li>
+      <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md">termin.md</a> — Feiertage, Ferien, Klima, Sperrungen je Termin</li>
+      <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/drumherum.md">drumherum.md</a> — Regentag, Wandern, Essen, Einkaufen</li>
+      <li>Wichtigste Quellen: <a href="https://www.alpenverein.de/artikel/thueringer-wald_91349089-a3db-484a-82e6-e5733cd3b932">DAV-Felsinfo Thüringer Wald</a>,
+        <a href="https://kvfl.com/blog/">kvfl.com</a>, <a href="https://router.project-osrm.org">OSRM</a> (Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>),
+        <a href="https://opendata.dwd.de/">DWD Open Data</a>, <a href="https://www.adac.de/news/aktueller-spritpreis/">ADAC</a>.</li>
+    </ul>
+    <p>Bilder: keine Fotos; Grafiken auf dieser Seite sind selbst gezeichnet. Code: MIT-Lizenz,
+      <a href="https://github.com/dbraun1991/RennsteigFelsen">github.com/dbraun1991/RennsteigFelsen</a>.</p>
+  </div>
+</footer>
+
+<script>
+// Idee 0004: Felsentabelle sortieren (Vanilla-JS, ohne Bibliothek, Muster Ges-use Idee 0014).
+// ADR 0007: Grade sind UIAA; sie sortieren 5 < 5+ < 6- < 6 < 6+ < 7- … (nicht alphabetisch).
+// UIAA-Grad als Zahl: 6- = 17, 6 = 18, 6+ = 19 …; null = keine Angabe.
+function gradWert(g) {
+  var m = /^(\d+)([+-]?)$/.exec(String(g).trim());
+  if (!m) return null;
+  return parseInt(m[1], 10) * 3 + (m[2] === '+' ? 1 : m[2] === '-' ? -1 : 0);
+}
+// Grad-Spanne aus dem Sortiertext, z. B. "5/6- 8-" → [15, 23]. Unbekannte Untergrenze → [null, hoch].
+function gradSpanne(s, untenUnbekannt) {
+  var t = String(s || '').match(/\d+[+-]?/g);
+  if (!t) return null;
+  var v = t.map(gradWert);
+  var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+  return [untenUnbekannt ? null : lo, hi];
+}
+// Rang: 0 = bekannt, 1 = nur Obergrenze bekannt (Grad), 2 = k. A.
+function rang(k, typ) {
+  if (k === null) return 2;
+  if (typ === 'grad' && k[0] === null) return 1;
+  return 0;
+}
+// Vergleich zweier Schlüssel. Bekanntes zuerst, k. A. in beiden Richtungen unten;
+// Grade erst nach Untergrenze, dann nach Obergrenze.
+function vergleiche(x, y, typ, auf) {
+  var rx = rang(x, typ), ry = rang(y, typ);
+  if (rx !== ry) return rx - ry;
+  if (rx === 2) return 0;
+  var r;
+  if (typ === 'text') r = x.localeCompare(y, 'de');
+  else if (typ === 'grad') r = rx === 1 ? x[1] - y[1] : (x[0] - y[0] || x[1] - y[1]);
+  else r = x - y;
+  return auf ? r : -r;
+}
+function sortSchluessel(zelle, typ) {
+  var s = zelle.getAttribute('data-s');
+  if (typ === 'text') return (s || zelle.textContent).toLowerCase();
+  if (s === null || s === '') return null;
+  if (typ === 'grad') return gradSpanne(s, zelle.hasAttribute('data-lo-unbekannt'));
+  return parseFloat(s);
+}
+(function () {
+  if (typeof document === 'undefined') return;
+  var tab = document.getElementById('felsen'); if (!tab) return;
+  var body = tab.tBodies[0], ths = tab.tHead.rows[0].cells;
+  Array.prototype.forEach.call(ths, function (th, i) {
+    var b = th.querySelector('button'); if (!b) return;
+    b.addEventListener('click', function () {
+      var auf = th.getAttribute('aria-sort') !== 'ascending', typ = b.getAttribute('data-sort');
+      Array.prototype.forEach.call(ths, function (t) { t.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', auf ? 'ascending' : 'descending');
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, c) {
+        return vergleiche(sortSchluessel(a.cells[i], typ), sortSchluessel(c.cells[i], typ), typ, auf);
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
