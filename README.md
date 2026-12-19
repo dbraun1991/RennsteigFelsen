@@ -10,8 +10,9 @@ und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorst
 - **Start:** Duisburg, mit dem Auto.
 - **Base:** private Unterkunft bei Eisenach, von dort Tagesausflüge zu den Felsen.
 - **Gebiete laut Kletterführer:** um Eisenach, Lauchagrund, Winterstein, Tambach-Dietharz.
-- **Gruppe:** erst mal 4 Personen ([ADR 0005](docs/adrs/0005-group-of-four-sport-climbing-date-open.md)).
-- **Klettern:** Sportklettern im Vorstieg, gebohrte Routen.
+- **Gruppe:** erst mal 4 Personen ([ADR 0007](docs/adrs/0007-grades-like-ges-use-closures-are-binding.md)).
+- **Klettern:** Sportklettern im Vorstieg, gebohrte Routen, UIAA 5–6, an starken Tagen 7–8.
+- **Sperrungen:** Felsen, die gesperrt sind (z. B. Brutzeiten), werden nicht eingeplant.
 - **Termin:** offen, Mai/Juni oder 2. Jahreshälfte 2027.
 - **Kletterführer:** „SteinReich Nordteil 1“ (Thüringen), gedruckt. Die Recherche verweist darauf,
   übernimmt aber keine Topos oder Routenlisten daraus.

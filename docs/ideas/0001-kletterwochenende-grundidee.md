@@ -28,7 +28,8 @@ Sammelidee, wird nicht selbst umgesetzt.
 
 - Termin: offen (Mai/Juni oder 2. Jahreshälfte 2027), Optionen kommen aus Idee 0005. Später abzusprechen.
 - Gruppe: erst mal 4 Personen (ADR 0005), Namen später, nicht ins Repo.
-- Kletterniveau im Vorstieg (UIAA-Grade): noch nicht abgesprochen. Recherche und Seite decken alle Grade ab.
+- ~~Kletterniveau?~~ Geklärt: wie Gesäuse, UIAA 5–6, an starken Tagen 7–8 ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md)).
+- Nachtrag, Diktat 2026-12-19 (wörtlich): „Bitte bei den recherchen beachten, dass manche felsen nicht beklettert werden dürfen (brutzeiten).“ → [ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md), Idee [0011](0011-sperrungen-nachpruefen.md).
 - ~~Nur Bohrhaken oder auch mobile Sicherung?~~ Geklärt: nur gebohrt (ADR 0005).
 
 ## Umsetzung

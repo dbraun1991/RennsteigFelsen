@@ -3,7 +3,7 @@
 Status: Agent Ready · Value: 8 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19, aus [Idee 0001](0001-kletterwochenende-grundidee.md)
 Berührt: docs/recherche/anfahrt.md (neu), docs/ideas/README.md
-Konflikte: ADR 0005 (4 Personen) — gelöst: Kosten pro Kopf bei 4
+Konflikte: ADR 0007 (4 Personen) — gelöst: Kosten pro Kopf bei 4
 Hängt ab von: –
 
 ## Idee

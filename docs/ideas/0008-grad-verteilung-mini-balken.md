@@ -8,8 +8,7 @@ Hängt ab von: Idee 0004
 
 ## Idee
 
-Das Niveau der Gruppe ist noch nicht abgesprochen ([ADR 0005](../adrs/0005-group-of-four-sport-climbing-date-open.md)).
-Darum zeigt die Klettertabelle pro Fels, wie sich die Routen auf die Grade verteilen. So sieht
+Wir klettern UIAA 5–6, an starken Tagen 7–8 ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md)). Darum zeigt die Klettertabelle pro Fels, wie sich die Routen auf die Grade verteilen. So sieht
 jeder schnell, ob für ihn genug dabei ist.
 
 ## Akzeptanzkriterien
@@ -21,6 +20,7 @@ jeder schnell, ob für ihn genug dabei ist.
   aus Farbfeld, Band und Zahl und bleibt im sichtbaren Bereich.
 - Die Balken haben ein `aria-label`, und es gibt eine Legende.
 - Die Farben haben mindestens 3:1 Kontrast zum Hintergrund.
+- Die Bänder `5+ bis 6` und `6+ bis 7` sind optisch als „unser Bereich“ hervorgehoben, ohne die anderen auszublenden.
 - Der Selbsttest ist grün.
 
 ## Offene Fragen

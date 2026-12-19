@@ -1,6 +1,6 @@
 # ADR 0005: Plan for four people, sport climbing only, date still open
 
-Status: Accepted · Date: 2026-12-19
+Status: Superseded by 0007 · Date: 2026-12-19
 
 ## Context
 User, 2026-12-19: „Ich denke an Mai/Juni oder 2. jahrehälfte - ist alles noch etwas offen. kein Trad -

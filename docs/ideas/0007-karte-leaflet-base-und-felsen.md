@@ -24,7 +24,8 @@ Ausflugsziele als Pins, farbig nach Gruppe, verschiebbar und zoombar.
   - Felsen (Koordinaten aus 0002)
   - Kletterhallen und Regentag-Ziele (aus 0006), falls vorhanden
 - Die Pins sind farbig nach Gruppe. Jede Gruppe lässt sich per Checkbox ein- und ausblenden, dazu gibt es „Alle an/aus“.
-- Popup je Pin: Name, Fahrzeit ab Base und ein Link zum Abschnitt auf der Seite.
+- Popup je Pin: Name, Fahrzeit ab Base, Sperrung (`frei`, `gesperrt von–bis` oder `unklar`) und ein Link zum Abschnitt auf der Seite.
+- Felsen mit zeitweiser Sperrung tragen am Pin ein sichtbares Zeichen, z. B. einen Rand oder ein Symbol, und die Legende erklärt es ([ADR 0007](../adrs/0007-grades-like-ges-use-closures-are-binding.md)). Ganzjährig gesperrte Felsen bekommen keinen Pin.
 - Eine Legende, deren Einträge den Pin zoomen und öffnen, wie bei Ges-use 0040.
 - Am Handy (390 px) überlappen sich keine Pins mehr, sobald man nah genug herangezoomt hat.
   Mit einem Finger scrollt die Seite, die Karte bewegt sich dabei nicht.
