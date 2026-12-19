@@ -63,6 +63,36 @@
   header.kopf .fakten li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; }
   header.kopf svg { display: block; width: 100%; height: auto; margin-top: 2rem; }
 
+  /* Idee 0010: Kopfbild-Slideshow (Muster Ges-use 0029/0043, ADR 0008 dort). Freie Commons-Fotos lokal in img/
+     (Liste: docs/recherche/bilder.md). Die Fotos stehen als Band unter dem Kopftext, nicht hinter ihm: so liegt kein Text
+     auf einem Foto und der Kontrast bleibt wie bisher. Nachweis darunter auf Waldgrün. */
+  .kopfbild { margin-top: 1.6rem; }
+  .kb-rahmen { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; background: #1a3023;
+    border: 1px solid rgba(255,255,255,.25); touch-action: pan-y; }
+  @media (min-width: 40rem) { .kb-rahmen { aspect-ratio: 16 / 7; } }
+  .kb-slides { position: absolute; inset: 0; }
+  .kb-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
+  .kb-slide.ist-aktiv { opacity: 1; }
+  .kb-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kb-steuerung { position: absolute; bottom: .6rem; right: .6rem; z-index: 2; display: flex; align-items: center; gap: .2rem;
+    background: rgba(20,28,23,.82); border-radius: 999px; padding: .2rem .35rem; }
+  .kb-steuerung[hidden] { display: none; }
+  .kb-knopf { width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: transparent; color: #fff; cursor: pointer;
+    font: 700 1.35rem/1 var(--text); display: grid; place-items: center; padding: 0; }
+  .kb-knopf:hover { background: rgba(255,255,255,.18); }
+  .kb-pause { font-size: .95rem; }
+  .kb-punkte { display: flex; }
+  .kb-punkt { width: 1.5rem; height: 1.5rem; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .kb-punkt::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; border: 2px solid #fff; }
+  .kb-punkt[aria-current="true"]::before { background: #fff; }
+  .kb-knopf:focus-visible, .kb-punkt:focus-visible { outline: 3px solid #f2b9a8; outline-offset: 1px; }
+  @media (max-width: 24rem) { .kb-punkt { width: 1.25rem; } }
+  .kb-nachweis { margin: .45rem 0 0; font-size: .82rem; color: #dfe9e0; }
+  .kb-nachweis[hidden] { display: none; }
+  .kb-nachweis a { color: #fff; }
+  .kb-nachweis a:hover { color: #f2b9a8; }
+  @media (prefers-reduced-motion: reduce) { .kb-slide { transition: none; } }
+
   /* Auf einen Blick */
   .blick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
   .kachel { display: block; background: #fff; border: 1px solid var(--linie); border-top: 5px solid var(--wald-2); border-radius: 10px; padding: .9rem 1rem; color: var(--tinte); text-decoration: none; }
@@ -276,6 +306,7 @@
   @media print {
     body { background: #fff; color: var(--tinte); }
     .skip-link, nav.seitennav, .klapp-pfeil, .gruppen, .leaflet-control-zoom, #karte-file { display: none !important; }
+    .kopfbild { display: none !important; } /* Idee 0010: keine Fotos im Druck (Tinte); die Nachweise stehen im Fuß */
     .seite { display: block; }
     .klapp-inhalt[hidden] { display: block !important; }
     html { scroll-behavior: auto; }
@@ -331,6 +362,55 @@
       <li>Base bei Eisenach</li>
       <li>Start in Duisburg</li>
     </ul>
+  </div>
+  <!-- Idee 0010: Kopfbild-Slideshow mit freien Commons-Fotos, lokal in img/ (je 640 und 1280 px, srcset, kein Hotlinking).
+       Liste mit Urheber, Lizenz, Link: docs/recherche/bilder.md. Der Pause-Knopf ist das erste Bedienelement; ohne JS ist
+       nur das erste Bild zu sehen, die anderen haben data-src und laden erst, wenn sie (oder ihr Vorgänger) dran sind. -->
+  <div class="wrap">
+    <div class="kopfbild" role="region" aria-roledescription="Karussell" aria-label="Fotos aus dem Thüringer Wald">
+      <div class="kb-rahmen">
+        <div class="kb-steuerung" hidden>
+          <button type="button" class="kb-knopf kb-pause" aria-controls="kb-slides" aria-label="Slideshow anhalten">⏸&#xFE0E;</button>
+          <button type="button" class="kb-knopf" data-schritt="-1" aria-controls="kb-slides" aria-label="Vorheriges Foto">‹</button>
+          <span class="kb-punkte"></span>
+          <button type="button" class="kb-knopf" data-schritt="1" aria-controls="kb-slides" aria-label="Nächstes Foto">›</button>
+        </div>
+        <div class="kb-slides" id="kb-slides">
+          <figure class="kb-slide ist-aktiv" role="group" aria-roledescription="Foto" aria-label="1 von 6: Falkenstein bei Tambach-Dietharz">
+            <img src="img/falkenstein-1280.jpg" srcset="img/falkenstein-640.jpg 640w, img/falkenstein-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="853" fetchpriority="high" style="object-position: 50% 15%"
+                 alt="Der Falkenstein, ein hoher, bewaldeter Felsturm über Fichten; davor auf der Lipswiese die Hütte der Bergwacht"></figure>
+          <figure class="kb-slide" role="group" aria-roledescription="Foto" aria-label="2 von 6: Torstein im Lauchagrund" aria-hidden="true">
+            <img data-src="img/lauchagrund-torstein-1280.jpg" data-srcset="img/lauchagrund-torstein-640.jpg 640w, img/lauchagrund-torstein-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="960" loading="lazy"
+                 alt="Felsbogen aus rotem Porphyr am Torstein über dem Lauchagrund, am Fels ein Schild „Klettern und Bouldern bei Strafe verboten“"></figure>
+          <figure class="kb-slide" role="group" aria-roledescription="Foto" aria-label="3 von 6: Aschenbergstein über dem Lauchagrund" aria-hidden="true">
+            <img data-src="img/aschenbergstein-1280.jpg" data-srcset="img/aschenbergstein-640.jpg 640w, img/aschenbergstein-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="853" loading="lazy" style="object-position: 50% 40%"
+                 alt="Gipfelkreuz mit Geländer auf dem rötlichen Fels des Aschenbergsteins, dahinter Waldberge unter tiefen Wolken"></figure>
+          <figure class="kb-slide" role="group" aria-roledescription="Foto" aria-label="4 von 6: Drachenschlucht bei Eisenach" aria-hidden="true">
+            <img data-src="img/drachenschlucht-1280.jpg" data-srcset="img/drachenschlucht-640.jpg 640w, img/drachenschlucht-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="854" loading="lazy"
+                 alt="Weg durch die Drachenschlucht: links bemooste Felswand, rechts Buchenwald im Sommerlicht"></figure>
+          <figure class="kb-slide" role="group" aria-roledescription="Foto" aria-label="5 von 6: Rennsteig am Großen Inselsberg" aria-hidden="true">
+            <img data-src="img/rennsteig-inselsberg-1280.jpg" data-srcset="img/rennsteig-inselsberg-640.jpg 640w, img/rennsteig-inselsberg-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="960" loading="lazy" style="object-position: 50% 60%"
+                 alt="Der Rennsteig als breiter Waldweg am Großen Inselsberg, Fichten und kahle Buchen im Frühlingslicht"></figure>
+          <figure class="kb-slide" role="group" aria-roledescription="Foto" aria-label="6 von 6: Wartburg über Eisenach" aria-hidden="true">
+            <img data-src="img/wartburg-1280.jpg" data-srcset="img/wartburg-640.jpg 640w, img/wartburg-1280.jpg 1280w"
+                 sizes="(min-width: 68rem) 66rem, 100vw" width="1280" height="1004" loading="lazy" style="object-position: 50% 6%"
+                 alt="Die Wartburg mit Bergfried und Fachwerk über bewaldetem Hang, blauer Himmel"></figure>
+        </div>
+      </div>
+      <div class="kb-nachweise">
+        <p class="kb-nachweis">Falkenstein bei Tambach-Dietharz · Foto: Falk2, <a href="https://commons.wikimedia.org/wiki/File:J29_921_Falkenstein.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+        <p class="kb-nachweis" hidden>Torstein im Lauchagrund · Foto: SchiDD, <a href="https://commons.wikimedia.org/wiki/File:Tabarz-Lauchagrund-Torstein-2.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+        <p class="kb-nachweis" hidden>Aschenbergstein über dem Lauchagrund · Foto: SchiDD, <a href="https://commons.wikimedia.org/wiki/File:Tabarz-Lauchagrund-Aschenbergstein-1.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+        <p class="kb-nachweis" hidden>Drachenschlucht bei Eisenach · Foto: Jungsystems, <a href="https://commons.wikimedia.org/wiki/File:Naturpark_Th%C3%BCringer_Wald_Drachenschlucht_Eisenach.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+        <p class="kb-nachweis" hidden>Rennsteig am Großen Inselsberg · Foto: Lukas Beck, <a href="https://commons.wikimedia.org/wiki/File:Naturschutzgebiet_Gro%C3%9Fer_Inselsberg_lub_2025-04-14_img17_Rennsteig.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a></p>
+        <p class="kb-nachweis" hidden>Wartburg über Eisenach · Foto: Robert Scarth, <a href="https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_DSCN3512.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.de">CC BY-SA 2.0</a></p>
+      </div>
+    </div>
   </div>
   <svg viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 140 V96 L80 70 L130 84 L210 40 L250 58 L320 30 L390 76 L470 62 L540 92 L620 50 L660 64 L720 22 L790 70 L870 56 L950 88 L1030 46 L1090 68 L1200 52 V140 Z" fill="#a23a26" opacity=".9"/>
@@ -940,7 +1020,18 @@
         <a href="https://kvfl.com/blog/">kvfl.com</a>, <a href="https://router.project-osrm.org">OSRM</a> (Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>),
         <a href="https://opendata.dwd.de/">DWD Open Data</a>, <a href="https://www.adac.de/news/aktueller-spritpreis/">ADAC</a>.</li>
     </ul>
-    <p>Bilder: keine Fotos; Grafiken auf dieser Seite sind selbst gezeichnet. Code: MIT-Lizenz,
+    <!-- Idee 0010: Nachweise der Kopfbild-Fotos (Urheber, Lizenz, Link); dieselbe Liste in docs/recherche/bilder.md -->
+    <p>Fotos im Kopfbild: Wikimedia Commons, frei lizenziert, für die Seite nur verkleinert und ohne Metadaten gespeichert
+      (Liste: <a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/bilder.md">bilder.md</a>).</p>
+    <ul>
+      <li>Falkenstein bei Tambach-Dietharz — Falk2, <a href="https://commons.wikimedia.org/wiki/File:J29_921_Falkenstein.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></li>
+      <li>Torstein im Lauchagrund — SchiDD, <a href="https://commons.wikimedia.org/wiki/File:Tabarz-Lauchagrund-Torstein-2.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></li>
+      <li>Aschenbergstein über dem Lauchagrund — SchiDD, <a href="https://commons.wikimedia.org/wiki/File:Tabarz-Lauchagrund-Aschenbergstein-1.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></li>
+      <li>Drachenschlucht bei Eisenach — Jungsystems, <a href="https://commons.wikimedia.org/wiki/File:Naturpark_Th%C3%BCringer_Wald_Drachenschlucht_Eisenach.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></li>
+      <li>Rennsteig am Großen Inselsberg — Lukas Beck, <a href="https://commons.wikimedia.org/wiki/File:Naturschutzgebiet_Gro%C3%9Fer_Inselsberg_lub_2025-04-14_img17_Rennsteig.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a></li>
+      <li>Wartburg über Eisenach — Robert Scarth, <a href="https://commons.wikimedia.org/wiki/File:Wartburg_Eisenach_DSCN3512.jpg">Dateiseite</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.de">CC BY-SA 2.0</a></li>
+    </ul>
+    <p>Andere Grafiken auf dieser Seite sind selbst gezeichnet. Code: MIT-Lizenz,
       <a href="https://github.com/dbraun1991/RennsteigFelsen">github.com/dbraun1991/RennsteigFelsen</a>.</p>
   </div>
 </footer>
@@ -1353,6 +1444,87 @@ function sortSchluessel(zelle, typ) {
     eintraege.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) markiere(e.target.id); });
   }, { rootMargin: '-30% 0px -65% 0px' });
   Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) { io.observe(s); });
+})();
+
+// Idee 0010: Kopfbild-Slideshow (Muster Ges-use 0029 + 0043). Wechselt alle 6 s; Pause-Knopf als erstes Bedienelement
+// (WCAG 2.2.2); bei prefers-reduced-motion startet sie angehalten. Hover oder Fokus in der Slideshow hält sie kurz an.
+// Weiter/zurück, Punkte, Pfeiltasten, Wischen. Bilder laden erst, wenn sie (oder ihr Vorgänger) dran sind.
+(function () {
+  if (typeof document === 'undefined') return;
+  var kopf = document.querySelector('.kopfbild'); if (!kopf) return;
+  var slides = kopf.querySelectorAll('.kb-slide'), nachweise = kopf.querySelectorAll('.kb-nachweis');
+  var steuerung = kopf.querySelector('.kb-steuerung'), punkte = steuerung.querySelector('.kb-punkte');
+  var box = document.getElementById('kb-slides'), pauseKnopf = steuerung.querySelector('.kb-pause');
+  var n = slides.length, akt = 0, timer = null;
+  var angehalten = false, kurz = false;  // angehalten: Pause-Knopf/Reduced Motion; kurz: Hover oder Fokus
+  if (n < 2) return;
+  var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function laden(i) {
+    var img = slides[i].querySelector('img');
+    if (img && !img.getAttribute('src') && img.getAttribute('data-src')) {
+      if (img.getAttribute('data-srcset')) img.srcset = img.getAttribute('data-srcset');  // srcset vor src: passende Größe
+      img.src = img.getAttribute('data-src');
+    }
+  }
+  var knoepfe = [];
+  Array.prototype.forEach.call(slides, function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kb-punkt';
+    b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' von ' + n); b.setAttribute('aria-controls', 'kb-slides');
+    b.addEventListener('click', function () { zeige(i, true); });
+    punkte.appendChild(b); knoepfe.push(b);
+  });
+  function zeige(i, vonHand, ohneVorladen) {
+    i = (i + n) % n; laden(i); if (!ohneVorladen) laden((i + 1) % n);
+    Array.prototype.forEach.call(slides, function (s, k) {
+      s.classList.toggle('ist-aktiv', k === i);
+      if (k === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      if (nachweise[k]) nachweise[k].hidden = k !== i;  // Nachweis immer zum sichtbaren Foto
+      knoepfe[k].setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    akt = i;
+    box.setAttribute('aria-live', vonHand ? 'polite' : 'off');
+    if (vonHand) starte();
+  }
+  function starte() {
+    clearInterval(timer); timer = null;
+    if (angehalten || kurz) return;
+    timer = setInterval(function () { zeige(akt + 1, false); }, 6000);
+  }
+  function setzeAngehalten(a) {
+    angehalten = a;
+    pauseKnopf.textContent = a ? '▶\uFE0E' : '⏸\uFE0E';
+    pauseKnopf.setAttribute('aria-label', a ? 'Slideshow fortsetzen' : 'Slideshow anhalten');
+    starte();
+  }
+  steuerung.hidden = false;
+  pauseKnopf.addEventListener('click', function () { setzeAngehalten(!angehalten); });
+  Array.prototype.forEach.call(steuerung.querySelectorAll('[data-schritt]'), function (b) {
+    b.addEventListener('click', function () { zeige(akt + parseInt(b.getAttribute('data-schritt'), 10), true); });
+  });
+  steuerung.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { zeige(akt + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { zeige(akt - 1, true); e.preventDefault(); }
+  });
+  function setzeKurz(k) { kurz = k; starte(); }
+  kopf.addEventListener('mouseenter', function () { setzeKurz(true); });
+  kopf.addEventListener('mouseleave', function () { setzeKurz(kopf.contains(document.activeElement)); });
+  // Fokus auf dem Pause-Knopf zählt nicht, sonst hielte „Fortsetzen“ per Tastatur die Slideshow gleich wieder an (Ges-use 0043)
+  kopf.addEventListener('focusin', function (e) { setzeKurz(!e.target.classList.contains('kb-pause')); });
+  kopf.addEventListener('focusout', function (e) { if (!kopf.contains(e.relatedTarget)) setzeKurz(kopf.matches(':hover')); });
+  // Wischen (Touch/Stift): waagerecht mindestens 40 px
+  var rahmen = kopf.querySelector('.kb-rahmen'), x0 = null, y0 = null;
+  rahmen.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+  rahmen.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) zeige(akt + (dx < 0 ? 1 : -1), true);
+  });
+  rahmen.addEventListener('pointercancel', function () { x0 = null; });
+  if (still.addEventListener) still.addEventListener('change', function () { setzeAngehalten(still.matches); });
+  // Erstes Foto sofort (im HTML), das nächste erst nach dem Laden der Seite vorladen, die übrigen bei Bedarf
+  zeige(0, false, true); setzeAngehalten(still.matches);
+  if (document.readyState === 'complete') laden(1); else window.addEventListener('load', function () { laden(1); });
+  window.RENNSTEIG_KOPFBILD = { zeige: zeige, aktuell: function () { return akt; }, laeuft: function () { return timer !== null; } }; // für Tests
 })();
 </script>
 </body>
