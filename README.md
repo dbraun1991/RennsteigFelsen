@@ -1,2 +1,51 @@
 # RennsteigFelsen
-Langes Kletterwochenende im Thüringer Wald ab Duisburg: Felsen um Eisenach, Lauchagrund, Winterstein und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorstieg.
+
+Langes Kletterwochenende im Thüringer Wald ab Duisburg: Felsen um Eisenach, Lauchagrund, Winterstein
+und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorstieg.
+
+**Stand:** Recherche. Eine Seite (GitHub Pages) folgt, wenn die Gebiete verglichen sind.
+
+## Eckdaten
+
+- **Start:** Duisburg, mit dem Auto.
+- **Base:** private Unterkunft bei Eisenach, von dort Tagesausflüge zu den Felsen.
+- **Gebiete laut Kletterführer:** um Eisenach, Lauchagrund, Winterstein, Tambach-Dietharz.
+- **Klettern:** Vorstieg (Lead).
+- **Kletterführer:** „SteinReich Nordteil 1“ (Thüringen), gedruckt. Die Recherche verweist darauf,
+  übernimmt aber keine Topos oder Routenlisten daraus.
+
+## Aufbau
+
+```
+README.md, AGENTS.md, CLAUDE.md — Überblick, Regeln für Agenten
+docs/ideas/                     — Ideen-Backlog
+docs/recherche/                 — Recherche-Ergebnisse
+docs/adrs/                      — Entscheidungen (englisch)
+```
+
+## Lizenz
+
+Code: MIT, siehe [LICENSE](LICENSE).
+
+## Ideen und Runner
+
+Neue Ideen landen als nummerierte Dateien in [docs/ideas/](docs/ideas/README.md). Eine zweite
+Claude-Code-Sitzung, der **Runner**, setzt Ideen mit Status `Agent Ready` nacheinander um, die mit dem
+höchsten Value zuerst ([ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md)):
+
+```sh
+cd ~/code/devland/RennsteigFelsen
+claude
+> /runner            # ein Lauf
+> /loop 2h /runner   # über Nacht alle zwei Stunden
+```
+
+- Die Hauptsitzung (das normale Gespräch) legt Ideen ab, schreibt Akzeptanzkriterien, vergibt Value
+  und `Agent Ready`, fragt bei Unklarem und schreibt selbst keinen Code
+  ([ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md)).
+- Der Runner entscheidet nichts und schreibt keine ADRs; bei offenen Fragen setzt er `Klärung nötig`.
+  Er beginnt eine neue Idee nur, solange die Auslastung unter 80 % (5 h) und 60 % (Woche) liegt.
+  Unter 50 % (5 h) setzt er bis zu drei Ideen ohne gemeinsame Dateien gleichzeitig über Sub-Agents um;
+  zwei Runner auf einmal verhindert die Sperre `.runner/lock` ([ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md)).
+- Jede umgesetzte Idee wird ein eigener git-Commit; **pushen machst du.**
+- Protokoll: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) (in allen devland-Projekten gleich).
