@@ -17,4 +17,5 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0006](0006-static-page-like-ges-use.md) | Statische Seite wie Ges-use: eine index.html, Leaflet lokal, GitHub Pages | Accepted |
 | [0007](0007-grades-like-ges-use-closures-are-binding.md) | Niveau wie Gesäuse (UIAA 5–6, teils 7–8); Sperrungen (Brutzeiten) sind verbindlich | Accepted |
 | [0008](0008-weekend-fri-to-mon-with-workation-no-inquiries.md) | Wochenende Fr–Mo, Fr und Mo als Workation; keine Anfragen an Behörden | Accepted |
-| [0009](0009-guide-page-15-is-the-closure-source.md) | Neuer Kletterführer S. 15 ist Hauptquelle für Zonen und Sperrungen; Foto bleibt lokal | Accepted |
+| [0009](0009-guide-page-15-is-the-closure-source.md) | Neuer Kletterführer S. 15 ist Hauptquelle für Zonen und Sperrungen; Foto bleibt lokal | Superseded by 0010 |
+| [0010](0010-closure-data-without-guide-reference.md) | Sperrdaten aus dem Führer, aber ohne Verweis auf den Führer veröffentlicht | Accepted |

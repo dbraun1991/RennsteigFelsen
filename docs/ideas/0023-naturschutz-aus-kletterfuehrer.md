@@ -3,14 +3,16 @@
 Status: Agent Ready · Value: 10 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19 (wörtlich): „naturschutz-zeiten.jpeg .. bitte als grundlage für naturschutz nutzen .. direkt aus dem frischen führer“
 Berührt: docs/recherche/naturschutz-kletterfuehrer.md (neu), docs/recherche/klettergebiete.md, docs/recherche/termin.md, index.html, docs/ideas/README.md
-Konflikte: ADR 0004/0009 (Urheberrecht, keine personenbezogenen Daten) — gelöst: nur Fakten mit Seitenangabe, Foto bleibt lokal (gitignored), kein Name, keine E-Mail · ADR 0007 (Sperrungen verbindlich) — gelöst: Führer ist jetzt Quelle für `frei`
+Konflikte: ADR 0004/0010 (Urheberrecht, halböffentlich, keine personenbezogenen Daten) — gelöst: nur Fakten, **ohne Verweis auf den Führer**, Foto bleibt lokal (gitignored), kein Name, keine E-Mail · ADR 0007 (Sperrungen verbindlich) — gelöst: Führer ist jetzt Quelle für `frei`
 Hängt ab von: Idee 0010 (ändert gerade index.html)
 
 ## Idee
 
 Die Seite 15 des neuen Kletterführers liegt als Foto in `docs/naturschutz-zeiten.jpeg`. Sie ist nur
 lokal vorhanden und nicht im Repo. Laut [ADR 0009](../adrs/0009-guide-page-15-is-the-closure-source.md)
-ist sie ab jetzt die Hauptquelle für Naturschutz. Bisher steht fast alles auf „unklar“, das soll sie ersetzen.
+ist sie ab jetzt die Hauptquelle für Naturschutz.
+
+Nachtrag, Diktat 2026-12-19 (wörtlich): „ich würde bei den naturschutz-zeiten aber nicht auf den führer verweisen, weil die seite semi öffentlich im netz steht. Nur für freunde aber kein sichtschutz (passwort)“ → [ADR 0010](../adrs/0010-closure-data-without-guide-reference.md) ersetzt 0009: Die Daten kommen aus dem Führer, werden aber **ohne Verweis** auf ihn veröffentlicht. Bisher steht fast alles auf „unklar“, das soll sie ersetzen.
 
 ## Akzeptanzkriterien
 
@@ -22,7 +24,7 @@ ist sie ab jetzt die Hauptquelle für Naturschutz. Bisher steht fast alles auf �
   - die Regel „Alle nicht genannten Felsen: Zone 3“
   - der Hinweis „weitere Sperrungen am Fels ausgeschildert“
 
-  Quelle ist „SteinReich Nordteil 1, S. 15“. Name und E-Mail der Kontaktperson werden nicht übernommen, es heißt nur
+  Als Quelle steht nur „Stand 12/2026, vom Nutzer übermittelt“, ohne Titel und ohne Seitenzahl des Führers ([ADR 0010](../adrs/0010-closure-data-without-guide-reference.md)). Name und E-Mail der Kontaktperson werden nicht übernommen, es heißt nur
   „Naturschutzbeauftragter des DAV-Landesverbands Thüringen“. Das Foto wird nicht committet und nirgends verlinkt.
 - **Abgleich mit den Felsen** aus `klettergebiete.md`. Jeder Fels bekommt Zone und Sperrstatus, Quelle ist der Führer.
   Achtung bei Namensgleichheit:
@@ -34,16 +36,19 @@ ist sie ab jetzt die Hauptquelle für Naturschutz. Bisher steht fast alles auf �
   - Liegen im Schmalwassergrund und im Lauchagrund weitere Felsen der Zone 1 neben unseren Zielen, z. B.
     Backofenloch, Torstein, Nadelöhr oder Steinerner Gasthof, stehen sie ausdrücklich als „nicht bekletterbar“ in `klettergebiete.md`.
 - **`klettergebiete.md`:** Die Spalte „Sperrung“ und die Abschnitte 5.1 und 5.2 werden aktualisiert. Felsen, die nicht
-  genannt sind, werden `frei` (Zone 3, Führer S. 15), mit dem Hinweis auf Schilder am Fels und
+  genannt sind, werden `frei` (Zone 3, Stand 12/2026), mit dem Hinweis auf Schilder am Fels und
   „Ende April 2027 prüfen“. Die Empfehlung (UIAA 5–6, 7–8) wird angepasst.
 - **`termin.md`:** Die Sperr-Matrix und die Spalte frei · gesperrt · unklar werden mit den neuen Zeiträumen neu gerechnet, ebenso die Top 3
   als **[Vorschlag]**. Ändert sich die Reihenfolge, steht der Grund dabei.
 - **Seite (`index.html`):**
   - Klettertabelle, Karte (Pins und Popups) und Termin-Optionen zeigen den neuen Stand.
   - Zone-1-Felsen bekommen keinen Pin.
-  - Der Abschnitt „Regeln und Sperrungen“ nennt die drei Zonen kurz und verweist auf den Führer, S. 15.
+  - Der Abschnitt „Regeln und Sperrungen“ nennt die drei Zonen kurz, **ohne den Führer als Quelle zu nennen**.
+    Es reicht „Stand Dezember 2026. Weitere Sperrungen sind am Fels ausgeschildert, vor der Fahrt (Ende April 2027) prüfen.“
   - Es gibt kein Foto der Buchseite.
-- Abweichungen zwischen Führer und Webquellen werden in der Umsetzung aufgelistet.
+- Abweichungen zwischen Führer und Webquellen werden in der Umsetzung aufgelistet. Die Umsetzung ist intern und darf den Führer nennen.
+- Seite und `docs/recherche/` enthalten keinen Verweis auf den Führer an Sperrzeiten oder Zonen. Die Prüfung erfolgt per grep in der Nähe von „Sperr“ und „Zone“, das Ergebnis steht in der Umsetzung.
+  Bestehende allgemeine Erwähnungen des Führers, etwa im Abschnitt „Kletterführer“, bleiben.
 - Der Selbsttest ist grün. `git status` zeigt `docs/naturschutz-zeiten.jpeg` nicht an, weil die Datei ignoriert ist.
 
 ## Offene Fragen

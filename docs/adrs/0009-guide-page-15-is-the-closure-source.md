@@ -1,6 +1,6 @@
 # ADR 0009: The new climbing guide (p. 15) is the primary source for zones and closures
 
-Status: Accepted · Date: 2026-12-19
+Status: Superseded by 0010 · Date: 2026-12-19
 
 ## Context
 Public closure lists for Thuringia were unreachable (idea 0011); most crags stood at "unklar", and
