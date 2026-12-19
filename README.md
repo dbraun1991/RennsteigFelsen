@@ -3,6 +3,8 @@
 Langes Kletterwochenende im Thüringer Wald ab Duisburg: Felsen um Eisenach, Lauchagrund, Winterstein
 und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorstieg.
 
+**Live:** https://dbraun1991.github.io/RennsteigFelsen/
+
 **Stand:** Recherche. Danach folgt eine statische Seite wie bei Ges-use, über GitHub Pages ([ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)).
 
 ## Eckdaten
@@ -40,8 +42,7 @@ Live: https://dbraun1991.github.io/RennsteigFelsen/
 
 ## Veröffentlichen (GitHub Pages)
 
-**Live:** https://dbraun1991.github.io/RennsteigFelsen/ (erst erreichbar, wenn die Seite aus
-[Idee 0004](docs/ideas/0004-seite.md) samt Workflow gepusht ist).
+Live-Link: siehe ganz oben.
 
 Einmalig im Repo auf GitHub:
 
