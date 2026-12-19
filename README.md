@@ -3,14 +3,16 @@
 Langes Kletterwochenende im Thüringer Wald ab Duisburg: Felsen um Eisenach, Lauchagrund, Winterstein
 und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorstieg.
 
-**Stand:** Recherche. Eine Seite (GitHub Pages) folgt, wenn die Gebiete verglichen sind.
+**Stand:** Recherche. Danach folgt eine statische Seite wie bei Ges-use, über GitHub Pages ([ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)).
 
 ## Eckdaten
 
 - **Start:** Duisburg, mit dem Auto.
 - **Base:** private Unterkunft bei Eisenach, von dort Tagesausflüge zu den Felsen.
 - **Gebiete laut Kletterführer:** um Eisenach, Lauchagrund, Winterstein, Tambach-Dietharz.
-- **Klettern:** Vorstieg (Lead).
+- **Gruppe:** erst mal 4 Personen ([ADR 0005](docs/adrs/0005-group-of-four-sport-climbing-date-open.md)).
+- **Klettern:** Sportklettern im Vorstieg, gebohrte Routen.
+- **Termin:** offen, Mai/Juni oder 2. Jahreshälfte 2027.
 - **Kletterführer:** „SteinReich Nordteil 1“ (Thüringen), gedruckt. Die Recherche verweist darauf,
   übernimmt aber keine Topos oder Routenlisten daraus.
 
