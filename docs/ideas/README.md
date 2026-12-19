@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0006](0006-recherche-drumherum-regentag-essen.md) | Recherche: Drumherum (Regentag, Essen, Abend) | 6 | wie Ges-use 0006/0010 |
 | [0004](0004-seite.md) | Seite wie Ges-use: Anfahrt als Band, Klettertabelle, Termin-Optionen | 9 | wartet auf 0002, 0003, 0005, 0006 |
 | [0007](0007-karte-leaflet-base-und-felsen.md) | Karte: Base 🏠 und Felsen, Leaflet, Gruppen-Filter | 7 | wartet auf 0004 |
 | [0008](0008-grad-verteilung-mini-balken.md) | Grad-Verteilung als Mini-Balken mit Tooltip | 6 | wartet auf 0004 |
@@ -92,11 +91,13 @@ flowchart TD
 | [0012](0012-sperrungen-2027-anfragen.md) | Sperrungen 2027 direkt anfragen, Ende April nachsehen | – | Runner bei 0011; nach außen, Nutzer entscheidet |
 | [0013](0013-reisetipps-abfahrt-tanken.md) | Reisetipps: Abfahrtszeit, Ausweichroute, Tanken | – | Runner bei 0003 |
 | [0014](0014-termine-ohne-feiertag.md) | Termin-Optionen ohne Feiertag (mit Urlaubstag) | – | Runner bei 0005 |
+| [0015](0015-drumherum-2027-nachpruefen.md) | Drumherum: Öffnungszeiten 2027, Hallen-Radius, Kletterladen | – | Runner bei 0006 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0006](0006-recherche-drumherum-regentag-essen.md) | Recherche: Drumherum (Regentag, Essen, Abend) | 6 | 2026-12-19 · `docs/recherche/drumherum.md`; Halle nur in Erfurt (55 min), kein Kletterladen gefunden ⚠️ |
 | [0011](0011-sperrungen-nachpruefen.md) | Sperrungen und Niveau in der Gebiets-Recherche nachziehen | 9 | 2026-12-19 · Spalte „Sperrung“, Abschnitte 5.1/5.2 in `klettergebiete.md`; Hülloch ganzjährig gesperrt ⚠️ |
 | [0003](0003-anfahrt-km-und-zeit-als-bild.md) | Anfahrt: km, Zeit, Spritkosten ab Duisburg, Streckenband wie ChristmasMarket | 8 | 2026-12-19 · `docs/recherche/anfahrt.md`; ca. 3½ h · 325 km, ca. 30 € (1 Auto) bzw. 60 € (2 Autos) pro Kopf |
 | [0005](0005-recherche-termin-optionen.md) | Recherche: Termin-Optionen 2027 (Mai/Juni oder 2. Jahreshälfte) | 8 | 2026-12-19 · `docs/recherche/termin.md`; Top 3 [Vorschlag]: 18.–20.9., 27.–30.5., 6.–9.5. |
