@@ -1,6 +1,6 @@
 # 0012: Sperrungen 2027 direkt anfragen und Ende April nachsehen
 
-Status: Rohidee · Value: – · Stand: 2026-12-19
+Status: Verworfen · Value: – · Stand: 2026-12-19
 Quelle: Runner, 2026-12-19, bei Idee 0011 (und 0005)
 Berührt: –
 Konflikte: –
@@ -20,7 +20,8 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-- Wer fragt an, und wo? Soll der Runner nur einen Textentwurf schreiben?
+- ~~Wer fragt an?~~ Niemand. Diktat 2026-12-19 (wörtlich): „Lass die anfrage weg. Zeiten stehen sonst auch im Kletterführer, der vor kurzem erst veröffentlicht wurde.“ → [ADR 0008](../adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md).
+  Die Erinnerung „Ende April 2027 nachsehen“ bleibt in der ADR erhalten.
 
 ## Umsetzung
 
