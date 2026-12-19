@@ -5,7 +5,7 @@ und Tambach-Dietharz im Vergleich, mit Fahrzeiten, Karte und Plan für den Vorst
 
 **Live:** https://dbraun1991.github.io/RennsteigFelsen/
 
-**Stand:** Recherche. Danach folgt eine statische Seite wie bei Ges-use, über GitHub Pages ([ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)).
+**Stand:** Recherche fertig, die Seite steht (statisch wie Ges-use, [ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)). Feinschliff läuft über den Backlog.
 
 ## Eckdaten
 
