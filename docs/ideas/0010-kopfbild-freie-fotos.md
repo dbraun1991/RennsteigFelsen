@@ -47,5 +47,5 @@ Runner, 2026-12-19 (mit Helfer-Agent).
 - Selbsttest: `test -s index.html && python3 … HTMLParser` grün (vom Runner wiederholt), `node --check` auf 3 Skripte,
   Headless-Chrome 360/390/1280 px und Reduced Motion ohne JS-Fehler, kein horizontales Scrollen; Nachweis-Links HTTP 200.
 - Nicht geprüft: echtes Handy, echtes Wischen, Screenreader.
-- Folgepunkte (nicht entschieden, → Rohidee 0021): Torstein-Foto zeigt ein Schild „Klettern und Bouldern bei Strafe verboten“;
+- Folgepunkte (nicht entschieden, → Rohidee 0024): Torstein-Foto zeigt ein Schild „Klettern und Bouldern bei Strafe verboten“;
   kein freies Foto vom Sportklettern dort; Falkenstein als erstes Bild?; `img/` und `bilder.md` fehlen noch in AGENTS.md/README.

@@ -92,7 +92,7 @@ flowchart TD
 | [0018](0018-anreise-abreise-zeiten.md) | An- und Abreisezeit, Feiertags-Donnerstag, Weltkindertag | – | Runner bei 0014 |
 | [0019](0019-nachfragen-formulierung-adr-0008.md) | „Bei der Behörde nachfragen“ an ADR 0008 anpassen | – | Runner bei 0014; Widerspruch zu ADR 0008 |
 | [0020](0020-seite-feinschliff-handy-tabelle.md) | Feinschliff: Fels-Spalte am Handy fest, Fußzeile/h3 einklappbar? | – | Runner bei 0009 |
-| [0021](0021-kopfbild-auswahl-und-doku.md) | Kopfbild: Fotoauswahl prüfen (Verbotsschild), img/ in AGENTS/README | – | Runner bei 0010 |
+| [0024](0024-kopfbild-auswahl-und-doku.md) | Kopfbild: Fotoauswahl prüfen (Verbotsschild), img/ in AGENTS/README | – | Runner bei 0010 |
 
 ## Umgesetzt
 

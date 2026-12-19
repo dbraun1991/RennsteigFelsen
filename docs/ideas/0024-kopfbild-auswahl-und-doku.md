@@ -1,4 +1,4 @@
-# 0021: Kopfbild — Fotoauswahl prüfen, `img/` in AGENTS.md und README
+# 0024: Kopfbild — Fotoauswahl prüfen, `img/` in AGENTS.md und README
 
 Status: Rohidee · Value: – · Stand: 2026-12-19
 Quelle: Runner, 2026-12-19, bei Idee 0010
