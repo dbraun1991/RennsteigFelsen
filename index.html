@@ -36,6 +36,11 @@
   a { color: var(--porphyr-text); text-underline-offset: 2px; overflow-wrap: anywhere; }
   a:hover { color: var(--wald); }
   :focus-visible { outline: 3px solid var(--porphyr); outline-offset: 2px; }
+  /* Idee 0009: Skip-Link, erstes Element; nur bei Fokus sichtbar (sonst über dem Rand, nicht display:none) — Muster Ges-use 0037 */
+  .skip-link { position: absolute; left: .6rem; top: -10rem; z-index: 2000; padding: .6rem 1rem; background: #fff; color: var(--tinte);
+    font: 700 1rem/1.2 var(--text); border: 3px solid var(--wald); border-radius: 4px; text-decoration: none; }
+  .skip-link:focus { top: .6rem; }
+  main:focus { outline: none; }
   h1, h2, h3 { font-family: var(--kopf); line-height: 1.2; margin: 0 0 .6rem; }
   h2 { font-size: clamp(1.45rem, 4.5vw, 2rem); color: var(--wald); }
   h3 { font-size: 1.15rem; color: var(--wald); margin-top: 1.4rem; }
@@ -45,6 +50,7 @@
   section.alt { background: #fff; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); }
   .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--porphyr-text); margin-bottom: .3rem; }
   .meta { font-size: .88rem; color: var(--fels); }
+  thead th .meta { color: #dfe6df; } /* Idee 0009: Zusatz im dunklen Tabellenkopf, vorher Fels-Grau auf Waldgrün (1,5:1) */
   .warn { font-size: .85em; }
   .vorschlag { font-size: .8rem; font-weight: 700; color: var(--wald-2); background: var(--wald-hell); border-radius: 4px; padding: 0 .35em; white-space: nowrap; }
 
@@ -106,12 +112,16 @@
   .legende-gruppen ol { list-style: none; margin: 0; padding: 0; }
   .legende-gruppen li { margin: .15rem 0; }
   /* Nummer steht im Knopf (nicht als Listenmarke), damit sie bei Umbruch an der ersten Zeile bleibt; Folgezeilen hängend */
-  .leg-knopf { all: unset; display: block; cursor: pointer; border-radius: 2px; overflow-wrap: anywhere; padding-left: 2rem; text-indent: -2rem; }
+  .leg-knopf { all: unset; display: block; cursor: pointer; border-radius: 2px; overflow-wrap: anywhere; padding-left: 2rem; text-indent: -2rem;
+    padding-block: .15rem; } /* Idee 0009: Ziel mind. 24 px hoch */
   .leg-knopf .nr { display: inline-block; width: 1.6rem; margin-right: .4rem; text-align: right; }
   .leg-knopf > span { text-indent: 0; }
   .leg-knopf:hover { text-decoration: underline; }
   .leg-knopf:focus-visible { outline: 2px solid var(--porphyr); outline-offset: 2px; }
-  .gruppe-aus { opacity: .55; }
+  /* Idee 0009: ausgeblendete Gruppe grau statt halb durchsichtig (Deckkraft .55 lag unter AA); nur der Farbpunkt wird blass */
+  .gruppe-aus h4, .gruppe-aus .leg-knopf, .gruppe-aus .meta { color: var(--fels); }
+  .gruppe-aus .farbe { opacity: .45; }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--fels); } /* Idee 0009: Leaflet-Grau #757575 lag knapp an AA */
   .gruppe-aus .leg-knopf::after { content: " (ausgeblendet)"; font-size: .8em; }
 
   /* Anreise: Streckenband (Muster ChristmasMarket „Route“, eigener Look) */
@@ -140,7 +150,7 @@
   tbody th { font-weight: 700; }
   table.felsen { min-width: 52rem; font-size: .88rem; }
   table.felsen td:nth-child(2) { min-width: 9.5rem; }
-  table.felsen th button { all: unset; cursor: pointer; display: inline-flex; gap: .3em; align-items: center; }
+  table.felsen th button { all: unset; cursor: pointer; display: inline-flex; gap: .3em; align-items: center; min-height: 24px; } /* Idee 0009: Ziel ≥ 24 px */
   table.felsen th button::after { content: "↕"; opacity: .6; font-size: .9em; }
   table.felsen th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; }
   table.felsen th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; }
@@ -185,8 +195,9 @@
   ul.liste li { margin-bottom: .35rem; }
 
   details.quellen { margin-top: 1.2rem; font-size: .88rem; }
-  details.quellen summary { cursor: pointer; font-weight: 700; color: var(--fels); }
+  details.quellen summary { cursor: pointer; font-weight: 700; color: var(--fels); padding: .15rem 0; } /* Idee 0009: Ziel ≥ 24 px */
   details.quellen ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+  details.quellen li { margin: .3rem 0; } /* Idee 0009: Abstand, damit Links allein in der Zeile ≥ 24 px Ziel haben */
 
   /* Schluss: „Bist du dabei?“ wie Ges-use 0033 — kein Formular, kein Kontakt, keine Frist */
   section.frage { background: var(--wald); color: #fff; text-align: center; }
@@ -200,9 +211,112 @@
   footer a { color: #f2b9a8; }
   footer a:hover { color: #fff; }
   footer ul { padding-left: 1.2rem; }
+
+  /* Idee 0009: Navigation (Muster Ges-use 0025, eigener Look). Breit (ab 64rem) Sidebar neben dem Inhalt, bleibt beim Scrollen
+     stehen; schmal Leiste oben mit Menü-Knopf (mit JS) bzw. umbrechender Linkliste (ohne JS). Im Druck keine Navigation. */
+  nav.seitennav { position: sticky; top: 0; z-index: 20; background: var(--wald); color: #fff; }
+  nav.seitennav ul { list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+  nav.seitennav a { display: block; color: #fff; text-decoration: none; border-left: 4px solid transparent; }
+  nav.seitennav a:hover { text-decoration: underline; }
+  nav.seitennav a:focus-visible, .nav-knopf:focus-visible { outline: 3px solid #f2b9a8; outline-offset: -3px; }
+  nav.seitennav a[aria-current] { background: rgba(255,255,255,.14); border-left-color: #f2b9a8; font-weight: 700; }
+  .nav-knopf { display: flex; align-items: center; gap: .6rem; width: 100%; max-width: var(--maxw); min-height: 44px; margin: 0 auto;
+    padding: .5rem 1rem; background: none; border: 0; color: #fff; cursor: pointer; font: 700 1rem/1.2 var(--text); }
+  .nav-knopf[hidden] { display: none; }
+  .nav-knopf .striche { display: inline-block; width: 1.1rem; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+  @media (max-width: 63.99rem) {
+    nav.seitennav { border-bottom: 4px solid var(--porphyr); }
+    nav.seitennav ul { display: flex; flex-wrap: wrap; gap: 0 .4rem; max-width: var(--maxw); margin: 0 auto; padding: .3rem .6rem; }
+    nav.seitennav a { padding: .4rem .5rem; }
+    /* mit JS: Liste klappt unter der Leiste auf, über dem Inhalt */
+    nav.seitennav.mit-knopf ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; flex-wrap: nowrap; max-width: none;
+      padding: .2rem 0 .6rem; background: var(--wald); border-bottom: 4px solid var(--porphyr); max-height: calc(100vh - 3.5rem); overflow-y: auto;
+      box-shadow: 0 6px 12px rgba(0,0,0,.25); }
+    nav.seitennav.mit-knopf ul[hidden] { display: none; }
+    nav.seitennav.mit-knopf a { padding: .6rem 1rem; }
+    /* Sprungziele nicht unter der Leiste */
+    main [id] { scroll-margin-top: 3.6rem; }
+  }
+  @media (min-width: 64rem) {
+    .seite { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+    nav.seitennav { align-self: start; height: 100vh; overflow-y: auto; border-right: 4px solid var(--porphyr); }
+    nav.seitennav ul { padding: 1.4rem 0; }
+    nav.seitennav a { padding: .55rem 1rem .55rem 1.1rem; }
+    .nav-knopf { display: none; }
+  }
+
+  /* Idee 0009: Abschnitte über die Kopfzeile (Eyebrow + h2) ein- und ausklappen (Muster Ges-use 0022); ohne JS bleibt alles offen */
+  .klapp-kopf { cursor: pointer; }
+  .klapp-kopf h2 button { font: inherit; color: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0;
+    cursor: pointer; min-height: 24px; }
+  .klapp-kopf h2 button:focus-visible { outline: 3px solid var(--porphyr); outline-offset: 3px; }
+  section.frage .klapp-kopf h2 button:focus-visible { outline-color: #f2b9a8; }
+  .klapp-pfeil { display: inline-block; width: .42em; height: .42em; margin: 0 .15em 0 .45em; vertical-align: .18em;
+    border-right: .12em solid currentColor; border-bottom: .12em solid currentColor; transform: rotate(45deg); transition: transform .2s; opacity: .75; }
+  .klapp-kopf h2 button[aria-expanded="false"] .klapp-pfeil { transform: rotate(-45deg); }
+  .klapp-kopf:hover .klapp-pfeil { opacity: 1; }
+  main > section.zu { padding-bottom: 1.4rem; }
+  section.zu .klapp-kopf h2 { margin-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .klapp-pfeil { transition: none; } }
+
+  /* Idee 0009: Handy (< 700 px) — Felsentabelle schmaler, damit „Grade (UIAA)“ bei 390 px ohne Wischen ganz sichtbar ist */
+  @media (max-width: 43.74rem) {
+    table.felsen { table-layout: fixed; width: 50rem; min-width: 0; }
+    table.felsen th, table.felsen td { padding: .5rem .45rem; hyphens: auto; overflow-wrap: anywhere; }
+    table.felsen thead th { white-space: normal; }
+    table.felsen thead th:nth-child(1) { width: 7.2rem; }
+    table.felsen thead th:nth-child(2) { width: 7rem; }
+    table.felsen thead th:nth-child(3) { width: 6.3rem; }
+    table.felsen td:nth-child(2) { min-width: 0; }
+  }
+
+  /* Idee 0009: Druck — dunkel auf Weiß auch ohne „Hintergrundgrafiken“, Bedienelemente aus, alles aufgeklappt, passt auf A4
+     (Muster Ges-use 0042). Farbpunkte und Pins drucken in Farbe, weil die Farbe dort Inhalt ist. */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    body { background: #fff; color: var(--tinte); }
+    .skip-link, nav.seitennav, .klapp-pfeil, .gruppen, .leaflet-control-zoom, #karte-file { display: none !important; }
+    .seite { display: block; }
+    .klapp-inhalt[hidden] { display: block !important; }
+    html { scroll-behavior: auto; }
+    section { padding: 1.2rem 0; }
+    header.kopf { background: #fff !important; color: var(--tinte); padding: 0; }
+    header.kopf .unter { color: var(--tinte); }
+    header.kopf .eyebrow { color: var(--porphyr-text); }
+    header.kopf h1 { color: var(--wald); }
+    header.kopf .fakten li { background: none; border-color: var(--linie); color: var(--tinte); }
+    header.kopf svg { margin-top: .6rem; }
+    section.alt, section.frage, footer { background: #fff !important; color: var(--tinte); border: 0; }
+    section.frage h2, footer h2 { color: var(--wald); }
+    .antwort { box-shadow: none; border: 1px solid var(--linie); }
+    a, section.frage a, footer a { color: inherit !important; text-decoration: underline; }
+    thead th { background: #fff !important; color: var(--tinte); border-bottom: 2px solid var(--tinte); }
+    thead th .meta { color: var(--fels); }
+    table.felsen th button::after { content: none !important; }
+    .sp-zu { background: none; color: var(--porphyr-text); border: 1px solid var(--porphyr-text); }
+    .lpin-form, .lpin-sp, .farbe, .sp-zeichen { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tabelle-wrap { overflow: visible; border: 0; }
+    table.felsen, .matrix, .kosten { min-width: 0; }
+    table.felsen, .matrix { font-size: .8rem; }
+    table.felsen td:nth-child(2) { min-width: 0; }
+    /* feste Spaltenbreiten, damit die Felsentabelle auf A4 passt, ohne Wörter zu zerhacken */
+    table.felsen { table-layout: fixed; width: 100%; }
+    table.felsen th, table.felsen td { hyphens: auto; overflow-wrap: break-word; }
+    table.felsen thead th:nth-child(1) { width: 17%; } table.felsen thead th:nth-child(2) { width: 16%; }
+    table.felsen thead th:nth-child(3) { width: 13%; } table.felsen thead th:nth-child(4) { width: 15%; }
+    table.felsen thead th:nth-child(5) { width: 12%; } table.felsen thead th:nth-child(6) { width: 13%; }
+    table.felsen thead th:nth-child(7) { width: 14%; }
+    thead th { white-space: normal; }
+    th, td { padding: .35rem .4rem; }
+    h1, h2, h3, h4, .eyebrow, .klapp-kopf, summary { break-after: avoid; page-break-after: avoid; }
+    .klapp-kopf { display: flow-root; break-inside: avoid; page-break-inside: avoid; }
+    .kachel, .fels, .termin, tr, .band, .hinweis, .legende-gruppen > div, details.quellen li { break-inside: avoid; page-break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
+<!-- Idee 0009: Skip-Link, erstes fokussierbares Element; überspringt Kopf und Navigation -->
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
   <div class="wrap">
@@ -224,7 +338,22 @@
   </svg>
 </header>
 
-<main>
+<div class="seite"><!-- Idee 0009: breit zweispaltig (Sidebar | Inhalt) -->
+<nav class="seitennav" id="seitennav" aria-label="Abschnitte">
+  <button type="button" class="nav-knopf" aria-expanded="false" aria-controls="nav-liste" hidden><span class="striche" aria-hidden="true"></span>Abschnitte</button>
+  <ul id="nav-liste">
+    <li><a href="#ueberblick">Auf einen Blick</a></li>
+    <li><a href="#anreise">Anreise</a></li>
+    <li><a href="#klettern">Klettern</a></li>
+    <li><a href="#termin">Termin</a></li>
+    <li><a href="#wissen">Gut zu wissen</a></li>
+    <li><a href="#drumherum">Drumherum</a></li>
+    <li><a href="#fuehrer">Kletterführer</a></li>
+    <li><a href="#dabei">Dabei?</a></li>
+  </ul>
+</nav>
+
+<main id="inhalt" tabindex="-1">
 
 <!-- Auf einen Blick: fasst nur zusammen, was weiter unten mit Quelle steht -->
 <section id="ueberblick">
@@ -626,7 +755,7 @@
     <p class="meta">Mai/Juni und Juli haben dieselbe Sperrlage; Juli steht extra, weil dort die typische Brutzeit endet. Felsen am Hülloch:
       immer gesperrt (ganzjährig, siehe <a href="#klettern">Klettern</a>). Nirgends steht „frei“, weil keine Quelle es belegt.</p>
 
-    <details class="quellen"><summary>Quellen (7)</summary>
+    <details class="quellen"><summary>Quellen (6)</summary>
       <ul>
         <li><a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md">Recherche: termin.md</a> ·
           <a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/adrs/0008-weekend-fri-to-mon-with-workation-no-inquiries.md">ADR 0008: Fr–Mo mit Workation</a></li>
@@ -795,6 +924,7 @@
 </section>
 
 </main>
+</div>
 
 <footer id="quellen">
   <div class="wrap">
@@ -1116,6 +1246,113 @@ function sortSchluessel(zelle, typ) {
   });
   anwenden();
   window.RENNSTEIG_KARTE = { map: map, eintraege: eintraege }; // für Tests im Browser
+})();
+</script>
+<script>
+// Idee 0009: Abschnitte ein- und ausklappen (Muster Ges-use 0022). Jede h2 in main bekommt einen Button mit aria-expanded;
+// Klick auf die Kopfzeile (Eyebrow + h2) klappt. Ohne JS bleibt alles offen. Beim Auf- und Zuklappen passt sich die Karte
+// neu ein (invalidateSize, dazu ein resize-Event für den Startausschnitt aus Idee 0007). Sprungziele (Sidebar, Links im Text,
+// Links in Karten-Pins, #… in der URL) klappen ihren Abschnitt vor dem Sprung auf. Im Druck ist alles offen.
+(function () {
+  if (typeof document === 'undefined') return;
+  var abschnitte = [];
+  function karteNeu() {
+    requestAnimationFrame(function () {
+      var K = window.RENNSTEIG_KARTE; if (K && K.map) K.map.invalidateSize();
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) {
+    var box = s.querySelector(':scope > .wrap') || s;
+    var h2 = box.querySelector(':scope > h2'); if (!h2) return;
+    var eyebrow = h2.previousElementSibling && h2.previousElementSibling.classList.contains('eyebrow') ? h2.previousElementSibling : null;
+    var kopf = document.createElement('div'); kopf.className = 'klapp-kopf';
+    box.insertBefore(kopf, eyebrow || h2);
+    if (eyebrow) kopf.appendChild(eyebrow);
+    kopf.appendChild(h2);
+    var inhalt = document.createElement('div'); inhalt.className = 'klapp-inhalt'; inhalt.id = 'inhalt-' + s.id;
+    while (kopf.nextSibling) inhalt.appendChild(kopf.nextSibling);
+    box.appendChild(inhalt);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-controls', inhalt.id);
+    while (h2.firstChild) btn.appendChild(h2.firstChild);
+    var pfeil = document.createElement('span'); pfeil.className = 'klapp-pfeil'; pfeil.setAttribute('aria-hidden', 'true');
+    btn.appendChild(pfeil); h2.appendChild(btn);
+    var a = { s: s, btn: btn, inhalt: inhalt };
+    kopf.addEventListener('click', function () { setze(a, inhalt.hidden); });
+    abschnitte.push(a);
+    setze(a, true, true);
+  });
+  function setze(a, offen, still) {
+    var war = !a.inhalt.hidden;
+    a.inhalt.hidden = !offen; a.btn.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    a.s.classList.toggle('zu', !offen);
+    if (war !== offen && !still && a.inhalt.querySelector('.karte-box')) karteNeu();
+  }
+  // Sprungziel aufklappen, bevor der Browser hinspringt
+  function oeffne(hash) {
+    if (!hash || hash.length < 2) return null;
+    var ziel; try { ziel = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+    if (!ziel) return null;
+    abschnitte.forEach(function (a) { if (a.s.contains(ziel) && a.inhalt.hidden) setze(a, true); });
+    return ziel;
+  }
+  // Capture-Phase: Leaflet hält Klicks in Popups vom Dokument fern
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="#"]'); if (link) oeffne(link.getAttribute('href'));
+  }, true);
+  window.addEventListener('hashchange', function () { var z = oeffne(location.hash); if (z) z.scrollIntoView(); });
+  var start = oeffne(location.hash);
+  if (start) window.addEventListener('load', function () { start.scrollIntoView(); });
+  // Drucken: alle Abschnitte und Quellen offen (CSS deckt die Abschnitte auch ohne JS ab), danach wie vorher
+  var vorDruck = [], details = [];
+  window.addEventListener('beforeprint', function () {
+    vorDruck = abschnitte.filter(function (a) { return a.inhalt.hidden; });
+    vorDruck.forEach(function (a) { setze(a, true, true); });
+    details = Array.prototype.filter.call(document.querySelectorAll('details'), function (d) { return !d.open; });
+    details.forEach(function (d) { d.open = true; });
+    karteNeu();
+  });
+  window.addEventListener('afterprint', function () {
+    vorDruck.forEach(function (a) { setze(a, false); }); vorDruck = [];
+    details.forEach(function (d) { d.open = false; }); details = [];
+  });
+  window.RENNSTEIG_ABSCHNITTE = { setze: setze, abschnitte: abschnitte }; // für Tests im Browser
+})();
+
+// Idee 0009: Seiten-Navigation (Muster Ges-use 0025). Breit (ab 64rem) Sidebar, Liste immer offen; schmal Menü-Knopf, der die
+// Liste aufklappt (Escape, Klick daneben oder Linkklick schließt). Der aktuelle Abschnitt bekommt aria-current="location".
+// Den Wechsel an der Breitengrenze meldet der Browser als resize; die Karte passt sich dort selbst an (Idee 0007).
+(function () {
+  if (typeof document === 'undefined') return;
+  var nav = document.getElementById('seitennav'); if (!nav) return;
+  var knopf = nav.querySelector('.nav-knopf'), liste = document.getElementById('nav-liste');
+  var breit = window.matchMedia('(min-width: 64rem)');
+  nav.classList.add('mit-knopf');
+  function menu(offen) { liste.hidden = !offen; knopf.setAttribute('aria-expanded', offen ? 'true' : 'false'); }
+  function layout() { knopf.hidden = breit.matches; menu(breit.matches); }
+  if (breit.addEventListener) breit.addEventListener('change', layout); else breit.addListener(layout);
+  layout();
+  knopf.addEventListener('click', function () { menu(liste.hidden); });
+  liste.addEventListener('click', function (e) { if (!breit.matches && e.target.closest('a')) menu(false); });
+  document.addEventListener('click', function (e) { if (!breit.matches && !liste.hidden && !nav.contains(e.target)) menu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !breit.matches && !liste.hidden) { menu(false); knopf.focus(); }
+  });
+
+  var links = {};
+  Array.prototype.forEach.call(liste.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  function markiere(id) {
+    Object.keys(links).forEach(function (k) {
+      if (k === id) links[k].setAttribute('aria-current', 'location'); else links[k].removeAttribute('aria-current');
+    });
+  }
+  liste.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) markiere(a.getAttribute('href').slice(1)); });
+  if (!('IntersectionObserver' in window)) return;
+  // Schmales Band im oberen Drittel des Fensters: der Abschnitt, der gerade dort liegt, ist der aktuelle.
+  var io = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) markiere(e.target.id); });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) { io.observe(s); });
 })();
 </script>
 </body>

@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | wartet auf 0004 |
 | [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | wartet auf 0004 |
 
 ## In Arbeit
@@ -93,11 +92,13 @@ flowchart TD
 | [0017](0017-karte-nachschaerfen.md) | Karte nachschärfen: Sperr-Zeichen, Lauchagrund-Pins, Koordinaten aus dem Führer | – | Runner bei 0007 |
 | [0018](0018-anreise-abreise-zeiten.md) | An- und Abreisezeit, Feiertags-Donnerstag, Weltkindertag | – | Runner bei 0014 |
 | [0019](0019-nachfragen-formulierung-adr-0008.md) | „Bei der Behörde nachfragen“ an ADR 0008 anpassen | – | Runner bei 0014; Widerspruch zu ADR 0008 |
+| [0020](0020-seite-feinschliff-handy-tabelle.md) | Feinschliff: Fels-Spalte am Handy fest, Fußzeile/h3 einklappbar? | – | Runner bei 0009 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | 2026-12-19 · Kontrastfehler 6 → 0 (Druck 5 → 0), Druck A4 geprüft |
 | [0014](0014-termine-ohne-feiertag.md) | Termin-Optionen Fr–Mo mit Workation (ADR 0008) | 7 | 2026-12-19 · 27 Wochenenden; Top 3 [Vorschlag]: 3.–6.9., 25.–28.6., 14.–17.5. |
 | [0007](0007-karte-leaflet-base-und-felsen.md) | Karte: Base 🏠 und Felsen, Leaflet, Gruppen-Filter | 7 | 2026-12-19 · 14 Pins, Gruppen-Filter, Legende; Felsen-Pins meist am Parkplatz ⚠️ |
 | [0004](0004-seite.md) | Seite wie Ges-use: Anfahrt als Band, Klettertabelle, Termin-Optionen | 9 | 2026-12-19 · `index.html`, `start.sh` (Port 8769), Workflow; Hangstein ausgeblendet (mobile Sicherung) |
