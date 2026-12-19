@@ -49,6 +49,12 @@ Nachtrag, Diktat 2026-12-19 (wörtlich): „ich würde bei den naturschutz-zeite
 - Abweichungen zwischen Führer und Webquellen werden in der Umsetzung aufgelistet. Die Umsetzung ist intern und darf den Führer nennen.
 - Seite und `docs/recherche/` enthalten keinen Verweis auf den Führer an Sperrzeiten oder Zonen. Die Prüfung erfolgt per grep in der Nähe von „Sperr“ und „Zone“, das Ergebnis steht in der Umsetzung.
   Bestehende allgemeine Erwähnungen des Führers, etwa im Abschnitt „Kletterführer“, bleiben.
+  Bekannte Stellen, die umformuliert werden müssen (Stand 2026-12-19, von der Hauptsitzung per grep gefunden):
+  - `index.html`, etwa Zeilen 720, 726 und 764 („Sperrzeiten im Kletterführer prüfen“, „bevor Führer und Sperrliste es bestätigen“)
+  - `docs/recherche/termin.md`, Zeilen 17, 165–167 und 271, darin auch die Bitte „Sperrzeiten im Führer S. ?“ (damit erledigt)
+  - `docs/recherche/klettergebiete.md`, Zeile 92
+
+  Der Ersatz lautet „vor der Fahrt prüfen“ bzw. „Ende April 2027 nachsehen, Schilder am Fels beachten“.
 - Der Selbsttest ist grün. `git status` zeigt `docs/naturschutz-zeiten.jpeg` nicht an, weil die Datei ignoriert ist.
 
 ## Offene Fragen
