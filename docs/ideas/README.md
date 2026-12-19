@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0008](0008-grad-verteilung-mini-balken.md) | Grad-Verteilung als Mini-Balken mit Tooltip | 6 | wartet auf 0004 |
 | [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | wartet auf 0004 |
 | [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | wartet auf 0004 |
 
@@ -80,6 +79,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0008](0008-grad-verteilung-mini-balken.md) | Grad-Verteilung als Mini-Balken mit Tooltip | 6 | Welche UIAA-Bänder als „unser Bereich“? Kriterium (5+–7) passt nicht zu ADR 0007 (5–6, starke Tage 7–8) |
 
 ## Rohideen
 
