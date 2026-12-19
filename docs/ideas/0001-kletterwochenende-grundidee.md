@@ -16,7 +16,9 @@ Hängt ab von: –
 - Die Fahrtdistanz soll als Bild dargestellt werden, wie bei ChristmasMarket (Streckenband mit „ca. 1¾ h · 140 km“).
 - Ergebnis: eine Seite auf GitHub Pages ([ADR 0004](../adrs/0004-project-home-github-repo-rennsteigfelsen.md)).
 
-Aufgeteilt in [0002](0002-recherche-klettergebiete.md) (Gebiete), [0003](0003-anfahrt-km-und-zeit-als-bild.md) (Anfahrt) und [0004](0004-seite.md) (Seite).
+Nachtrag, Diktat 2026-12-19 (wörtlich): „Ich denke an Mai/Juni oder 2. jahrehälfte - ist alles noch etwas offen. kein Trad - friend & keile bleiben zu hause (aber nicht explizit). Erstmal für 4 Personen planene. Rest muss bei zeiten abgesprochen werden.“ und „orientiere dich am gesäuse-ordner“. Entschieden in [ADR 0005](../adrs/0005-group-of-four-sport-climbing-date-open.md) (4 Personen, nur gebohrt, Termin offen) und [ADR 0006](../adrs/0006-static-page-like-ges-use.md) (Seite wie Ges-use).
+
+Aufgeteilt in [0002](0002-recherche-klettergebiete.md) (Gebiete), [0003](0003-anfahrt-km-und-zeit-als-bild.md) (Anfahrt, Kosten), [0004](0004-seite.md) (Seite), [0005](0005-recherche-termin-optionen.md) (Termin), [0006](0006-recherche-drumherum-regentag-essen.md) (Drumherum), [0007](0007-karte-leaflet-base-und-felsen.md) (Karte), [0008](0008-grad-verteilung-mini-balken.md) (Grad-Balken), [0009](0009-navigation-zugaenglichkeit-handy-druck.md) (Navigation, Zugänglichkeit), [0010](0010-kopfbild-freie-fotos.md) (Kopfbild).
 
 ## Akzeptanzkriterien
 
@@ -24,10 +26,10 @@ Sammelidee, wird nicht selbst umgesetzt.
 
 ## Offene Fragen
 
-- Termin: welches Wochenende, welche Tage (z. B. Do–So, Fr–Mo, Feiertag)?
-- Wer klettert mit, wie viele Seilschaften?
-- Kletterniveau im Vorstieg (UIAA-Grade), Wohlfühlbereich und Projektbereich.
-- Nur Bohrhaken oder auch mobile Sicherung (Keile, Friends, Schlingen)?
+- Termin: offen (Mai/Juni oder 2. Jahreshälfte 2027), Optionen kommen aus Idee 0005. Später abzusprechen.
+- Gruppe: erst mal 4 Personen (ADR 0005), Namen später, nicht ins Repo.
+- Kletterniveau im Vorstieg (UIAA-Grade): noch nicht abgesprochen. Recherche und Seite decken alle Grade ab.
+- ~~Nur Bohrhaken oder auch mobile Sicherung?~~ Geklärt: nur gebohrt (ADR 0005).
 
 ## Umsetzung
 

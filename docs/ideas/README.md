@@ -67,8 +67,15 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0002](0002-recherche-klettergebiete.md) | Recherche: Klettergebiete, Regeln, Sperrungen | 9 | nur öffentliche Quellen, Kletterführer nur als Verweis |
-| [0003](0003-anfahrt-km-und-zeit-als-bild.md) | Anfahrt: km und Zeit ab Duisburg, Streckenband wie ChristmasMarket | 8 | ab Eisenach (Zentrum) rechnen |
+| [0002](0002-recherche-klettergebiete.md) | Recherche: Klettergebiete, Art (gebohrt?), Grad-Bänder, Regeln, Sperrungen | 9 | nur öffentliche Quellen, Kletterführer nur als Verweis |
+| [0003](0003-anfahrt-km-und-zeit-als-bild.md) | Anfahrt: km, Zeit, Spritkosten ab Duisburg, Streckenband wie ChristmasMarket | 8 | ab Eisenach (Zentrum) rechnen; Kosten pro Kopf bei 4 |
+| [0005](0005-recherche-termin-optionen.md) | Recherche: Termin-Optionen 2027 (Mai/Juni oder 2. Jahreshälfte) | 8 | Feiertage NRW + Thüringen, Klima, Sperrzeiten |
+| [0006](0006-recherche-drumherum-regentag-essen.md) | Recherche: Drumherum (Regentag, Essen, Abend) | 6 | wie Ges-use 0006/0010 |
+| [0004](0004-seite.md) | Seite wie Ges-use: Anfahrt als Band, Klettertabelle, Termin-Optionen | 9 | wartet auf 0002, 0003, 0005, 0006 |
+| [0007](0007-karte-leaflet-base-und-felsen.md) | Karte: Base 🏠 und Felsen, Leaflet, Gruppen-Filter | 7 | wartet auf 0004 |
+| [0008](0008-grad-verteilung-mini-balken.md) | Grad-Verteilung als Mini-Balken mit Tooltip | 6 | wartet auf 0004 |
+| [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | wartet auf 0004 |
+| [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | wartet auf 0004 |
 
 ## In Arbeit
 
@@ -84,8 +91,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0001](0001-kletterwochenende-grundidee.md) | Langes Kletterwochenende im Thüringer Wald (Sammelidee) | – | aufgeteilt in 0002–0004; offen: Termin, Niveau, Seilschaften |
-| [0004](0004-seite.md) | Seite: Vergleich, Anfahrt als Bild, Tagesplan | 7 | nach 0002 und 0003; offen: Technik |
+| [0001](0001-kletterwochenende-grundidee.md) | Langes Kletterwochenende im Thüringer Wald (Sammelidee) | – | aufgeteilt in 0002–0010; offen: Termin, Niveau (später in der Gruppe) |
 
 ## Umgesetzt
 

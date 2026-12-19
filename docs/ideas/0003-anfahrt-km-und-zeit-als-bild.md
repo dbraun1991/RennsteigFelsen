@@ -3,7 +3,7 @@
 Status: Agent Ready · Value: 8 · Stand: 2026-12-19
 Quelle: Diktat 2026-12-19, aus [Idee 0001](0001-kletterwochenende-grundidee.md)
 Berührt: docs/recherche/anfahrt.md (neu), docs/ideas/README.md
-Konflikte: –
+Konflikte: ADR 0005 (4 Personen) — gelöst: Kosten pro Kopf bei 4
 Hängt ab von: –
 
 ## Idee
@@ -23,6 +23,11 @@ nur die Zahlen und eine Skizze des Bandes, die Seite selbst kommt mit [Idee 0004
   - eine Tabelle mit allen Strecken.
 - Ein Textentwurf des Streckenbands: Reihenfolge der Punkte und Beschriftung jeder Teilstrecke
   im Stil „ca. 3¼ h · 300 km“, gerundet wie bei ChristmasMarket.
+- Spritkosten wie in Ges-use (Idee 0016 dort): Benzin, 7,5 l/100 km, aktueller Literpreis mit
+  Quelle und Datum. Gerechnet werden Hin- und Rückfahrt plus die Fahrten vor Ort (jedes Gebiet einmal
+  hin und zurück ab Eisenach, als Schätzung markiert). Ergebnis pro Auto und pro Kopf, und zwar für
+  4 Personen in einem Auto und für 2 Autos mit je 2 Personen. **[Vorschlag]** Beide Varianten zeigen, weil
+  noch nicht feststeht, wie viele Autos fahren.
 - Berechnet wird ab Eisenach (Zentrum), nicht ab einer privaten Adresse. Es gibt keine privaten Angaben.
 - Unsicheres ist markiert, zum Beispiel ob ein Parkplatz zum Felsen passt.
 

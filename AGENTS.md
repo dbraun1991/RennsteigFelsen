@@ -5,7 +5,7 @@ Guidance for AI coding agents (and humans) working in this folder. For humans th
 
 ## What this is
 
-Planning for a long climbing weekend in the Thuringian Forest (north side, along the Rennsteig), starting from Duisburg. A small group leads (Vorstieg). The base is a private place to stay near Eisenach; candidate crags are around Eisenach, Lauchagrund, Winterstein and Tambach-Dietharz. Source of truth for the crags is the user's printed climbing guide; research uses public sources and only *refers* to the guide (no copying of topos or route lists). Output: German research and ideas in `docs/`, later a small page that compares the crags and shows driving distance and time as a picture, like ChristmasMarket's route strip ([idea 0003](docs/ideas/0003-anfahrt-km-und-zeit-als-bild.md)). Repo: `dbraun1991/RennsteigFelsen` (public), project home per [ADR 0004](docs/adrs/0004-project-home-github-repo-rennsteigfelsen.md). Public repo: page, research, README and this file name roles (climbers, base), never the people behind the base or their address.
+Planning for a long climbing weekend in the Thuringian Forest (north side, along the Rennsteig), starting from Duisburg. A group of four (two ropes) does sport climbing on lead, bolted routes only; date open: May/June or second half of 2027 ([ADR 0005](docs/adrs/0005-group-of-four-sport-climbing-date-open.md); the page does not say "no trad" explicitly). The base is a private place to stay near Eisenach; candidate crags are around Eisenach, Lauchagrund, Winterstein and Tambach-Dietharz. Source of truth for the crags is the user's printed climbing guide; research uses public sources and only *refers* to the guide (no copying of topos or route lists). Output: German research and ideas in `docs/`, a static page like Ges-use ([ADR 0006](docs/adrs/0006-static-page-like-ges-use.md)) that compares the crags and shows driving distance and time as a picture, like ChristmasMarket's route strip ([idea 0003](docs/ideas/0003-anfahrt-km-und-zeit-als-bild.md)). Repo: `dbraun1991/RennsteigFelsen` (public), project home per [ADR 0004](docs/adrs/0004-project-home-github-repo-rennsteigfelsen.md). Public repo: page, research, README and this file name roles (climbers, base), never the people behind the base or their address.
 
 ## Structure
 
@@ -60,10 +60,10 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 | Setting | Value |
 |---|---|
 | ADR folder | `docs/adrs/` |
-| Project ADRs | project home in this repo: [ADR 0004](docs/adrs/0004-project-home-github-repo-rennsteigfelsen.md) |
+| Project ADRs | project home in this repo: [ADR 0004](docs/adrs/0004-project-home-github-repo-rennsteigfelsen.md), group/style/date: [ADR 0005](docs/adrs/0005-group-of-four-sport-climbing-date-open.md), static page like Ges-use: [ADR 0006](docs/adrs/0006-static-page-like-ges-use.md) |
 | Backlog ADRs | runner: [ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md), director: [ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md) |
 | Safety net | git, branch `main`, remote `origin` (GitHub, public): the runner commits each finished idea (`Idee NNNN: …`), early and in small steps, **never pushes** (pushing is the user's action) and never changes branches. No private data in the repo (ADR 0004). |
-| Self-test | none yet (research only). Check links in changed files. Update this row once the page exists. |
+| Self-test | research ideas: none, check links in changed files · page ideas: `test -s index.html && python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open('index.html').read())"` (ADR 0006) |
 
 Files: `.claude/commands/runner.md` (`/runner`), `.claude/statusline.py` + `.claude/settings.json`
 (status line, writes `.runner/limits.json`), `.runner/` (usage + per-idea backup),
