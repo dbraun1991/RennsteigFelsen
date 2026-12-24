@@ -100,6 +100,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0021](0021-base-pin-wutha.md) | Karte: Base-Pin 🏠 nach Wutha | 7 | 2026-12-23 · 🏠 auf Ortskern Wutha (50.952, 10.396, OSM place); Popup/Legende „Base in Wutha (bei Eisenach)“, Hinweis Fahrzeiten ab Eisenach (Zentrum) |
 | [0023](0023-naturschutz-aus-kletterfuehrer.md) | Naturschutz-Zonen und Sperrzeiten (Stand 12/2026) übernehmen | 10 | 2026-12-23 · `naturschutz-kletterfuehrer.md` neu; fast alles `frei`, befristet gesperrt: NO-Hangstein, Meisenstein-Mitte, Habichtskopf, Teufelsgrat-NO-Wand; Hülloch frei (Zone 2); Top 3 unverändert |
 | [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | 2026-12-19 · 6 Commons-Fotos (CC BY/BY-SA), 2,3 MB, Slideshow 6 s mit Pause |
 | [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | 2026-12-19 · Kontrastfehler 6 → 0 (Druck 5 → 0), Druck A4 geprüft |

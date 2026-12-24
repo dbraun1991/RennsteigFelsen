@@ -459,12 +459,12 @@
           An den Felsen ist es höher und nasser.</span></a>
     </div>
 
-    <!-- Idee 0007: Karte im Überblick, wie Ges-use (Idee 0046 dort). ADR 0004: die Base steht als 🏠 auf dem Markt in
-         Eisenach, nie auf der Unterkunft. ADR 0007 + Idee 0023: Zone-1-Felsen (ganzjährig gesperrt) bekommen keinen Pin; Felsen mit
+    <!-- Idee 0007: Karte im Überblick, wie Ges-use (Idee 0046 dort). ADR 0004 + Idee 0021: die Base steht als 🏠 auf dem
+         Ortskern von Wutha (bei Eisenach), nie auf der Unterkunft. ADR 0007 + Idee 0023: Zone-1-Felsen (ganzjährig gesperrt) bekommen keinen Pin; Felsen mit
          „mobile Sicherung nötig“ fehlen wie in der Tabelle. Pins und Legende baut das Skript unten. -->
     <div id="karte" class="karte">
       <h3>Alles auf einer Karte</h3>
-      <div class="karte-box" id="karte-box" role="region" aria-label="Karte mit Base bei Eisenach, Felsen, Kletterhallen und Regentag-Zielen (verschiebbar, zoombar)"></div>
+      <div class="karte-box" id="karte-box" role="region" aria-label="Karte mit Base in Wutha (bei Eisenach), Felsen, Kletterhallen und Regentag-Zielen (verschiebbar, zoombar)"></div>
       <div class="gruppen" role="group" aria-label="Orte nach Gruppe auf der Karte ein- und ausblenden">
         <span class="gruppen-titel">Auf der Karte zeigen:</span>
         <label class="gruppe-cb"><input type="checkbox" data-gruppe="felsen" checked><span class="farbe" style="background:#a23a26" aria-hidden="true"></span>Felsen</label>
@@ -1175,9 +1175,10 @@ function sortSchluessel(zelle, typ) {
   // Eisenach Markt ohne Verkehr, Abruf 19.12.2026). ort = Hinweis, wenn der Pin nicht auf dem Ziel selbst steht (⚠️).
   var PARK_MASSE = '⚠️ Keine Koordinate für den Fels: Pin am Parkplatz Massemühle, die Felsen liegen im Grund oberhalb.';
   var ORTE = [
-    // ADR 0004: Base nur als „Base bei Eisenach“, Pin auf dem Markt (50.97470, 10.31976), nie auf der Unterkunft.
-    { gruppe: 'base', name: 'Base bei Eisenach', lat: 50.97470, lon: 10.31976, link: '#anreise', linkText: 'Anreise',
-      info: 'Pin auf dem Markt in Eisenach. Von hier sind alle Fahrzeiten gerechnet.' },
+    // ADR 0004 + Idee 0021: Pin auf dem Ortskern von Wutha (OSM/Nominatim place=village 50.9524890, 10.3958743, auf 3 Stellen
+    // gerundet, ca. 100 m), nie auf der Unterkunft; keine Straße, keine Adresse. Fahrzeiten bleiben ab Eisenach Markt (Idee 0022 offen).
+    { gruppe: 'base', name: 'Base in Wutha (bei Eisenach)', lat: 50.952, lon: 10.396, link: '#anreise', linkText: 'Anreise',
+      info: 'Pin auf dem Ortskern von Wutha. Fahrzeiten ab Eisenach (Zentrum) gerechnet.' },
     { gruppe: 'felsen', name: 'Lauchagrund (übrige Felsen)', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
       sp: 'frei', spText: 'frei', spZusatz: 'Zone 3; Backofenloch und Torstein nie (Zone 1). Schilder am Fels beachten.',
       ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
