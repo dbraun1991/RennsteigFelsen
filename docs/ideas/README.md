@@ -85,7 +85,6 @@ flowchart TD
 |---|---|---|---|
 | [0001](0001-kletterwochenende-grundidee.md) | Langes Kletterwochenende im Thüringer Wald (Sammelidee) | – | aufgeteilt in 0002–0010; offen: Termin, Niveau (später in der Gruppe) |
 | [0012](0012-sperrungen-2027-anfragen.md) | Sperrungen 2027 direkt anfragen, Ende April nachsehen | – | Runner bei 0011; nach außen, Nutzer entscheidet |
-| [0013](0013-reisetipps-abfahrt-tanken.md) | Reisetipps: Abfahrtszeit, Ausweichroute, Tanken | – | Runner bei 0003 |
 | [0015](0015-drumherum-2027-nachpruefen.md) | Drumherum: Öffnungszeiten 2027, Hallen-Radius, Kletterladen | – | Runner bei 0006 |
 | [0016](0016-seite-felsauswahl-nachschaerfen.md) | Seite: Felsauswahl nachschärfen (Hangstein, Treppenstein, Wartburg-Felsen), README-Stand | – | Runner bei 0004 |
 | [0017](0017-karte-nachschaerfen.md) | Karte nachschärfen: Sperr-Zeichen, Lauchagrund-Pins, Koordinaten aus dem Führer | – | Runner bei 0007 |
@@ -100,6 +99,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0013](0013-reisetipps-abfahrt-tanken.md) | Reisetipps: Abfahrtszeit, Ausweichroute, Tanken | 4 | 2026-12-23 · Kasten „Tipps für die Fahrt“ in „Anreise“ (4 Punkte, Zahlen aus `anfahrt.md`) |
 | [0021](0021-base-pin-wutha.md) | Karte: Base-Pin 🏠 nach Wutha | 7 | 2026-12-23 · 🏠 auf Ortskern Wutha (50.952, 10.396, OSM place); Popup/Legende „Base in Wutha (bei Eisenach)“, Hinweis Fahrzeiten ab Eisenach (Zentrum) |
 | [0023](0023-naturschutz-aus-kletterfuehrer.md) | Naturschutz-Zonen und Sperrzeiten (Stand 12/2026) übernehmen | 10 | 2026-12-23 · `naturschutz-kletterfuehrer.md` neu; fast alles `frei`, befristet gesperrt: NO-Hangstein, Meisenstein-Mitte, Habichtskopf, Teufelsgrat-NO-Wand; Hülloch frei (Zone 2); Top 3 unverändert |
 | [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | 2026-12-19 · 6 Commons-Fotos (CC BY/BY-SA), 2,3 MB, Slideshow 6 s mit Pause |
