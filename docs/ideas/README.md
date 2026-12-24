@@ -93,11 +93,14 @@ flowchart TD
 | [0019](0019-nachfragen-formulierung-adr-0008.md) | „Bei der Behörde nachfragen“ an ADR 0008 anpassen | – | Runner bei 0014; Widerspruch zu ADR 0008 |
 | [0020](0020-seite-feinschliff-handy-tabelle.md) | Feinschliff: Fels-Spalte am Handy fest, Fußzeile/h3 einklappbar? | – | Runner bei 0009 |
 | [0024](0024-kopfbild-auswahl-und-doku.md) | Kopfbild: Fotoauswahl prüfen (Verbotsschild), img/ in AGENTS/README | – | Runner bei 0010 |
+| [0025](0025-dateiname-ohne-fuehrer-verweis.md) | Dateiname `naturschutz-kletterfuehrer.md` verrät die Quelle (ADR 0010) | – | Runner bei 0023 |
+| [0026](0026-sperr-zuordnung-nachpruefen.md) | Sperrliste ↔ unsere Felsen nachprüfen (Hansbachtal, Sembachtal, gesperrte Teile) | – | Runner bei 0023 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0023](0023-naturschutz-aus-kletterfuehrer.md) | Naturschutz-Zonen und Sperrzeiten (Stand 12/2026) übernehmen | 10 | 2026-12-23 · `naturschutz-kletterfuehrer.md` neu; fast alles `frei`, befristet gesperrt: NO-Hangstein, Meisenstein-Mitte, Habichtskopf, Teufelsgrat-NO-Wand; Hülloch frei (Zone 2); Top 3 unverändert |
 | [0010](0010-kopfbild-freie-fotos.md) | Kopfbild mit freien Fotos, lokal | 5 | 2026-12-19 · 6 Commons-Fotos (CC BY/BY-SA), 2,3 MB, Slideshow 6 s mit Pause |
 | [0009](0009-navigation-zugaenglichkeit-handy-druck.md) | Sidebar, einklappbar, Skip-Link, Kontraste, Handy, Druck | 6 | 2026-12-19 · Kontrastfehler 6 → 0 (Druck 5 → 0), Druck A4 geprüft |
 | [0014](0014-termine-ohne-feiertag.md) | Termin-Optionen Fr–Mo mit Workation (ADR 0008) | 7 | 2026-12-19 · 27 Wochenenden; Top 3 [Vorschlag]: 3.–6.9., 25.–28.6., 14.–17.5. |

@@ -122,6 +122,7 @@
   .sp-zeichen { vertical-align: -.15rem; margin-right: .35rem; }
   .zeichen-zu { background: var(--tinte); color: #fff; border: 2px solid #fff; }
   .zeichen-unklar { background: #f5e7c4; color: #5c4208; border: 1.5px solid #c9a24a; }
+  .zeichen-frei { background: var(--wald); color: #fff; border: 2px solid #fff; }
   .haus-marker { background: none; border: 0; display: grid; place-items: center; font-size: 22px; line-height: 1;
     filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
   /* Gruppen-Filter unter der Karte (Ges-use Idee 0031): Checkbox + Label, Trefferfläche ≥ 44 px */
@@ -459,7 +460,7 @@
     </div>
 
     <!-- Idee 0007: Karte im Überblick, wie Ges-use (Idee 0046 dort). ADR 0004: die Base steht als 🏠 auf dem Markt in
-         Eisenach, nie auf der Unterkunft. ADR 0007: ganzjährig gesperrte Felsen bekommen keinen Pin; Felsen mit
+         Eisenach, nie auf der Unterkunft. ADR 0007 + Idee 0023: Zone-1-Felsen (ganzjährig gesperrt) bekommen keinen Pin; Felsen mit
          „mobile Sicherung nötig“ fehlen wie in der Tabelle. Pins und Legende baut das Skript unten. -->
     <div id="karte" class="karte">
       <h3>Alles auf einer Karte</h3>
@@ -478,7 +479,7 @@
         Fahrzeiten ab Eisenach Markt (OSRM, ohne Verkehr), Koordinaten von OpenStreetMap/Nominatim und Wikipedia.
         ⚠️ am Pin-Text: keine Koordinate des Felsens, der Pin steht am Parkplatz oder einem Punkt in der Nähe.
         Nicht auf der Karte: Felsen südlich der Wartburg (keine Koordinate), Treppenstein (öffentlich keine Angaben),
-        Felsen am Hülloch (ganzjährig gesperrt), Hallen über 1 h Fahrt.</p>
+        Felsen mit ganzjährigem Kletterverbot (Zone 1), Hallen über 1 h Fahrt.</p>
       <p class="meta" id="karte-file" hidden>Die Karte lädt nur über <code>./start.sh</code> (lokaler Server) — beim direkten Öffnen
         der Datei liefert OpenStreetMap keine Kacheln. <a href="https://www.openstreetmap.org/#map=10/50.90/10.45">Gegend auf OpenStreetMap öffnen</a>.</p>
       <noscript><p class="meta">Die Karte braucht JavaScript. <a href="https://www.openstreetmap.org/#map=10/50.90/10.45">Gegend auf OpenStreetMap öffnen</a>.</p></noscript>
@@ -590,7 +591,8 @@
     <p class="meta">Klick auf einen Spaltenkopf sortiert, nochmal klicken dreht um. „k. A.“ (keine Angabe) steht immer unten.
       ⚠️ = unsicher, alt oder nur aus einer Kurzangabe.</p>
     <!-- ADR 0007: nur Felsen mit gebohrten Routen. Felsen, für die die Recherche „mobile Sicherung nötig“ angibt, fehlen hier
-         bewusst (ohne es auszusprechen); ganzjährig gesperrte Felsen stehen nur im Hinweis darunter, nicht in der Tabelle.
+         bewusst (ohne es auszusprechen); ganzjährig gesperrte Felsen (Zone 1) stehen nicht in der Tabelle.
+         Idee 0023 / ADR 0010: Zone und Sperrung Stand Dezember 2026, ohne Quellenangabe auf der Seite.
          data-s = Sortierschlüssel; leer = k. A. Grade als UIAA-Text, sortiert über gradWert() im Skript unten. -->
     <div class="tabelle-wrap">
       <table class="felsen" id="felsen">
@@ -608,7 +610,7 @@
         <tbody>
           <tr>
             <th scope="row" data-s="Lauchagrund"><a href="#fels-lauchagrund">Lauchagrund</a><br><span class="meta">Bad Tabarz, übrige Felsen</span></th>
-            <td><span class="sp sp-unklar">unklar, vorher prüfen</span></td>
+            <td><span class="sp sp-frei">frei</span> <span class="meta">Zone 3; Backofenloch und Torstein nie (Zone 1)</span></td>
             <td data-s="5/6- 8-">5/6- bis 8- <span class="meta">(„alle Schwierigkeitsklassen“)</span></td>
             <td data-s="144">mind. 144 ⚠️ <span class="meta">(Dreiherrenwand 103, Angstwand 41, dazu weitere Sektoren)</span></td>
             <td data-s="">k. A.</td>
@@ -617,7 +619,7 @@
           </tr>
           <tr>
             <th scope="row" data-s="Lauchagrund – Habichtskopf"><a href="#fels-lauchagrund">Lauchagrund – Habichtskopf</a></th>
-            <td><span class="sp sp-zu">gesperrt bis 31.7.</span> <span class="meta">Brutzeit Falke, Beginn k. A., Stand 2007 ⚠️</span></td>
+            <td><span class="sp sp-zu">gesperrt 1.1.–31.7.</span> <span class="meta">Zone 2: danach Klettern erlaubt, keine Neutouren</span></td>
             <td data-s="">k. A.</td>
             <td data-s="">k. A.</td>
             <td data-s="">k. A.</td>
@@ -626,7 +628,7 @@
           </tr>
           <tr>
             <th scope="row" data-s="Lauchagrund – Teufelsgrat"><a href="#fels-lauchagrund">Lauchagrund – Teufelsgrat</a></th>
-            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">2007 Ausstiege wegen Falkenbrut gesperrt ⚠️</span></td>
+            <td><span class="sp sp-zu">NO-Wand gesperrt 1.2.–15.7.</span> <span class="meta">Zone 3; Plateau des Schwalbennestes nicht betreten, übrige Wände frei</span></td>
             <td data-s="7-">7- <span class="meta">(Beispielroute)</span></td>
             <td data-s="">k. A.</td>
             <td data-s="">k. A.</td>
@@ -636,7 +638,7 @@
           <tr>
             <!-- Zustieg „kurz“: Sortierrang 1 (die Quelle nennt keine Minuten) -->
             <th scope="row" data-s="Meisenstein"><a href="#fels-meisenstein">Meisenstein</a><br><span class="meta">Winterstein</span></th>
-            <td><span class="sp sp-unklar">unklar, vorher prüfen</span></td>
+            <td><span class="sp sp-zu">mittlerer Teil gesperrt 1.1.–30.6.</span> <span class="meta">Zone 3; übrige Teile frei</span></td>
             <td data-s="5 8">5 bis 8 <span class="meta">(vor allem mittlere Grade)</span></td>
             <td data-s="20">20</td>
             <td data-s="1">kurz, ausgeschildert ⚠️</td>
@@ -646,7 +648,7 @@
           <tr>
             <!-- Zustieg ca. 10 km ohne Auto: Sortierrang 10 (weit hinter „kurz“) -->
             <th scope="row" data-s="Falkenstein"><a href="#fels-falkenstein">Falkenstein</a><br><span class="meta">Schmalwassergrund, Tambach-Dietharz</span></th>
-            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td>
+            <td><span class="sp sp-frei">frei</span> <span class="meta">Zone 3; nicht der gleichnamige Fels im Ungeheuren Grund (Zone 1)</span></td>
             <td data-s="10+" data-lo-unbekannt="1">k. A. bis 10+ <span class="meta">(Direttissima 8b+)</span></td>
             <td data-s="90">ca. 90</td>
             <td data-s="10">ca. 10 km zu Fuß oder Rad ⚠️ <span class="meta">(Straße für Autos gesperrt)</span></td>
@@ -655,27 +657,38 @@
           </tr>
           <tr>
             <th scope="row" data-s="Felsen südlich der Wartburg"><a href="#fels-wartburg">Felsen südlich der Wartburg</a> ⚠️<br><span class="meta">Obere Wehrmauer, Eisenacher Burg, Knappenkopf</span></th>
-            <td><span class="sp sp-unklar">unklar, vorher prüfen</span> <span class="meta">Naturschutzgebiet, ob Klettern erlaubt ist, unklar</span></td>
+            <td><span class="sp sp-frei">frei</span> <span class="meta">Zone 3; ob dort Routen sind, ist unklar ⚠️</span></td>
             <td data-s="">k. A.</td>
             <td data-s="">k. A.</td>
             <td data-s="">k. A.</td>
             <td data-s="">nicht gemessen</td>
             <td>teils gebohrt ⚠️ (Bühlerhaken)</td>
           </tr>
+          <tr>
+            <th scope="row" data-s="Felsen am Hülloch"><a href="#fels-huelloch">Felsen am Hülloch</a><br><span class="meta">Schmalwassergrund, Tambach-Dietharz</span></th>
+            <td><span class="sp sp-frei">frei</span> <span class="meta">Zone 2: Klettern erlaubt, keine Neutouren</span></td>
+            <td data-s="7- 9-">7- bis 9- ⚠️ <span class="meta">(6a+ bis 7b, umgerechnet)</span></td>
+            <td data-s="6">6 <span class="meta">(dazu 44 Boulder)</span></td>
+            <td data-s="">k. A.</td>
+            <td data-s="43">43 min · 47 km</td>
+            <td>als „Sport“ geführt, Haken k. A. ⚠️</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="meta">„Fahrt ab Base“ ist ab Eisenach Markt gerechnet (OSRM, ohne Verkehr). Keine Zeile ist „frei“: Für 2027 gibt es noch
-      keine Sperrliste, und für keinen Fels hat die Recherche eine Freigabe gefunden.</p>
+    <p class="meta">„Fahrt ab Base“ ist ab Eisenach Markt gerechnet (OSRM, ohne Verkehr). Sperrungen: Stand Dezember 2026, Zeiträume
+      gelten jedes Jahr. Weitere Sperrungen sind am Fels ausgeschildert, vor der Fahrt (Ende April 2027) prüfen.
+      Zonen: <a href="#wissen">Regeln und Sperrungen</a>.</p>
 
-    <!-- ADR 0007: ganzjährig gesperrte Felsen nur als Hinweis, nie in der Tabelle oder als Empfehlung -->
+    <!-- ADR 0007: ganzjährig gesperrte Felsen (Zone 1) nur als Hinweis, nie in der Tabelle oder als Empfehlung -->
     <div class="hinweis">
       <h3>Nicht in der Tabelle</h3>
       <ul>
-        <li><b>Felsen am Hülloch</b> (Tambach-Dietharz): <b>ganzjährig gesperrt</b> ⚠️ — der Grundstückseigentümer verbietet per Schild
-          Betreten und Klettern (<a href="https://kvfl.com/blog/huelloch-gesperrt/348/">kvfl.com, 2011</a>). Eine Aufhebung wurde nicht
-          gefunden; nur wieder aufnehmen, wenn eine neuere Quelle Klettern dort erlaubt.</li>
-        <li><b>Treppenstein</b> (Winterstein): öffentlich gibt es außer dem Namen keine Angaben — im Kletterführer nachschlagen.</li>
+        <li><b>Nicht bekletterbar</b> (Zone 1, ganzjährig): im Lauchagrund <b>Backofenloch</b> und <b>Torstein</b>; im Schmalwassergrund
+          <b>Steinerner Gasthof</b>, <b>Ölsteinklippen</b>, <b>Haussteinklippen</b>, <b>Katzensprung</b>, <b>Salweidwand</b>,
+          <b>Verborgenes Türmchen</b> und <b>Nadelöhr</b>; außerdem der <b>Falkenstein im Ungeheuren Grund</b> (Friedrichroda/Tabarz) und der
+          <b>Kleine Falkenstein</b> (Kanzlersgrund) — beide nicht unser Falkenstein.</li>
+        <li><b>Treppenstein</b> (Winterstein): Zone 2, frei. Zu Routen gibt es öffentlich außer dem Namen keine Angaben — im Kletterführer nachschlagen.</li>
       </ul>
     </div>
 
@@ -692,8 +705,8 @@
           <div><b>Für starke Tage, 7–8</b>
             <ul><li>Sympathy for the Devil 7- (Teufelsgrat, 4 Bohrlaschen)</li><li>Sensia 100 7- (Aschenbergstein)</li><li>Kopfschuss 8- (Aschenbergstein)</li></ul></div>
         </div>
-        <p class="meta">Routen aus kvfl.com (2005) ⚠️, Haken teils k. A. Habichtskopf nicht vor dem 1.8. (Sperre bis 31.7.);
-          im Mai/Juni den Teufelsgrat erst nach Prüfung der aktuellen Sperren.</p>
+        <p class="meta">Routen aus kvfl.com (2005) ⚠️, Haken teils k. A. Habichtskopf nicht vor dem 1.8. (gesperrt 1.1.–31.7.);
+          Nordostwand des Teufelsgrats nicht vor dem 16.7. (gesperrt 1.2.–15.7.); Backofenloch und Torstein nie (Zone 1).</p>
       </article>
       <article class="fels" id="fels-meisenstein">
         <h3>Meisenstein (Winterstein)</h3>
@@ -706,7 +719,8 @@
           <div><b>Für starke Tage, 7–8</b>
             <ul><li>Rühler Verschneidung 7-</li><li>Meisenmann 8</li></ul></div>
         </div>
-        <p class="meta">Routen aus kvfl.com (2005/2012) ⚠️, Haken jeweils k. A.</p>
+        <p class="meta">Routen aus kvfl.com (2005/2012) ⚠️, Haken jeweils k. A. Der mittlere Teil ist vom 1.1. bis 30.6. gesperrt,
+          die übrigen Teile sind frei.</p>
       </article>
       <article class="fels" id="fels-falkenstein">
         <h3>Falkenstein (Tambach-Dietharz)</h3>
@@ -717,17 +731,29 @@
           <div><b>UIAA 5–6 und 7–8</b>
             <ul><li>Keine gebohrte Route mit Grad in öffentlichen Quellen gefunden — im Führer nachschlagen.</li></ul></div>
         </div>
-        <p class="meta">Nur, wenn der Führer gebohrte Routen in unserem Bereich zeigt und keine Brutsperre gilt.</p>
+        <p class="meta">Zone 3, frei. Nur, wenn der Führer gebohrte Routen in unserem Bereich zeigt. Im Schmalwassergrund sind
+          mehrere Nachbarfelsen ganzjährig gesperrt (siehe oben).</p>
       </article>
       <article class="fels" id="fels-wartburg">
         <h3>Felsen südlich der Wartburg ⚠️</h3>
         <p>Ein breites Konglomerat-Massiv südlich der Wartburg, „ausreichend mit Bühlerhaken bestückt“, laut einem alten Suchergebnis
-          im Naturschutzgebiet. Die Quellseite ist nicht mehr erreichbar. Ob Klettern dort erlaubt ist, ist unklar —
-          <b>nicht empfohlen</b>, bevor Führer und Sperrliste es bestätigen.</p>
+          im Naturschutzgebiet. Die Quellseite ist nicht mehr erreichbar. Zone 3 und frei, aber ob dort Kletterfelsen mit Routen sind,
+          ist öffentlich nicht belegt — <b>nicht empfohlen</b>, solange das nicht vor der Fahrt geklärt ist.</p>
         <div class="routen">
           <div><b>UIAA 5–6 und 7–8</b>
             <ul><li>Keine Routen in öffentlichen Quellen.</li></ul></div>
         </div>
+      </article>
+      <article class="fels" id="fels-huelloch">
+        <h3>Felsen am Hülloch (Tambach-Dietharz)</h3>
+        <p>Junges Gebiet, vor allem Bouldern (44 Boulder), dazu 6 Sportrouten bei UIAA ≈ 7- bis 9- ⚠️ — nur etwas für starke Tage.
+          Zone 2: Klettern erlaubt, keine Neutouren. Die Nachbarfelsen im Schmalwassergrund in Zone 1 nicht betreten.</p>
+        <div class="routen">
+          <div><b>Für starke Tage, 7–8</b>
+            <ul><li>Tor zur Hölle 6a+</li><li>machs nä mi 6b</li><li>Danielroute 6c</li><li>Orang Utan Klaus 6c</li><li>Bratwurst Äquator 6c+</li></ul></div>
+        </div>
+        <p class="meta">Routen aus thetopo.com, französische Grade ⚠️. 2011 verbot der Grundstückseigentümer per Schild Betreten und
+          Klettern (kvfl.com) ⚠️; Stand Dezember 2026 ist Klettern erlaubt. Schilder am Zugang beachten.</p>
       </article>
     </div>
     <details class="quellen"><summary>Quellen (7)</summary>
@@ -742,6 +768,7 @@
           <a href="https://kvfl.com/blog/schmalwassergrund-kanzlersgrund-georgenthal-moosbachtal-asbachtal-felsen-bei-gehlberg-felsen-am-hermannsberg/52/">kvfl.com: Schmalwassergrund</a> (2005) ⚠️ ·
           <a href="https://www.thecrag.com/de/klettern/germany/tambach-dietharz">thecrag: Tambach-Dietharz</a> ⚠️</li>
         <li><a href="https://kvfl.com/blog/huelloch-gesperrt/348/">kvfl.com: Hülloch gesperrt</a> (2011) ⚠️ ·
+          <a href="https://thetopo.com/crags/hulloch-germany/routelist">thetopo: Hülloch, Routen</a> ·
           <a href="https://thetopo.com/crags/hulloch-germany/access">thetopo: Hülloch, Zugang</a></li>
       </ul>
     </details>
@@ -756,13 +783,14 @@
     <h2>Freitag bis Montag, Mai bis Oktober 2027</h2>
     <p><b>Fr und Mo arbeiten wir von der Base aus, Sa und So klettern wir</b> — ist Fr oder Mo ein Feiertag, wird daraus ein dritter
       Klettertag. Nach Feierabend geht es an den Fels, solange es hell ist. Verglichen sind alle 27 Wochenenden von Mai bis Oktober 2027.
-      <b>Entschieden ist nichts</b> — das machen wir zusammen, nachdem die Sperrzeiten für 2027 geprüft sind.</p>
+      <b>Entschieden ist nichts</b> — das machen wir zusammen; vor der Fahrt prüfen wir die Sperrungen noch einmal.</p>
 
     <!-- ADR 0007 + 0008: Sperrungen sind verbindlich; Prüf-Hinweis gut sichtbar vor den Vorschlägen. Keine Anfragen an Verbände oder Behörden. -->
     <div class="hinweis">
       <h3>Ende April 2027 nachsehen</h3>
-      <p>Für 2027 gibt es noch keine Sperrliste. <b>Ende April 2027</b> nachsehen und die <b>Sperrzeiten im Kletterführer</b> prüfen;
-        bei einem Termin im Mai/Juni eine Woche vor der Fahrt noch einmal, ab August kurz vor der Fahrt. Wo: <a href="#wissen">Regeln und Sperrungen</a>.</p>
+      <p>Die Sperrzeiten unten haben den Stand Dezember 2026. Weitere Sperrungen sind am Fels ausgeschildert: <b>Ende April 2027</b>
+        nachsehen und am Fels die Schilder beachten; bei einem Termin im Mai/Juni eine Woche vor der Fahrt noch einmal, ab August kurz
+        vor der Fahrt. Wo: <a href="#wissen">Regeln und Sperrungen</a>.</p>
     </div>
 
     <h3>Top 3 — Vorschlag der Recherche, nicht entschieden</h3>
@@ -773,7 +801,7 @@
           <dt>Klettertage</dt><dd>2 (Sa, So); Ausweichtermin Fr 10. – Mo 13. Sept.</dd>
           <dt>Feierabend</dt><dd>Sonnenuntergang Fr 20:02, Mo 19:56 → ca. 3 h Licht nach 17 Uhr</dd>
           <dt>Wetter</dt><dd>13,5 °C, ca. 9 Regentage, 149 h Sonne im September</dd>
-          <dt>Sperrungen</dt><dd>nach allen gefundenen Brutzeiten (auch Habichtskopf bis 31.7.); nur Hülloch ganzjährig gesperrt</dd>
+          <dt>Sperrungen</dt><dd>keine an unseren Felsen — alle befristeten Sperrungen enden spätestens am 31.7.</dd>
           <dt>Ferien</dt><dd>keine, weder NRW noch Thüringen</dd>
           <dt>Eindruck ⚠️</dt><dd>gut</dd>
         </dl>
@@ -784,7 +812,7 @@
           <dt>Klettertage</dt><dd>2 (Sa, So)</dd>
           <dt>Feierabend</dt><dd>Sonnenuntergang 21:37 → ca. 4½ h Licht nach 17 Uhr, längstes Licht des Jahres</dd>
           <dt>Wetter</dt><dd>16,0 °C, ca. 10 Regentage, 209 h Sonne im Juni</dd>
-          <dt>Sperrungen</dt><dd>Habichtskopf <b>gesperrt</b>; Teufelsgrat und Falkenstein fraglich. Ende der typischen Falken-Sperre (30.6.), bessere Chance auf Freigaben als im Mai ⚠️</dd>
+          <dt>Sperrungen</dt><dd>Habichtskopf, Nordostwand des Teufelsgrats und mittlerer Teil des Meisensteins <b>gesperrt</b></dd>
           <dt>Ferien</dt><dd>keine (Sommerferien erst ab 10.7.)</dd>
           <dt>Eindruck ⚠️</dt><dd>gut</dd>
         </dl>
@@ -795,45 +823,51 @@
           <dt>Klettertage</dt><dd><b>3</b> — Pfingstmontag ist Feiertag (beide Länder)</dd>
           <dt>Feierabend</dt><dd>Fr: Sonnenuntergang 20:58 → ca. 4 h Licht nach 17 Uhr</dd>
           <dt>Wetter</dt><dd>12,8 °C, ca. 9 Regentage, 203 h Sonne im Mai</dd>
-          <dt>Sperrungen</dt><dd>mitten in der Brutzeit: Habichtskopf <b>gesperrt</b>, Teufelsgrat und Falkenstein fraglich</dd>
+          <dt>Sperrungen</dt><dd>wie Termin 2: Habichtskopf, Nordostwand des Teufelsgrats und mittlerer Teil des Meisensteins <b>gesperrt</b></dd>
           <dt>Ferien</dt><dd>bundesweit frei, NRW Di 18.5. schulfrei → voll, Stau</dd>
           <dt>Eindruck ⚠️</dt><dd>mittel bis gut</dd>
         </dl>
       </article>
     </div>
-    <p class="meta">Bei Termin 2 und 3 stützt sich der Plan auf die übrigen Felsen im Lauchagrund und den Meisenstein, sofern dort nichts
-      gesperrt ist. Weitere Kandidaten: Fr 17. – Mo 20. Sept. (Mo Feiertag nur in Thüringen), Fr 29. Okt. – Mo 1. Nov. (3 Klettertage,
+    <p class="meta">Bei Termin 2 und 3 stützt sich der Plan auf die übrigen Felsen im Lauchagrund, die übrigen Teile des Meisensteins
+      und den Falkenstein. Mit nur zwei Sperrungen und ohne Ferien wäre Fr 2. – Mo 5. Juli ein Ausweichtermin zu Termin 2.
+      Weitere Kandidaten: Fr 17. – Mo 20. Sept. (Mo Feiertag nur in Thüringen), Fr 29. Okt. – Mo 1. Nov. (3 Klettertage,
       aber kalt, dunkel, NRW-Herbstferien). Himmelfahrt und Fronleichnam fallen 2027 auf einen Donnerstag und bringen im Modell Fr–Mo
       keinen dritten Klettertag. Alle 27 Wochenenden mit Licht, Ferien und Sperrlage: <a href="https://github.com/dbraun1991/RennsteigFelsen/blob/main/docs/recherche/termin.md#7-alle-wochenenden-mai-bis-oktober-2027-frmo">termin.md, Abschnitt 7</a>.
       Wetter: DWD-Mittel 1991–2020, Station Eisenach; Regentage (≥ 1 mm) eigene Auszählung der Recherche aus der Station Waltershausen ⚠️.
       Sonnenuntergang: eigene Rechnung, an timeanddate geprüft ⚠️.</p>
 
     <h3>Welcher Fels ist wann frei?</h3>
-    <!-- ADR 0007: Sperrungen sind verbindlich; „gesperrt“ wird nie empfohlen. Nirgends steht „frei“, weil keine Quelle es belegt.
-         Idee 0014: Wochenenden mit gleicher Sperrlage sind zu Zeiträumen zusammengefasst. -->
+    <!-- ADR 0007: Sperrungen sind verbindlich; „gesperrt“ wird nie empfohlen. Idee 0014: Wochenenden mit gleicher Sperrlage sind
+         zu Zeiträumen zusammengefasst. Idee 0023 / ADR 0010: Sperrzeiten Stand Dezember 2026, ohne Quellenangabe auf der Seite;
+         durch die Enddaten 15.6., 30.6., 15.7. und 31.7. sind es fünf Zeiträume. -->
     <div class="tabelle-wrap">
       <table class="matrix">
         <thead>
-          <tr><th scope="col">Fels</th><th scope="col">Mai/Juni<br><span class="meta">30.4. – 28.6.</span></th><th scope="col">Juli<br><span class="meta">2.7. – 2.8.</span></th><th scope="col">August bis Oktober<br><span class="meta">6.8. – 1.11.</span></th></tr>
+          <tr><th scope="col">Fels</th><th scope="col">Mai bis Mitte Juni<br><span class="meta">30.4. – 14.6.</span></th><th scope="col">Ende Juni<br><span class="meta">18.6. – 28.6.</span></th><th scope="col">Anfang Juli<br><span class="meta">2.7. – 12.7.</span></th><th scope="col">Mitte Juli bis Anfang August<br><span class="meta">16.7. – 2.8.</span></th><th scope="col">August bis Oktober<br><span class="meta">6.8. – 1.11.</span></th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Lauchagrund (übrige Felsen)</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
           <tr><th scope="row">Lauchagrund – Habichtskopf</th>
-            <td><span class="sp sp-zu">gesperrt</span> ⚠️</td><td><span class="sp sp-zu">gesperrt</span> ⚠️ <span class="meta">bis 31.7.</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Sperre bis 31.7. vorbei, Freigabe nicht belegt</span></td></tr>
-          <tr><th scope="row">Lauchagrund – Teufelsgrat</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Falkenbrut möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
-          <tr><th scope="row">Meisenstein</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
-          <tr><th scope="row">Falkenstein</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">befristete Brutsperre erwähnt ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span> <span class="meta">Brutsperre möglich ⚠️</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-zu">gesperrt</span> <span class="meta">1.1.–31.7.</span></td><td><span class="sp sp-zu">gesperrt</span></td><td><span class="sp sp-zu">gesperrt</span></td><td><span class="sp sp-zu">gesperrt</span> <span class="meta">bis Sa 31.7.</span></td><td><span class="sp sp-frei">frei</span></td></tr>
+          <tr><th scope="row">Lauchagrund – Teufelsgrat, Nordostwand</th>
+            <td><span class="sp sp-zu">gesperrt</span> <span class="meta">1.2.–15.7.</span></td><td><span class="sp sp-zu">gesperrt</span></td><td><span class="sp sp-zu">gesperrt</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
+          <tr><th scope="row">Meisenstein (übrige Teile)</th>
+            <td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
+          <tr><th scope="row">↳ Meisenstein, mittlerer Teil</th>
+            <td><span class="sp sp-zu">gesperrt</span> <span class="meta">1.1.–30.6.</span></td><td><span class="sp sp-zu">gesperrt</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
+          <tr><th scope="row">Falkenstein (Schmalwassergrund)</th>
+            <td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
+          <tr><th scope="row">Felsen am Hülloch</th>
+            <td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
           <tr><th scope="row">Felsen südlich der Wartburg ⚠️</th>
-            <td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td><td><span class="sp sp-unklar">unklar, prüfen</span></td></tr>
+            <td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td><td><span class="sp sp-frei">frei</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="meta">Mai/Juni und Juli haben dieselbe Sperrlage; Juli steht extra, weil dort die typische Brutzeit endet. Felsen am Hülloch:
-      immer gesperrt (ganzjährig, siehe <a href="#klettern">Klettern</a>). Nirgends steht „frei“, weil keine Quelle es belegt.</p>
+    <p class="meta">Stand Dezember 2026; die Zeiträume gelten jedes Jahr. Weitere Sperrungen sind am Fels ausgeschildert, vor der Fahrt
+      (Ende April 2027) prüfen. Treppenstein: frei (Zone 2). Felsen mit ganzjährigem Kletterverbot: siehe <a href="#klettern">Klettern</a>.</p>
 
     <details class="quellen"><summary>Quellen (6)</summary>
       <ul>
@@ -860,11 +894,12 @@
   <div class="wrap">
     <p class="eyebrow">Gut zu wissen</p>
     <h2>Regeln und Sperrungen</h2>
-    <!-- ADR 0007: Sperrungen sind verbindlich; sie werden jedes Jahr neu gesetzt, darum der Prüf-Hinweis gut sichtbar oben -->
+    <!-- ADR 0007: Sperrungen sind verbindlich; Prüf-Hinweis gut sichtbar oben.
+         Idee 0023 / ADR 0010: Zonen und Sperrzeiten Stand Dezember 2026, auf der Seite ohne Quellenangabe. -->
     <div class="hinweis">
       <h3>Sperrungen vor der Fahrt prüfen</h3>
-      <p>Brutsperren (Wanderfalke, Uhu) werden <b>jedes Jahr neu</b> gesetzt und während der Saison angepasst. In Thüringen wurden
-        Sperrungen und Freigaben in den gefundenen Jahren <b>im April</b> gemeldet ⚠️. Die Recherche schlägt vor:</p>
+      <p><b>Stand Dezember 2026. Weitere Sperrungen sind am Fels ausgeschildert, vor der Fahrt (Ende April 2027) prüfen.</b>
+        Brutsperren können während der Saison angepasst werden. Die Recherche schlägt vor:</p>
       <ul>
         <li>Termin im Mai/Juni: <b>Ende April 2027</b> prüfen und <b>eine Woche vor der Fahrt</b> noch einmal.</li>
         <li>Termin ab August: <b>kurz vor der Fahrt</b> prüfen (ganzjährige Sperrungen, späte Freigaben).</li>
@@ -872,6 +907,24 @@
       </ul>
     </div>
     <div class="spalten">
+      <div>
+        <h3>Drei Zonen</h3>
+        <ul class="liste">
+          <li><b>Zone 1:</b> ganzjähriges Kletterverbot. Bei uns in der Nähe: Backofenloch und Torstein (Lauchagrund); Steinerner Gasthof,
+            Ölsteinklippen, Haussteinklippen, Katzensprung, Salweidwand, Verborgenes Türmchen, Nadelöhr (Schmalwassergrund); der
+            Falkenstein im Ungeheuren Grund (Friedrichroda/Tabarz) und der Kleine Falkenstein (Kanzlersgrund).</li>
+          <li><b>Zone 2:</b> Klettern erlaubt, Neutouren verboten. Bei uns: Habichtskopf (Lauchagrund), Treppenstein (Winterstein),
+            Felsen am Hülloch (Schmalwassergrund).</li>
+          <li><b>Zone 3:</b> alle übrigen Felsen, Klettern erlaubt — darunter unser Falkenstein im Schmalwassergrund.</li>
+        </ul>
+        <h3>Zeitweise gesperrt, jedes Jahr</h3>
+        <ul class="liste">
+          <li><b>Habichtskopf</b> (Lauchagrund): 1.1. – 31.7.</li>
+          <li><b>Teufelsgrat</b> (Lauchagrund), nordöstliche Wand: 1.2. – 15.7.; das Plateau des Schwalbennestes nicht betreten.</li>
+          <li><b>Meisenstein</b> (Winterstein), mittlerer Teil: 1.1. – 30.6.</li>
+          <li><b>Nordöstlicher Hangstein</b> (bei Eisenach): 1.3. – 15.6.</li>
+        </ul>
+      </div>
       <div>
         <h3>Wo nachsehen</h3>
         <ul class="liste">
@@ -885,16 +938,12 @@
           <li>thecrag: <a href="https://www.thecrag.com/de/klettern/germany/lauchagrund">Lauchagrund</a>,
             <a href="https://www.thecrag.com/de/klettern/germany/tambach-dietharz">Tambach-Dietharz</a> ⚠️</li>
         </ul>
-      </div>
-      <div>
         <h3>Kletterregeln in Thüringen</h3>
         <ul class="liste">
           <li>In den meisten Gebieten gilt das <b>Dreizonenkonzept</b>: Zone 1 (Ruhezone) kein Seilklettern · Zone 2 nur bestehende
             Routen und <b>nur bis zum Umlenker</b> · Zone 3 Klettern erlaubt.</li>
           <li>Neutouren nur nach Absprache mit der IG Klettern bzw. den Felspaten.</li>
-          <li>Einige Felsen sind zeitweise, andere ganzjährig gesperrt.</li>
-          <li>Brutsperren laufen allgemein „von Januar/Februar bis Juni/Juli“; im Lauchagrund ist der Habichtskopf „im Normalfall … jedes
-            Jahr bis 31. Juli gesperrt“ ⚠️.</li>
+          <li>Brutsperren laufen allgemein „von Januar/Februar bis Juni/Juli“ (DAV).</li>
           <li>Ringabstände, Schlingen, Magnesia, Toprope: in öffentlichen Quellen nicht gefunden — im Kletterführer nachlesen.</li>
         </ul>
       </div>
@@ -987,8 +1036,8 @@
     <p class="eyebrow">Kletterführer</p>
     <h2>Was am Fels zählt</h2>
     <p>„<b>SteinReich Kletterführer Thüringen</b>“ (Hocke/Krug, Geoquest-Verlag 2017/18), <b>Nordteil 1</b>: Eisenach, Lauchagrund,
-      Winterstein, Tambach-Dietharz. Wir haben ihn gedruckt dabei. Welche Routen durchgehend gebohrt sind, wie die Zustiege laufen und
-      welche Felsen als gesperrt oder Zone 1 markiert sind, steht dort — diese Seite übernimmt daraus nichts.</p>
+      Winterstein, Tambach-Dietharz. Wir haben ihn gedruckt dabei. Welche Routen durchgehend gebohrt sind und wie die Zustiege laufen,
+      steht dort — Topos und Routenlisten übernimmt diese Seite nicht.</p>
   </div>
 </section>
 
@@ -1115,11 +1164,12 @@ function sortSchluessel(zelle, typ) {
     hallen:   { name: 'Kletterhallen (Regentag)', farbe: '#1f6f8b' },
     regentag: { name: 'Regentag sonst', farbe: '#6b4f96' }
   };
-  // Sperrung je Fels (ADR 0007): 'zu' = gesperrt von–bis (Zeichen ✕ am Pin), 'unklar' = unklar, vorher prüfen (Zeichen ?).
-  // „frei“ kommt nicht vor: Für keinen Fels belegt eine Quelle eine Freigabe (klettergebiete.md, Stand 19.12.2026).
+  // Sperrung je Fels (ADR 0007): 'zu' = ganz oder teilweise zeitweise gesperrt (Zeichen ✕ am Pin), 'frei' = Stand Dezember 2026
+  // nicht gesperrt (Zeichen ✓). Idee 0023 / ADR 0010: Zonen und Sperrzeiten Stand Dezember 2026, auf der Seite ohne Quellenangabe.
+  // Zone-1-Felsen (ganzjährig gesperrt) bekommen keinen Pin.
   var SPERRUNG = {
-    zu:     { zeichen: '✕', klasse: 'zeichen-zu', chip: 'sp-zu', erklaerung: 'zeitweise gesperrt (Brutzeit), Zeitraum im Pin' },
-    unklar: { zeichen: '?', klasse: 'zeichen-unklar', chip: 'sp-unklar', erklaerung: 'Sperrung unklar, vor der Fahrt prüfen' }
+    zu:   { zeichen: '✕', klasse: 'zeichen-zu', chip: 'sp-zu', erklaerung: 'ganz oder teilweise zeitweise gesperrt, Zeitraum im Pin' },
+    frei: { zeichen: '✓', klasse: 'zeichen-frei', chip: 'sp-frei', erklaerung: 'frei (Stand Dezember 2026)' }
   };
   // Koordinaten und Fahrzeiten: docs/recherche/klettergebiete.md, anfahrt.md, drumherum.md (Nominatim, Wikipedia, OSRM ab
   // Eisenach Markt ohne Verkehr, Abruf 19.12.2026). ort = Hinweis, wenn der Pin nicht auf dem Ziel selbst steht (⚠️).
@@ -1129,20 +1179,24 @@ function sortSchluessel(zelle, typ) {
     { gruppe: 'base', name: 'Base bei Eisenach', lat: 50.97470, lon: 10.31976, link: '#anreise', linkText: 'Anreise',
       info: 'Pin auf dem Markt in Eisenach. Von hier sind alle Fahrzeiten gerechnet.' },
     { gruppe: 'felsen', name: 'Lauchagrund (übrige Felsen)', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
-      sp: 'unklar', spText: 'unklar, vorher prüfen', ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
+      sp: 'frei', spText: 'frei', spZusatz: 'Zone 3; Backofenloch und Torstein nie (Zone 1). Schilder am Fels beachten.',
+      ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
     { gruppe: 'felsen', name: 'Lauchagrund – Habichtskopf', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
-      sp: 'zu', spText: 'gesperrt bis 31.7.', spZusatz: 'Brutzeit Falke, Beginn k. A., Stand 2007 ⚠️',
+      sp: 'zu', spText: 'gesperrt 1.1.–31.7.', spZusatz: 'Zone 2: danach Klettern erlaubt, keine Neutouren',
       ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
     { gruppe: 'felsen', name: 'Lauchagrund – Teufelsgrat', lat: 50.85965, lon: 10.50588, fahrt: '33 min · 32 km',
-      sp: 'unklar', spText: 'unklar, vorher prüfen', spZusatz: '2007 Ausstiege wegen Falkenbrut gesperrt ⚠️',
+      sp: 'zu', spText: 'NO-Wand gesperrt 1.2.–15.7.', spZusatz: 'Plateau des Schwalbennestes nicht betreten; übrige Wände frei',
       ort: PARK_MASSE, link: '#fels-lauchagrund', linkText: 'Lauchagrund' },
     { gruppe: 'felsen', name: 'Meisenstein (Winterstein)', lat: 50.88281, lon: 10.45378, fahrt: '29 min · 22 km ⚠️',
-      sp: 'unklar', spText: 'unklar, vorher prüfen',
+      sp: 'zu', spText: 'mittlerer Teil gesperrt 1.1.–30.6.', spZusatz: 'übrige Teile frei',
       ort: '⚠️ Keine Koordinate für den Fels: Pin am Gasthaus Meisenstein in der Nähe.', link: '#fels-meisenstein', linkText: 'Meisenstein' },
     { gruppe: 'felsen', name: 'Falkenstein (Schmalwassergrund)', lat: 50.74611, lon: 10.64306,
       fahrt: '40 min · 46 km bis Tambach-Dietharz, dann ca. 10 km zu Fuß oder Rad ⚠️',
-      sp: 'unklar', spText: 'unklar, vorher prüfen', spZusatz: 'befristete Brutsperre erwähnt ⚠️',
+      sp: 'frei', spText: 'frei', spZusatz: 'Zone 3; nicht der gleichnamige Fels im Ungeheuren Grund (Zone 1)',
       ort: 'Pin am Fels (Wikipedia). Die Straße durch den Schmalwassergrund ist für Autos gesperrt.', link: '#fels-falkenstein', linkText: 'Falkenstein' },
+    { gruppe: 'felsen', name: 'Felsen am Hülloch', lat: 50.79094, lon: 10.63080, fahrt: '43 min · 47 km',
+      sp: 'frei', spText: 'frei', spZusatz: 'Zone 2: Klettern erlaubt, keine Neutouren',
+      ort: '⚠️ Pin am Höhleneingang an der Oberhofer Straße (OpenStreetMap); ob das der Fels ist, ist unsicher.', link: '#fels-huelloch', linkText: 'Hülloch' },
     { gruppe: 'hallen', name: 'Nordwand Erfurt', lat: 51.0075417, lon: 11.0199145, fahrt: '55 min · 78 km',
       info: 'Seilklettern und Bouldern, 140 Routen bis 13 m. Tageskarte 14 €, Seil leihen 4 €.', link: '#drumherum', linkText: 'Regentag' },
     { gruppe: 'hallen', name: 'BLOCKPARK Erfurt', lat: 50.9612113, lon: 11.0144774, fahrt: '51 min · 69 km',
@@ -1308,7 +1362,7 @@ function sortSchluessel(zelle, typ) {
         li.appendChild(z); li.appendChild(document.createTextNode('am Pin: ' + SPERRUNG[k].erklaerung)); ul.appendChild(li);
       });
       var li0 = document.createElement('li'); li0.className = 'meta';
-      li0.textContent = 'Kein Fels ist „frei“: Für 2027 gibt es noch keine Sperrliste.'; ul.appendChild(li0);
+      li0.textContent = 'Stand Dezember 2026. Weitere Sperrungen sind am Fels ausgeschildert, vor der Fahrt (Ende April 2027) prüfen.'; ul.appendChild(li0);
       div.appendChild(ul);
     }
     leg.appendChild(div); legende.push({ el: div, gruppe: g });
